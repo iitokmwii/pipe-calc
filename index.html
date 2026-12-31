@@ -8,6 +8,7 @@
 <title>전선관 배관 계산기</title>
 <style>
 :root{
+  --fz:1;
   --ground:#F2F4F6; --card:#FFFFFF; --fill:#EEF1F4; --fill2:#E3E7EC;
   --text:#111214; --quiet:#565D67; --faint:#7A818B; --line:#D9DEE4;
   --key:#111214; --on-key:#FFFFFF;
@@ -24,7 +25,7 @@ html{-webkit-text-size-adjust:100%}
 body{
   background:var(--ground); color:var(--text);
   font-family:Pretendard, -apple-system, BlinkMacSystemFont, "Noto Sans KR", "Malgun Gothic", system-ui, sans-serif;
-  font-size:15px; line-height:1.45; font-variant-numeric:tabular-nums;
+  font-size:calc(15px*var(--fz)); line-height:1.45; font-variant-numeric:tabular-nums;
   word-break:keep-all; overflow-wrap:break-word;
   -webkit-tap-highlight-color:transparent;
   color-scheme:light;
@@ -44,25 +45,25 @@ svg{display:block}
   padding:6px 12px 8px; padding-top:max(6px, env(safe-area-inset-top));
   display:flex;flex-direction:column;gap:7px;}
 .tb-left{display:flex;align-items:center;gap:4px;min-width:0;min-height:34px}
-.tb-title{font-size:17px;font-weight:800;letter-spacing:-.02em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0}
+.tb-title{font-size:calc(17px*var(--fz));font-weight:800;letter-spacing:-.02em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0}
 .iconbtn{width:44px;height:44px;margin-left:-9px;border-radius:999px;display:inline-flex;align-items:center;justify-content:center;flex:none}
 .iconbtn:active{background:var(--fill)}
-.badge{margin-left:auto;flex:none;display:inline-flex;align-items:center;gap:4px;font-size:11px;font-weight:700;color:var(--quiet);background:var(--fill);border-radius:999px;padding:5px 8px;white-space:nowrap}
+.badge{margin-left:auto;flex:none;display:inline-flex;align-items:center;gap:4px;font-size:calc(14px*var(--fz));font-weight:700;color:var(--quiet);background:var(--fill);border-radius:999px;padding:5px 8px;white-space:nowrap}
 .badge svg{width:12px;height:12px}
 .tb-right{display:flex;align-items:center;gap:6px;min-width:0}
 .modeswitch{display:flex;background:var(--fill);border-radius:999px;padding:3px;height:50px;flex:1 1 auto;min-width:0}
-.modeswitch button{flex:1;border-radius:999px;font-size:13px;font-weight:800;color:var(--quiet);white-space:nowrap;padding:0 4px;min-height:44px}
+.modeswitch button{flex:1;border-radius:999px;font-size:calc(15px*var(--fz));font-weight:800;color:var(--quiet);white-space:nowrap;padding:0 4px;min-height:44px}
 .modeswitch button.on{background:var(--key);color:var(--on-key)}
-.pill{height:44px;padding:0 11px;border-radius:999px;background:var(--fill);font-weight:800;font-size:13px;display:inline-flex;align-items:center;gap:2px;white-space:nowrap;flex:none}
+.pill{height:44px;padding:0 11px;border-radius:999px;background:var(--fill);font-weight:800;font-size:calc(14px*var(--fz));display:inline-flex;align-items:center;gap:2px;white-space:nowrap;flex:none}
 .pill.has{background:var(--key);color:#fff}
 .pill svg{width:14px;height:14px;opacity:.6}
 @media (min-width:768px){
   .topbar{flex-direction:row;align-items:center;justify-content:space-between;gap:12px;padding:8px 16px}
   .tb-left{flex:1 1 auto}
-  .tb-title{font-size:19px}
+  .tb-title{font-size:calc(19px*var(--fz))}
   .tb-right{flex:none}
   .modeswitch{flex:none}
-  .modeswitch button{padding:0 16px;font-size:14px}
+  .modeswitch button{padding:0 16px;font-size:calc(15px*var(--fz))}
   .badge{margin-left:12px}
 }
 
@@ -70,46 +71,46 @@ svg{display:block}
 .screen{width:100%}
 .card{background:var(--card);border-radius:var(--r);padding:13px 14px;min-width:0}
 .card + .card{margin-top:0}
-.card-h{display:flex;align-items:baseline;justify-content:space-between;gap:8px;margin-bottom:8px;font-size:14px;font-weight:800;letter-spacing:-.01em}
-.cap{font-size:11.5px;color:var(--quiet);font-weight:600;letter-spacing:0}
-.empty{padding:22px 4px;text-align:center;color:var(--quiet);font-size:13.5px;font-weight:600;line-height:1.5}
-.btn{height:48px;border-radius:12px;background:var(--key);color:#fff;font-weight:800;font-size:15px;padding:0 14px;display:inline-flex;align-items:center;justify-content:center;gap:6px;white-space:nowrap;text-decoration:none}
-.btn.sm{height:44px;padding:0 12px;font-size:14px}
+.card-h{display:flex;align-items:baseline;justify-content:space-between;gap:8px;margin-bottom:8px;font-size:calc(16px*var(--fz));font-weight:800;letter-spacing:-.01em}
+.cap{font-size:calc(14px*var(--fz));color:var(--quiet);font-weight:600;letter-spacing:0}
+.empty{padding:22px 4px;text-align:center;color:var(--quiet);font-size:calc(15px*var(--fz));font-weight:600;line-height:1.5}
+.btn{height:48px;border-radius:12px;background:var(--key);color:#fff;font-weight:800;font-size:calc(15px*var(--fz));padding:0 14px;display:inline-flex;align-items:center;justify-content:center;gap:6px;white-space:nowrap;text-decoration:none}
+.btn.sm{height:44px;padding:0 12px;font-size:calc(15px*var(--fz))}
 .btn.ghost{background:var(--fill);color:var(--text)}
-.chip{height:44px;padding:0 12px;border-radius:999px;background:var(--fill);font-size:13px;font-weight:700;white-space:nowrap;flex:none;display:inline-flex;align-items:center;gap:5px;color:var(--text)}
+.chip{height:44px;padding:0 12px;border-radius:999px;background:var(--fill);font-size:calc(14px*var(--fz));font-weight:700;white-space:nowrap;flex:none;display:inline-flex;align-items:center;gap:5px;color:var(--text)}
 .chip.on{background:var(--key);color:#fff}
 .chip:disabled{opacity:.38}
-.num{-webkit-appearance:none;appearance:none;width:100%;border:0;border-radius:12px;background:var(--fill);color:var(--text);font:inherit;font-size:26px;font-weight:800;height:56px;padding:0 14px;text-align:right;font-variant-numeric:tabular-nums;letter-spacing:-.01em}
-.num.sm{height:48px;font-size:20px;padding:0 12px}
+.num{-webkit-appearance:none;appearance:none;width:100%;border:0;border-radius:12px;background:var(--fill);color:var(--text);font:inherit;font-size:calc(26px*var(--fz));font-weight:800;height:56px;padding:0 14px;text-align:right;font-variant-numeric:tabular-nums;letter-spacing:-.01em}
+.num.sm{height:48px;font-size:calc(20px*var(--fz));padding:0 12px}
 .num:focus{outline:none;background:#fff;box-shadow:inset 0 0 0 2px var(--key)}
-.label{display:block;font-size:12.5px;font-weight:700;color:var(--quiet);margin-bottom:4px}
-.res-num{font-size:36px;font-weight:800;letter-spacing:-.025em;line-height:1.05}
-.res-unit{font-size:18px;font-weight:700;color:var(--quiet);margin-left:3px;letter-spacing:0}
+.label{display:block;font-size:calc(16px*var(--fz));font-weight:700;color:var(--quiet);margin-bottom:4px}
+.res-num{font-size:calc(36px*var(--fz));font-weight:800;letter-spacing:-.025em;line-height:1.05}
+.res-unit{font-size:calc(18px*var(--fz));font-weight:700;color:var(--quiet);margin-left:3px;letter-spacing:0}
 .sg{display:grid;grid-template-columns:1fr 1fr;gap:7px;margin-top:10px}
 .cell{background:var(--fill);border-radius:var(--rs);padding:8px 11px;min-width:0}
-.cell span{display:block;font-size:11.5px;color:var(--quiet);font-weight:600;line-height:1.3}
-.cell b{display:block;font-size:19px;font-weight:800;letter-spacing:-.01em;white-space:nowrap}
-.angbadge{display:flex;align-items:center;justify-content:space-between;gap:8px;border-radius:var(--rs);padding:8px 12px;margin-top:9px;font-weight:800;font-size:14px}
+.cell span{display:block;font-size:calc(14px*var(--fz));color:var(--quiet);font-weight:600;line-height:1.3}
+.cell b{display:block;font-size:calc(19px*var(--fz));font-weight:800;letter-spacing:-.01em;white-space:nowrap}
+.angbadge{display:flex;align-items:center;justify-content:space-between;gap:8px;border-radius:var(--rs);padding:8px 12px;margin-top:9px;font-weight:800;font-size:calc(15px*var(--fz))}
 .angbadge.g{background:var(--green-bg);color:var(--green-t)}
 .angbadge.a{background:var(--amber-bg);color:var(--amber-t)}
 .angbadge.r{background:var(--red-bg);color:var(--red-t)}
 .angbadge span{white-space:nowrap}
-.angbadge b{font-size:16px;letter-spacing:-.01em;white-space:nowrap}
-.angnote{font-size:12px;color:var(--quiet);margin-top:6px;line-height:1.45;font-weight:600}
+.angbadge b{font-size:calc(17px*var(--fz));letter-spacing:-.01em;white-space:nowrap}
+.angnote{font-size:calc(14px*var(--fz));color:var(--quiet);margin-top:6px;line-height:1.45;font-weight:600}
 .angnote.r{color:var(--red-t)}
-.warn{display:flex;gap:7px;background:var(--red-bg);color:var(--red-t);border-radius:var(--rs);padding:9px 11px;font-weight:700;font-size:13px;margin-top:7px;line-height:1.42}
-.warn::before{content:'!';flex:none;width:18px;height:18px;border-radius:999px;background:var(--red);color:#fff;font-size:12px;font-weight:800;display:inline-flex;align-items:center;justify-content:center;margin-top:1px}
-.refnote{display:flex;align-items:center;justify-content:space-between;gap:8px;background:var(--amber-bg);color:var(--amber-t);border-radius:var(--rs);padding:9px 12px;font-size:12.5px;font-weight:700;margin-top:8px;width:100%;text-align:left;line-height:1.4;min-height:44px}
+.warn{display:flex;gap:7px;background:var(--red-bg);color:var(--red-t);border-radius:var(--rs);padding:9px 11px;font-weight:700;font-size:calc(15px*var(--fz));margin-top:7px;line-height:1.42}
+.warn::before{content:'!';flex:none;width:20px;height:20px;border-radius:999px;background:var(--red);color:#fff;font-size:calc(13px*var(--fz));font-weight:800;display:inline-flex;align-items:center;justify-content:center;margin-top:1px}
+.refnote{display:flex;align-items:center;justify-content:space-between;gap:8px;background:var(--amber-bg);color:var(--amber-t);border-radius:var(--rs);padding:9px 12px;font-size:calc(14px*var(--fz));font-weight:700;margin-top:8px;width:100%;text-align:left;line-height:1.4;min-height:44px}
 .refnote b{text-decoration:underline;text-underline-offset:2px}
 .dl{margin-top:9px;display:flex;flex-direction:column;gap:5px}
-.dl .row{display:flex;justify-content:space-between;gap:10px;font-size:13px;line-height:1.4}
-.dl .row span{color:var(--quiet);font-weight:600;flex:none}
-.dl .row b{font-weight:700;text-align:right;min-width:0}
+.dl .row{display:flex;justify-content:space-between;gap:10px;font-size:calc(15px*var(--fz));line-height:1.4}
+.dl .row span{color:var(--quiet);font-weight:600;flex:1 1 auto;min-width:0}
+.dl .row b{font-weight:700;text-align:right;flex:0 0 auto;white-space:nowrap}
 .totalrow{display:flex;align-items:flex-end;justify-content:space-between;gap:10px}
 .totalrow .cap{display:block;margin-bottom:2px}
-svg .lbl{font-size:11.5px;font-weight:700;fill:#111214;paint-order:stroke;stroke:#fff;stroke-width:3.5px;stroke-linejoin:round}
-svg .lbl.big{font-size:13px;font-weight:800}
-svg .lbl.end{font-size:11px;font-weight:800;stroke-width:3px}
+svg .lbl{font-size:calc(16px*var(--fz));font-weight:700;fill:#111214;paint-order:stroke;stroke:#fff;stroke-width:3.5px;stroke-linejoin:round}
+svg .lbl.big{font-size:calc(17px*var(--fz));font-weight:800}
+svg .lbl.end{font-size:calc(15px*var(--fz));font-weight:800;stroke-width:3px}
 
 /* ---------- home ---------- */
 #screen-home{display:flex;flex-direction:column;gap:10px;padding:12px 12px calc(10px + env(safe-area-inset-bottom));min-height:calc(100dvh - var(--hdr, 102px));width:100%;max-width:1100px;margin:0 auto}
@@ -121,16 +122,16 @@ svg .lbl.end{font-size:11px;font-weight:800;stroke-width:3px}
 .home-btn:active{transform:scale(.985)}
 .hb-ic{width:54px;height:54px;flex:none}
 .hb-txt{flex:1;min-width:0}
-.hb-title{display:block;font-size:32px;font-weight:800;letter-spacing:-.035em;line-height:1.08}
-.hb-sub{display:block;font-size:14px;font-weight:600;margin-top:7px;opacity:.74;line-height:1.35}
+.hb-title{display:block;font-size:calc(32px*var(--fz));font-weight:800;letter-spacing:-.035em;line-height:1.08}
+.hb-sub{display:block;font-size:calc(16px*var(--fz));font-weight:600;margin-top:7px;opacity:.74;line-height:1.35}
 .hb-arrow{width:26px;height:26px;flex:none;opacity:.55}
-.home-foot{font-size:12.5px;color:var(--quiet);text-align:center;line-height:1.5;padding:2px 4px 0;font-weight:600}
+.home-foot{font-size:calc(14px*var(--fz));color:var(--quiet);text-align:center;line-height:1.5;padding:2px 4px 0;font-weight:600}
 .home-side{display:none}
-.kv{display:flex;justify-content:space-between;align-items:baseline;gap:10px;padding:7px 0;font-size:14px}
+.kv{display:flex;justify-content:space-between;align-items:baseline;gap:10px;padding:7px 0;font-size:calc(15px*var(--fz))}
 .kv span{color:var(--quiet);font-weight:600;flex:none}
 .kv b{font-weight:800;text-align:right}
-.kv em{font-style:normal;color:var(--quiet);font-weight:600;font-size:12px;margin-left:3px}
-.howto{padding-left:18px;font-size:13.5px;line-height:1.62}
+.kv em{font-style:normal;color:var(--quiet);font-weight:600;font-size:calc(14px*var(--fz));margin-left:3px}
+.howto{padding-left:18px;font-size:calc(15px*var(--fz));line-height:1.62}
 .howto li{margin-bottom:5px}
 @media (min-width:768px){
   #screen-home{padding:16px 20px 16px}
@@ -138,25 +139,25 @@ svg .lbl.end{font-size:11px;font-weight:800;stroke-width:3px}
   .home-btns{flex:1}
   .home-side{display:flex;flex-direction:column;gap:12px;width:340px;flex:none}
   .home-btn{min-height:180px}
-  .hb-title{font-size:36px}
+  .hb-title{font-size:calc(36px*var(--fz))}
 }
 
 /* ---------- quick calc ---------- */
 #screen-quick{padding:10px 12px calc(92px + env(safe-area-inset-bottom));max-width:1200px;margin:0 auto;width:100%}
 .qtabs{display:grid;grid-template-columns:repeat(4,1fr);gap:4px;background:var(--fill);border-radius:14px;padding:4px;margin-bottom:10px}
-.qtabs button{height:46px;border-radius:10px;font-size:13.5px;font-weight:800;color:var(--quiet);white-space:nowrap;padding:0 2px}
+.qtabs button{height:46px;border-radius:10px;font-size:calc(15px*var(--fz));font-weight:800;color:var(--quiet);white-space:nowrap;padding:0 2px}
 .qtabs button.on{background:var(--key);color:#fff}
 .quick-grid{display:flex;flex-direction:column;gap:10px}
 .q-left,.q-right{display:contents}
 .q-diagram{order:1}.q-inputs{order:2}.q-ruler{order:3}.q-summary{order:4}
 .qfield{display:block;margin-bottom:9px}
 .qf2{display:grid;grid-template-columns:1fr 1fr;gap:9px}
-.presets{display:flex;gap:7px;margin:0 0 10px}
-.presets button{flex:1;height:48px;border-radius:12px;background:var(--fill);font-size:16px;font-weight:800}
+.presets{display:grid;grid-template-columns:repeat(5,1fr);gap:5px;margin:0 0 10px}
+.presets button{height:50px;border-radius:12px;background:var(--fill);font-size:calc(16px*var(--fz));font-weight:800;padding:0 2px}
 .presets button.on{background:var(--key);color:#fff}
-.presets button small{display:block;font-size:10.5px;font-weight:700;opacity:.72;line-height:1.1;margin-top:1px}
+.presets button small{display:block;font-size:calc(10px*var(--fz));font-weight:700;opacity:.72;line-height:1.1;margin-top:1px;white-space:nowrap;letter-spacing:-.02em}
 .carrybar{position:fixed;left:0;right:0;bottom:0;z-index:30;background:#fff;border-top:1px solid var(--line);padding:10px 12px calc(10px + env(safe-area-inset-bottom))}
-.carrybar .carry{width:100%;max-width:620px;margin:0 auto;height:56px;border-radius:14px;background:var(--key);color:#fff;font-size:18px;font-weight:800;display:flex;align-items:center;justify-content:center}
+.carrybar .carry{width:100%;max-width:620px;margin:0 auto;height:56px;border-radius:14px;background:var(--key);color:#fff;font-size:calc(18px*var(--fz));font-weight:800;display:flex;align-items:center;justify-content:center}
 @media (min-width:768px){
   #screen-quick{padding:14px 18px calc(96px + env(safe-area-inset-bottom))}
   .quick-grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:14px;align-items:start}
@@ -179,94 +180,94 @@ svg .lbl.end{font-size:11px;font-weight:800;stroke-width:3px}
 .ctools{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:8px;min-width:0}
 .canvas-wrap{background:#FBFCFD;border-radius:12px;overflow:hidden;box-shadow:inset 0 0 0 1px var(--line);min-width:0}
 .canvas-wrap svg{width:100%;height:auto;touch-action:manipulation}
-.hint{font-size:12px;color:var(--quiet);margin-top:7px;line-height:1.45;font-weight:600}
+.hint{font-size:calc(14px*var(--fz));color:var(--quiet);margin-top:7px;line-height:1.45;font-weight:600}
 .diagram-card svg,.ruler-card svg,#qDiagram svg,#qRuler svg{width:100%;height:auto}
-.legend{display:flex;gap:12px;flex-wrap:wrap;font-size:11.5px;color:var(--quiet);font-weight:600;margin-top:4px}
+.legend{display:flex;gap:12px;flex-wrap:wrap;font-size:calc(14px*var(--fz));color:var(--quiet);font-weight:600;margin-top:4px}
 .lg-a::before{content:'●';color:#C9281C;margin-right:4px}
 .lg-b::before{content:'●';color:#1D4ED8;margin-right:4px}
 .marks{display:flex;gap:6px;flex-wrap:wrap;margin-top:8px}
-.mk{display:inline-flex;align-items:center;gap:5px;background:var(--fill);border-radius:999px;padding:5px 10px;font-size:12.5px;font-weight:800}
+.mk{display:inline-flex;align-items:center;gap:5px;background:var(--fill);border-radius:999px;padding:6px 11px;font-size:calc(15px*var(--fz));font-weight:800}
 .mk i{font-style:normal;color:var(--accent)}
 .mk b{font-weight:800}
 .ed-empty{padding:6px 2px 4px}
-.ed-empty b{display:block;font-size:15px;font-weight:800;margin-bottom:3px}
-.ed-empty span{font-size:12.5px;color:var(--quiet);font-weight:600;line-height:1.45}
+.ed-empty b{display:block;font-size:calc(15px*var(--fz));font-weight:800;margin-bottom:3px}
+.ed-empty span{font-size:calc(14px*var(--fz));color:var(--quiet);font-weight:600;line-height:1.45}
 .ed-head{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:8px}
-.ed-head b{font-size:15px;font-weight:800}
+.ed-head b{font-size:calc(17px*var(--fz));font-weight:800}
 .segs{display:flex;gap:6px;margin-top:8px}
-.segs button{flex:1;height:46px;border-radius:10px;background:var(--fill);font-weight:800;font-size:14px;white-space:nowrap}
+.segs button{flex:1;height:46px;border-radius:10px;background:var(--fill);font-weight:800;font-size:calc(15px*var(--fz));white-space:nowrap}
 .segs button.on{background:var(--key);color:#fff}
 .steps{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;margin-top:7px}
-.steps button{height:46px;border-radius:10px;background:var(--fill);font-weight:800;font-size:14px}
-.derived{font-size:12px;color:var(--quiet);font-weight:600;margin-top:7px;line-height:1.5}
+.steps button{height:46px;border-radius:10px;background:var(--fill);font-weight:800;font-size:calc(15px*var(--fz))}
+.derived{font-size:calc(14px*var(--fz));color:var(--quiet);font-weight:600;margin-top:7px;line-height:1.5}
 .actionbar{position:fixed;left:0;right:0;bottom:0;z-index:28;background:#fff;border-top:1px solid var(--line);
   padding:7px 10px calc(7px + env(safe-area-inset-bottom));display:flex;flex-direction:column;gap:6px}
 .blkrow{display:grid;grid-template-columns:repeat(5,1fr);gap:5px}
-.blk{height:54px;border-radius:11px;background:var(--fill);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1px;font-size:11.5px;font-weight:800;line-height:1.15}
+.blk{height:56px;border-radius:11px;background:var(--fill);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1px;font-size:calc(14px*var(--fz));font-weight:800;line-height:1.15}
 .blk svg{width:22px;height:22px}
 .blk:active{background:var(--fill2)}
 .dpad{display:flex;gap:5px}
 .dirs{display:grid;grid-template-columns:repeat(4,1fr);gap:5px;flex:1}
-.dir{height:48px;border-radius:11px;background:var(--key);color:#fff;font-size:20px;font-weight:800}
-.undo{height:48px;padding:0 12px;border-radius:11px;background:var(--fill);font-size:13.5px;font-weight:800;white-space:nowrap;flex:none}
+.dir{height:48px;border-radius:11px;background:var(--key);color:#fff;font-size:calc(20px*var(--fz));font-weight:800}
+.undo{height:48px;padding:0 12px;border-radius:11px;background:var(--fill);font-size:calc(15px*var(--fz));font-weight:800;white-space:nowrap;flex:none}
 .undo:disabled{opacity:.4}
 .closure{margin-top:10px;background:var(--fill);border-radius:var(--rs)}
-.closure summary{list-style:none;cursor:pointer;padding:11px 12px;font-weight:800;font-size:13.5px;display:flex;align-items:center;justify-content:space-between;min-height:44px}
+.closure summary{list-style:none;cursor:pointer;padding:11px 12px;font-weight:800;font-size:calc(15px*var(--fz));display:flex;align-items:center;justify-content:space-between;min-height:44px}
 .closure summary::-webkit-details-marker{display:none}
-.closure summary::after{content:'▾';color:var(--quiet);font-size:13px}
+.closure summary::after{content:'▾';color:var(--quiet);font-size:calc(15px*var(--fz))}
 .closure[open] summary::after{content:'▴'}
 .cl-body{padding:0 12px 12px}
-.cl-calc{font-size:12.5px;color:var(--quiet);font-weight:600;margin-bottom:8px}
+.cl-calc{font-size:calc(14px*var(--fz));color:var(--quiet);font-weight:600;margin-bottom:8px}
 .cl-calc b{color:var(--text);font-weight:800}
 .cl-row{display:grid;grid-template-columns:1fr 1fr;gap:8px}
 .cl-row .num{background:#fff}
-.cl-res{margin-top:9px;border-radius:10px;padding:8px 11px;font-size:13.5px;font-weight:800}
+.cl-res{margin-top:9px;border-radius:10px;padding:8px 11px;font-size:calc(15px*var(--fz));font-weight:800}
 .cl-res.ok{background:var(--green-bg);color:var(--green-t)}
 .cl-res.bad{background:var(--red-bg);color:var(--red-t)}
 .cl-res.none{background:#fff;color:var(--quiet);font-weight:600}
-.report-memo{width:100%;height:48px;border:0;border-radius:12px;background:var(--fill);padding:0 13px;font:inherit;font-size:15px;font-weight:600;color:var(--text)}
+.report-memo{width:100%;height:48px;border:0;border-radius:12px;background:var(--fill);padding:0 13px;font:inherit;font-size:calc(15px*var(--fz));font-weight:600;color:var(--text)}
 .report-memo:focus{outline:none;background:#fff;box-shadow:inset 0 0 0 2px var(--key)}
-.report-btn{width:100%;margin-top:9px;height:54px;font-size:16px;border-radius:13px}
+.report-btn{width:100%;margin-top:9px;height:54px;font-size:calc(16px*var(--fz));border-radius:13px}
 @media (min-width:768px){
   .route-layout{display:grid;grid-template-columns:minmax(0,1.12fr) minmax(0,1fr);gap:12px 14px;padding:12px 16px calc(16px + env(safe-area-inset-bottom));align-items:start}
-  .canvas-card{grid-column:1;grid-row:1}
-  .diagram-card{grid-column:1;grid-row:2}
-  .ruler-card{grid-column:1;grid-row:3}
-  .editor-card{grid-column:2;grid-row:1}
-  .actionbar{grid-column:2;grid-row:2;position:static;border-top:0;padding:0;background:transparent;gap:8px}
-  .summary-card{grid-column:2;grid-row:3}
-  .report-card{grid-column:2;grid-row:4}
-  .blk{height:56px;font-size:12.5px}
+  .r-left,.r-right{display:flex;flex-direction:column;gap:12px;min-width:0}
+  .r-left{grid-column:1;grid-row:1}
+  .r-right{grid-column:2;grid-row:1}
+  .canvas-card{order:1}.diagram-card{order:2}.ruler-card{order:3}
+  .editor-card{order:1}
+  .actionbar{order:2;position:static;border-top:0;padding:0;background:transparent;gap:8px}
+  .summary-card{order:3}.report-card{order:4}
+  .blk{height:58px;font-size:calc(14px*var(--fz))}
   .blk svg{width:24px;height:24px}
   .dir{height:52px}
-  .undo{height:52px;font-size:15px;padding:0 16px}
-  .totalrow .res-num{font-size:40px}
+  .undo{height:52px;font-size:calc(15px*var(--fz));padding:0 16px}
+  .totalrow .res-num{font-size:calc(40px*var(--fz))}
 }
 
 /* ---------- sheet ---------- */
 .sheet{position:fixed;inset:0;z-index:60;display:flex;align-items:flex-end;justify-content:center}
 .sheet-bg{position:absolute;inset:0;background:rgba(15,17,20,.5)}
 .sheet-panel{position:relative;background:#fff;width:100%;max-width:580px;max-height:88dvh;border-radius:20px 20px 0 0;display:flex;flex-direction:column;box-shadow:0 -8px 28px rgba(0,0,0,.18)}
-.sheet-head{display:flex;align-items:center;justify-content:space-between;padding:12px 14px 8px 16px;font-size:17px;font-weight:800;letter-spacing:-.01em}
-.xbtn{width:44px;height:44px;border-radius:999px;font-size:17px;font-weight:700;background:var(--fill)}
+.sheet-head{display:flex;align-items:center;justify-content:space-between;padding:12px 14px 8px 16px;font-size:calc(17px*var(--fz));font-weight:800;letter-spacing:-.01em}
+.xbtn{width:44px;height:44px;border-radius:999px;font-size:calc(17px*var(--fz));font-weight:700;background:var(--fill)}
 .sheet-body{overflow-y:auto;padding:0 14px calc(18px + env(safe-area-inset-bottom));display:flex;flex-direction:column;gap:9px}
-.sheet-note{font-size:12.5px;color:var(--quiet);font-weight:600;line-height:1.5}
-.sg-title{font-size:13.5px;font-weight:800;margin-top:3px}
-.sg-title span{font-weight:600;color:var(--quiet);font-size:11.5px;margin-left:6px}
+.sheet-note{font-size:calc(14px*var(--fz));color:var(--quiet);font-weight:600;line-height:1.5}
+.sg-title{font-size:calc(15px*var(--fz));font-weight:800;margin-top:3px}
+.sg-title span{font-weight:600;color:var(--quiet);font-size:calc(14px*var(--fz));margin-left:6px}
 .specgrid{display:grid;grid-template-columns:repeat(4,1fr);gap:6px}
-.specbtn{border-radius:12px;background:var(--fill);padding:7px 3px;min-height:66px;display:flex;flex-direction:column;align-items:center;justify-content:center;line-height:1.25}
-.specbtn b{font-size:16px;font-weight:800}
-.specbtn span{font-size:10.5px;color:var(--quiet);font-weight:600}
+.specbtn{border-radius:12px;background:var(--fill);padding:7px 3px;min-height:82px;display:flex;flex-direction:column;align-items:center;justify-content:center;line-height:1.25}
+.specbtn b{font-size:calc(16px*var(--fz));font-weight:800}
+.specbtn span{font-size:calc(14px*var(--fz));color:var(--quiet);font-weight:600}
 .specbtn.on{background:var(--key);color:#fff}
 .specbtn.on span{color:rgba(255,255,255,.82)}
 .box{background:var(--fill);border-radius:12px;padding:12px;display:flex;flex-direction:column;gap:8px}
-.box-t{font-size:13.5px;font-weight:800}
+.box-t{font-size:calc(15.5px*var(--fz));font-weight:800}
 .box .num{background:#fff}
 .tu-row{display:flex;align-items:center;gap:8px}
 .tu-row .num{flex:1;max-width:190px}
 .tu-row .unit{font-weight:800;color:var(--quiet)}
 .tu-row .btn{margin-left:auto}
-.help{font-size:12.5px;color:var(--quiet);line-height:1.62;background:var(--fill);border-radius:12px;padding:12px}
+.help{font-size:calc(14px*var(--fz));color:var(--quiet);line-height:1.62;background:var(--fill);border-radius:12px;padding:12px}
 .help b{color:var(--text)}
 @media (min-width:768px){
   .sheet{align-items:center}
@@ -274,9 +275,42 @@ svg .lbl.end{font-size:11px;font-weight:800;stroke-width:3px}
 }
 
 /* ---------- toast ---------- */
-.toast{position:fixed;left:50%;bottom:calc(var(--bar-h, 0px) + env(safe-area-inset-bottom) + 78px);transform:translate(-50%, 10px);background:#111214;color:#fff;font-size:13px;font-weight:700;padding:9px 14px;border-radius:999px;opacity:0;pointer-events:none;transition:opacity .18s ease-out, transform .18s ease-out;z-index:70;max-width:88vw;text-align:center;line-height:1.4}
+.toast{position:fixed;left:50%;bottom:calc(var(--bar-h, 0px) + env(safe-area-inset-bottom) + 78px);transform:translate(-50%, 10px);background:#111214;color:#fff;font-size:calc(15px*var(--fz));font-weight:700;padding:9px 14px;border-radius:999px;opacity:0;pointer-events:none;transition:opacity .18s ease-out, transform .18s ease-out;z-index:70;max-width:88vw;text-align:center;line-height:1.4}
 .toast.show{opacity:1;transform:translate(-50%,0)}
 body.kb #actionbar, body.kb .carrybar{display:none}
+
+/* ---------- v2 additions ---------- */
+html.bigfont{--fz:1.18}
+.calc-sec{margin-top:9px}
+.sec-t{font-size:calc(14px*var(--fz));font-weight:800;color:var(--quiet);margin-bottom:4px;letter-spacing:-.01em}
+.calc-sec.ref{background:var(--fill);border-radius:var(--rs);padding:8px 11px}
+.calc-sec.ref .sec-t{color:var(--text)}
+.ambernote{display:flex;gap:7px;background:var(--amber-bg);color:var(--amber-t);border-radius:var(--rs);padding:9px 11px;font-weight:700;font-size:calc(14px*var(--fz));margin-top:7px;line-height:1.42}
+.ambernote::before{content:'!';flex:none;width:20px;height:20px;border-radius:999px;background:var(--amber);color:#fff;font-size:calc(13px*var(--fz));font-weight:800;display:inline-flex;align-items:center;justify-content:center;margin-top:1px}
+.fitnotice{display:flex;flex-direction:column;gap:3px;background:var(--amber-bg);color:var(--amber-t);border-radius:var(--rs);padding:10px 12px;margin:8px 0 4px;font-size:calc(14px*var(--fz));line-height:1.45}
+.fitnotice b{font-size:calc(15px*var(--fz));font-weight:800}
+.fitnotice span{font-weight:600}
+.a2hs{display:flex;align-items:center;justify-content:space-between;gap:8px;background:#E7EEFC;color:#123A8C;border-radius:12px;padding:6px 6px 6px 14px;font-size:calc(14px*var(--fz));font-weight:700;line-height:1.4}
+.a2hs-x{width:44px;height:44px;flex:none;border-radius:999px;font-size:calc(15px*var(--fz));font-weight:700;color:#123A8C}
+.home-tools{display:flex;justify-content:center;gap:8px;flex-wrap:wrap}
+.modal{position:fixed;inset:0;z-index:80;display:flex;align-items:center;justify-content:center;padding:12px}
+.modal-bg{position:absolute;inset:0;background:rgba(15,17,20,.62)}
+.modal-panel{position:relative;background:#fff;border-radius:18px;width:100%;max-width:560px;max-height:92dvh;display:flex;flex-direction:column;box-shadow:0 12px 40px rgba(0,0,0,.3)}
+.modal-head{display:flex;align-items:center;justify-content:space-between;padding:10px 12px 8px 16px;font-size:calc(17px*var(--fz));font-weight:800}
+.modal-body{overflow-y:auto;padding:0 14px calc(14px + env(safe-area-inset-bottom));display:flex;flex-direction:column;gap:10px}
+.share-tip{background:var(--blue-bg);color:#123A8C;border-radius:12px;padding:10px 12px;font-size:calc(16px*var(--fz));line-height:1.45}
+.share-tip b{font-weight:800}
+.share-img{width:100%;height:auto;border-radius:12px;border:1px solid var(--line);display:block;background:#fff;-webkit-user-select:none;user-select:none}
+.bk-area{width:100%;min-height:84px;border:0;border-radius:12px;background:#fff;padding:10px 12px;font-size:calc(14px*var(--fz));font-weight:600;line-height:1.45;color:var(--text);resize:vertical;-webkit-user-select:text;user-select:text}
+.bk-area:focus{outline:none;box-shadow:inset 0 0 0 2px var(--key)}
+.btnrow{display:flex;gap:8px;flex-wrap:wrap}
+.btnrow .btn{flex:1 1 140px}
+.verline{text-align:center;color:var(--quiet);font-size:calc(14px*var(--fz));font-weight:600;padding:4px 0 2px}
+.mk em{font-style:normal;color:var(--quiet);font-weight:700;font-size:calc(14px*var(--fz))}
+svg .rtxt{font-size:calc(16px*var(--fz));font-weight:800}
+svg .rtxt.end{font-size:calc(15px*var(--fz))}
+svg .rtxt.note{font-size:calc(15px*var(--fz));font-weight:700;fill:#565D67}
+svg .obslbl{font-size:calc(14px*var(--fz));font-weight:700;fill:#7A818B;paint-order:stroke;stroke:#fff;stroke-width:3px;stroke-linejoin:round}
 </style>
 <link rel="manifest" href="./manifest.json">
 <link rel="icon" href="./icon.svg" type="image/svg+xml">
@@ -328,6 +362,13 @@ body.kb #actionbar, body.kb .carrybar{display:none}
         </button>
       </div>
       <aside class="home-side" id="homeSide"></aside>
+    </div>
+    <div id="a2hsTip" class="a2hs" hidden>
+      <span>홈 화면에 추가하면 오프라인·저장값 유지에 유리해요</span>
+      <button class="a2hs-x" data-act="dismissA2hs" aria-label="팁 닫기">✕</button>
+    </div>
+    <div class="home-tools">
+      <button id="fontToggle" class="pill" data-act="toggleFont" aria-pressed="false">글자 크게</button>
     </div>
     <footer class="home-foot" id="homeFoot"></footer>
   </section>
@@ -425,6 +466,13 @@ body.kb #actionbar, body.kb .carrybar{display:none}
     <div class="sheet-body" id="sheetBody"></div>
   </div>
 </div>
+<div id="shareModal" class="modal" hidden>
+  <div class="modal-bg" data-act="closeShare"></div>
+  <div class="modal-panel" role="dialog" aria-modal="true" aria-label="작업지시서 이미지">
+    <div class="modal-head"><b>작업지시서 이미지</b><button class="xbtn" data-act="closeShare" aria-label="닫기">✕</button></div>
+    <div class="modal-body" id="shareBody"></div>
+  </div>
+</div>
 <div id="toast" class="toast" role="status" aria-live="polite"></div>
 <script>
 'use strict';
@@ -433,26 +481,27 @@ body.kb #actionbar, body.kb .carrybar{display:none}
    ========================================================= */
 
 /* ---------- constants ---------- */
+const APP_VERSION = '2.0';
 const SPEC_GROUPS = [
   {id:'G', name:'후강(G)', sub:'두꺼운 강관 · 현장 기본', items:['G16','G22','G28','G36']},
   {id:'C', name:'박강(C)', sub:'얇은 강관 · 나사 있음', items:['C19','C25','C31','C39']},
   {id:'E', name:'나사없는(E)', sub:'나사 없음 · 클램프/압착', items:['E19','E25','E31','E39']}
 ];
 const SPECS = {
-  G16:{label:'후강 G16', short:'G16', od:21.0, tuRef:105},
-  G22:{label:'후강 G22', short:'G22', od:26.5, tuRef:133},
-  G28:{label:'후강 G28', short:'G28', od:33.3, tuRef:200},
-  G36:{label:'후강 G36', short:'G36', od:41.9, tuRef:251},
-  C19:{label:'박강 C19', short:'C19', od:19.1, tuRef:96},
-  C25:{label:'박강 C25', short:'C25', od:25.4, tuRef:127},
-  C31:{label:'박강 C31', short:'C31', od:31.8, tuRef:159},
-  C39:{label:'박강 C39', short:'C39', od:38.1, tuRef:191},
-  E19:{label:'나사없는 E19', short:'E19', od:19.1, tuRef:96},
-  E25:{label:'나사없는 E25', short:'E25', od:25.4, tuRef:127},
-  E31:{label:'나사없는 E31', short:'E31', od:31.8, tuRef:159},
-  E39:{label:'나사없는 E39', short:'E39', od:38.1, tuRef:191}
+  G16:{label:'후강 G16', short:'G16', od:21.0, inner:16.4, tuRef:105},
+  G22:{label:'후강 G22', short:'G22', od:26.5, inner:21.9, tuRef:133},
+  G28:{label:'후강 G28', short:'G28', od:33.3, inner:28.3, tuRef:200},
+  G36:{label:'후강 G36', short:'G36', od:41.9, inner:36.9, tuRef:251},
+  C19:{label:'박강 C19', short:'C19', od:19.1, inner:15.9, tuRef:96},
+  C25:{label:'박강 C25', short:'C25', od:25.4, inner:22.2, tuRef:127},
+  C31:{label:'박강 C31', short:'C31', od:31.8, inner:28.6, tuRef:159},
+  C39:{label:'박강 C39', short:'C39', od:38.1, inner:34.9, tuRef:191},
+  E19:{label:'나사없는 E19', short:'E19', od:19.1, inner:16.7, tuRef:96},
+  E25:{label:'나사없는 E25', short:'E25', od:25.4, inner:23.0, tuRef:127},
+  E31:{label:'나사없는 E31', short:'E31', od:31.8, inner:29.0, tuRef:159},
+  E39:{label:'나사없는 E39', short:'E39', od:38.1, inner:35.3, tuRef:191}
 };
-const ANGLES = [22.5, 30, 45];
+const ANGLES = [10, 22.5, 30, 45, 60];
 const QUICK_DEFAULTS = {
   '90': {L1:500, L2:800},
   'off': {H:200, ang:30, L1:300, L2:300},
@@ -466,7 +515,8 @@ const Q_CLAMP = {L1:[0,30000], L2:[0,30000], H:[0,5000], W:[0,10000]};
 const K = {
   spec:'pbc:spec', mode:'pbc:mode', stick:'pbc:stick',
   tu:id => 'pbc:tu:' + id,
-  route:'pbc:route', outline:'pbc:outline', memo:'pbc:memo', closure:'pbc:closure', quick:'pbc:quick'
+  route:'pbc:route', outline:'pbc:outline', memo:'pbc:memo', closure:'pbc:closure', quick:'pbc:quick',
+  font:'pbc:fontSize', a2hs:'pbc:a2hsTip'
 };
 const store = {
   get(k){ try { return localStorage.getItem(k); } catch(e){ return null; } },
@@ -514,7 +564,7 @@ function sanitizeBlock(b){
 }
 const EXAMPLE_BLOCKS = () => [
   {id:newId(), type:'straight', len:1200},
-  {id:newId(), type:'saddle4', H:200, W:350, ang:45, side:'L'},
+  {id:newId(), type:'saddle4', H:200, W:350, ang:45, side:'R'},   // 아래로(∪) — 천장 보 밑으로 빠지는 모양
   {id:newId(), type:'straight', len:1500}
 ];
 
@@ -567,7 +617,8 @@ const state = {
   memo: store.get(K.memo) || '',
   editUndoPushed: false,
   view: null,
-  canvasVB: null
+  canvasVB: null,
+  fontBig: store.get(K.font) === 'big'
 };
 (function initRoute(){
   const r = loadRoute();
@@ -588,20 +639,23 @@ function ctxNow(){
 /* =========================================================
    GEOMETRY MATH
    ========================================================= */
-/* Bend geometry for one corner of angle θ (deg), measured to OUTER corner (field convention).
+/* Bend geometry for one corner of angle θ (deg).
    R  = centerline bend radius = TU90 − r   (r = OD/2)
-   T  = outer tangent length = (R + r)·tan(θ/2)   → distance from corner back to bend start mark
-   A  = arc length = R·θ(rad)
+   A  = arc length along the centerline = R·θ(rad)
+   T  = distance from the corner back to the bend start mark:
+        · 90° stub bend (kind 'stub90', field take-up): T = TU90 = R + r   → mark = stub − TU
+        · offset / saddle bends (non-90°, centerline R): T = R·tan(θ/2)
    BD = bend deduction (cut allowance) = 2T − A
    In 부속(엘보) mode: T=A=BD=0 (no bending allowance; elbows connect straight cuts)          */
-function bendGeom(angleDeg, ctx){
-  if (ctx.mode === 'fit' || !(angleDeg > 0)) return {T:0, A:0, BD:0, R:0, r: ctx.od/2};
+function bendGeom(angleDeg, ctx, kind){
+  if (ctx.mode === 'fit' || !(angleDeg > 0)) return {T:0, A:0, BD:0, R:0, r: ctx.od/2, centerline:false};
   const r = ctx.od / 2;
   const R = Math.max(ctx.tu - r, 1);
   const th = angleDeg * Math.PI / 180;
-  const T = (R + r) * Math.tan(th / 2);
+  const isStub90 = (kind === 'stub90' && Math.abs(angleDeg - 90) < 0.01);
+  const T = isStub90 ? (R + r) : R * Math.tan(th / 2);
   const A = R * th;
-  return {T, A, BD: 2*T - A, R, r};
+  return {T, A, BD: 2*T - A, R, r, centerline: !isStub90};
 }
 /* Offset/Saddle helpers (pure geometry, same in both modes) */
 function offGeom(H, ang){
@@ -624,6 +678,7 @@ const VDIR = [[1,0],[0,1],[-1,0],[0,-1]]; // 0:E 1:S 2:W 3:N  (y down on screen)
 function compile(blocks, ctx, startDir){
   const pts = [{x:0, y:0}];
   const corners = [0];
+  const cornerKind = [null];
   const segs = [];
   const spans = [];
   const obstacles = [];
@@ -634,13 +689,14 @@ function compile(blocks, ctx, startDir){
     const len = Math.hypot(nx - x, ny - y);
     segs.push({len, dir});
     x = nx; y = ny;
-    pts.push({x, y}); corners.push(0);
+    pts.push({x, y}); corners.push(0); cornerKind.push(null);
     return pts.length - 1;
   }
-  function addCorner(angleDeg){
+  function addCorner(angleDeg, kind){
     const idx = pts.length - 1;
     if (corners[idx] > 0.001) conflicts.push(idx);
     corners[idx] += angleDeg;
+    if (kind && !cornerKind[idx]) cornerKind[idx] = kind;
   }
   function polyFromLocal(p0, v, sv, local){
     return local.map(q => ({x: p0.x + v[0]*q[0] + sv[0]*q[1], y: p0.y + v[1]*q[0] + sv[1]*q[1]}));
@@ -660,7 +716,7 @@ function compile(blocks, ctx, startDir){
     }
     else if (b.type === 'bend90'){
       const turn = b.turn === 'L' ? -1 : 1;
-      addCorner(90);
+      addCorner(90, 'stub90');
       dir = (dir + (turn > 0 ? 1 : 3) + 4) % 4;
       spans.push({block:b, bi, type:'bend90', nodes:[s0], segs:[], dir:d0, turn});
     }
@@ -670,9 +726,9 @@ function compile(blocks, ctx, startDir){
       const side = b.side === 'R' ? 1 : -1;                 // -1 = left of travel
       const sv = VDIR[(dir + (side > 0 ? 1 : 3)) % 4];
       const g = offGeom(H, ang);
-      addCorner(ang);
+      addCorner(ang, 'cl');
       const n1 = addSeg(p0.x + v[0]*g.e + sv[0]*H, p0.y + v[1]*g.e + sv[1]*H);
-      addCorner(ang);
+      addCorner(ang, 'cl');
       spans.push({block:b, bi, type:'offset', nodes:[s0, n1], segs:[segs.length-1], dir:d0, side, e:g.e, D:g.D, shrink:g.shrink});
     }
     else if (b.type === 'saddle3'){
@@ -681,13 +737,13 @@ function compile(blocks, ctx, startDir){
       const side = b.side === 'R' ? 1 : -1;
       const sv = VDIR[(dir + (side > 0 ? 1 : 3)) % 4];
       const g = offGeom(H, ang);
-      addCorner(ang);
+      addCorner(ang, 'cl');
       const B = {x: p0.x + v[0]*g.e + sv[0]*H, y: p0.y + v[1]*g.e + sv[1]*H};
       const n1 = addSeg(B.x, B.y);
-      addCorner(2*ang);
+      addCorner(2*ang, 'cl');
       const C = {x: p0.x + 2*v[0]*g.e, y: p0.y + 2*v[1]*g.e};
       const n2 = addSeg(C.x, C.y);
-      addCorner(ang);
+      addCorner(ang, 'cl');
       spans.push({block:b, bi, type:'saddle3', nodes:[s0, n1, n2], segs:[segs.length-2, segs.length-1], dir:d0, side, e:g.e, D:g.D, shrink:g.shrink});
       const w = Math.max(g.e * 0.32, 40);
       obstacles.push({kind:'saddle3', bi, pts: polyFromLocal(p0, v, sv, [[g.e - w, 0], [g.e + w, 0], [g.e + w, H], [g.e - w, H]])});
@@ -699,16 +755,16 @@ function compile(blocks, ctx, startDir){
       const side = b.side === 'R' ? 1 : -1;
       const sv = VDIR[(dir + (side > 0 ? 1 : 3)) % 4];
       const g = offGeom(H, ang);
-      addCorner(ang);
+      addCorner(ang, 'cl');
       const B = {x: p0.x + v[0]*g.e + sv[0]*H, y: p0.y + v[1]*g.e + sv[1]*H};
       const n1 = addSeg(B.x, B.y);
-      addCorner(ang);
+      addCorner(ang, 'cl');
       const C = {x: B.x + v[0]*W, y: B.y + v[1]*W};
       const n2 = addSeg(C.x, C.y);
-      addCorner(ang);
+      addCorner(ang, 'cl');
       const Dp = {x: p0.x + v[0]*(2*g.e + W), y: p0.y + v[1]*(2*g.e + W)};
       const n3 = addSeg(Dp.x, Dp.y);
-      addCorner(ang);
+      addCorner(ang, 'cl');
       spans.push({block:b, bi, type:'saddle4', nodes:[s0, n1, n2, n3], segs:[segs.length-3, segs.length-2, segs.length-1], dir:d0, side, e:g.e, D:g.D, W, shrink:g.shrink});
       obstacles.push({kind:'saddle4', bi, pts: polyFromLocal(p0, v, sv, [[g.e, 0], [g.e + W, 0], [g.e + W, H], [g.e, H]])});
     }
@@ -718,7 +774,7 @@ function compile(blocks, ctx, startDir){
   const lastB = blocks[blocks.length - 1];
   if (lastB && lastB.type !== 'straight'){
     const aLast = corners[corners.length - 1];
-    const gg = bendGeom(aLast, ctx);
+    const gg = bendGeom(aLast, ctx, cornerKind[corners.length - 1]);
     const stub = (ctx.mode === 'bend') ? gg.T : 0;
     const v = VDIR[dir];
     const s0 = pts.length - 1;
@@ -726,14 +782,14 @@ function compile(blocks, ctx, startDir){
     spans.push({block:lastB, bi:blocks.length, type:'stub', nodes:[s0, e], segs:[segs.length-1], dir, forBi: blocks.length - 1});
   }
 
-  return {pts, corners, segs, spans, obstacles, conflicts, startDir: (startDir == null ? 0 : startDir)};
+  return {pts, corners, cornerKind, segs, spans, obstacles, conflicts, startDir: (startDir == null ? 0 : startDir)};
 }
 
 /* Walk the chain → developed length, bend marks (cumulative from A end), issues */
 function analyze(chain, ctx){
-  const {pts, corners, segs, spans, conflicts} = chain;
+  const {pts, corners, cornerKind, segs, spans, conflicts} = chain;
   const n = segs.length;
-  const G = corners.map(a => bendGeom(a, ctx));
+  const G = corners.map((a, i) => bendGeom(a, ctx, cornerKind ? cornerKind[i] : null));
   const marks = [], bends = [], issues = [];
   let dev = 0, angleSum = 0, bdSum = 0, arcSum = 0;
   const lastIsStub = spans.length > 0 && spans[spans.length - 1].type === 'stub';
@@ -743,7 +799,7 @@ function analyze(chain, ctx){
     const aE = (i === n - 1) ? 0 : corners[i+1];
     const gS = G[i], gE = G[i+1];
     if (aS > 0.001){
-      marks.push({pos: dev, angle: aS, node: i});
+      marks.push({pos: dev, angle: aS, node: i, kind: (cornerKind && cornerKind[i]) || 'cl'});
       bends.push({node: i, angle: aS});
       angleSum += aS; bdSum += gS.BD; arcSum += gS.A;
       dev += gS.A;
@@ -763,10 +819,23 @@ function analyze(chain, ctx){
     dev += straight;
   }
   if (conflicts.length) issues.unshift('굽힘 두 개가 같은 위치에 붙어 있어요 — 사이에 일자 구간을 넣어 주세요');
+  // v2: 3-point saddle → symmetric center-based marks (가운데 ① + 양쪽 같은 거리 ②/③)
+  const byNode = {};
+  marks.forEach((m, i) => { byNode[m.node] = i; });
+  spans.forEach(sp => {
+    if (sp.type !== 'saddle3') return;
+    const iL = byNode[sp.nodes[0]], iC = byNode[sp.nodes[1]], iR = byNode[sp.nodes[2]];
+    if (iL == null || iC == null || iR == null) return;
+    if (!(iL < iC && iC < iR)) return;
+    const mid = (marks[iL].pos + marks[iR].pos) / 2;
+    marks[iC].bendStart = marks[iC].pos;   // center-bend arrow position before centering
+    marks[iC].pos = mid;                   // 가운데 ① = 정확히 ②·③의 중점
+    marks[iL].role = 's3L'; marks[iC].role = 's3C'; marks[iR].role = 's3R';
+  });
   // dedupe issues
   const uniq = [];
   issues.forEach(t => { if (uniq.indexOf(t) < 0) uniq.push(t); });
-  return {total: dev, marks, bends, issues: uniq, angleSum, bdSum, arcSum};
+  return markRoles({total: dev, marks, bends, issues: uniq, angleSum, bdSum, arcSum});
 }
 
 function angleState(sum){ if (sum >= 270 - 0.001) return 'r'; if (sum >= 180 - 0.001) return 'a'; return 'g'; }
@@ -783,6 +852,44 @@ function angleLabelLong(st){
 function materials(total, stick){
   const sticks = total > 0.5 ? Math.ceil(total / stick) : 0;
   return {sticks, leftover: sticks > 0 ? Math.max(0, sticks * stick - total) : 0, couplings: Math.max(0, sticks - 1)};
+}
+
+/* field offset multiplier = 1 / sin θ  (e.g. 30° → 2.0, 45° → 1.414, 22.5° → 2.613) */
+function fieldMult(ang){ return 1 / Math.sin(ang * Math.PI / 180); }
+function fmtMult(m){
+  if (Math.abs(m - Math.round(m)) < 1e-9) return m.toFixed(1);
+  return String(Math.round(m * 1000) / 1000);
+}
+function fmtBD(x){ return Math.abs(x) < 10 ? fmt1(x) : fmt(x); }
+
+/* assign display labels: a lone 3-point saddle → ① 가운데, ② 왼쪽, ③ 오른쪽; otherwise ① ② ③ … */
+function markRoles(an){
+  const withRole = an.marks.filter(m => m.role);
+  const single = withRole.length === 3 && an.marks.length === 3;
+  an.marks.forEach((m, i) => {
+    if (single){
+      m.label = m.role === 's3C' ? '①' : m.role === 's3L' ? '②' : '③';
+      m.roleText = m.role === 's3C' ? '가운데' : m.role === 's3L' ? '왼쪽' : '오른쪽';
+    } else {
+      m.label = circ(i + 1);
+      m.roleText = m.role === 's3C' ? '가운데' : m.role === 's3L' ? '왼쪽' : m.role === 's3R' ? '오른쪽' : '';
+    }
+  });
+  return an;
+}
+function fitNoticeHTML(){
+  return `<div class="fitnotice"><b>엘보 치수 공제 준비 중 — 현재는 엘보 개수 집계·참고용</b><span>제조사별 엘보·노멀밴드 길이만큼 직접 빼고 절단하세요. 절단 길이는 현장 밴딩 모드에서 계산합니다.</span></div>`;
+}
+function radiusNoteHTML(ctx){
+  const sp = SPECS[ctx.spec];
+  const R = Math.max(ctx.tu - sp.od / 2, 1);
+  const lim = 6 * sp.inner;
+  if (R < lim) return `<div class="ambernote">참고: 최소 굽힘반경(내경 6배 = ${fmt(lim)}mm) 미만 가능 — 현장 시방 확인 (현재 R ${fmt1(R)}mm)</div>`;
+  return '';
+}
+function tightMarginHTML(mat){
+  if (mat.sticks > 0 && mat.leftover < 100) return `<div class="ambernote">여유 100mm 미만 (${fmt(mat.leftover)}mm) — 절단/나사 여유 부족 주의</div>`;
+  return '';
 }
 
 /* route helpers */
@@ -840,7 +947,7 @@ function quickBlocks(){
   } else if (t === 's3'){
     add({type:'straight', len:v.L1}); add({type:'saddle3', H:v.H, ang:v.ang, side:'L'}); add({type:'straight', len:v.L2});
   } else if (t === 's4'){
-    add({type:'straight', len:v.L1}); add({type:'saddle4', H:v.H, W:v.W, ang:v.ang, side:'L'}); add({type:'straight', len:v.L2});
+    add({type:'straight', len:v.L1}); add({type:'saddle4', H:v.H, W:v.W, ang:v.ang, side:'R'}); add({type:'straight', len:v.L2});
   }
   return blocks;
 }
@@ -860,10 +967,10 @@ function shapeSVG(chain, an, ctx){
   if (!pts || pts.length < 2) return '<div class="empty">경로가 없습니다 — 아래 버튼으로 구간을 놓으세요</div>';
   let minX=1e9, minY=1e9, maxX=-1e9, maxY=-1e9;
   pts.forEach(p => { minX=Math.min(minX,p.x); minY=Math.min(minY,p.y); maxX=Math.max(maxX,p.x); maxY=Math.max(maxY,p.y); });
-  const W = 360, padX = 34, padT = 30, padB = 24;
+  const W = 360, padX = 44, padT = 40, padB = 48;
   const spanX = Math.max(maxX - minX, 1), spanY = Math.max(maxY - minY, 1);
   const availW = W - padX * 2;
-  let scale = Math.min(availW / spanX, 128 / spanY, 0.9);
+  let scale = Math.min(availW / spanX, 138 / spanY, 0.9);
   if (!(scale > 0)) scale = 0.1;
   const usedW = spanX * scale, usedH = spanY * scale;
   const offX = padX + (availW - usedW) / 2;
@@ -876,6 +983,9 @@ function shapeSVG(chain, an, ctx){
   chain.obstacles.forEach(o => {
     const p = o.pts.map(q => X(q.x).toFixed(1) + ',' + Y(q.y).toFixed(1)).join(' ');
     s += `<polygon points="${p}" fill="#E6EBF1" stroke="#BCC5D0" stroke-width="1.4" stroke-linejoin="round"/>`;
+    let qx = 0, qy = 0; o.pts.forEach(q => { qx += X(q.x); qy += Y(q.y); });
+    qx /= o.pts.length; qy /= o.pts.length;
+    s += `<text x="${qx.toFixed(1)}" y="${(qy + 5).toFixed(1)}" text-anchor="middle" class="obslbl">보</text>`;
   });
   // pipe
   const pl = pts.map(p => X(p.x).toFixed(1) + ',' + Y(p.y).toFixed(1)).join(' ');
@@ -896,16 +1006,18 @@ function shapeSVG(chain, an, ctx){
       const mx = (X(p0.x) + X(p1.x)) / 2, my = (Y(p0.y) + Y(p1.y)) / 2;
       const horiz = Math.abs(p1.x - p0.x) >= Math.abs(p1.y - p0.y);
       let tx, ty, anchor;
-      if (horiz){ tx = mx; ty = my - 9; anchor = 'middle'; }
-      else { tx = mx + 9; ty = my + 4; anchor = 'start'; }
+      if (horiz){ tx = mx; ty = my - 12; anchor = 'middle'; }
+      else { tx = mx + 13; ty = my + 6; anchor = 'start'; }
       s += `<text x="${tx.toFixed(1)}" y="${ty.toFixed(1)}" text-anchor="${anchor}" class="lbl big">${fmt(b.len)}</text>`;
     } else {
       let bx0=1e9, by0=1e9, bx1=-1e9, by1=-1e9;
       nd.forEach(i => { const q = pts[i]; bx0=Math.min(bx0,X(q.x)); bx1=Math.max(bx1,X(q.x)); by0=Math.min(by0,Y(q.y)); by1=Math.max(by1,Y(q.y)); });
-      let tx = (bx0 + bx1) / 2, ty = by0 - 6, anchor = 'middle';
-      if (tx < 52){ tx = Math.max(4, bx0); anchor = 'start'; }
-      if (tx > W - 52){ tx = Math.min(W - 4, bx1); anchor = 'end'; }
-      s += `<text x="${tx.toFixed(1)}" y="${Math.max(12, ty).toFixed(1)}" text-anchor="${anchor}" class="lbl">${esc(blockLabelText(b))}</text>`;
+      const yEnd = Math.max(Y(pts[nd[0]].y), Y(pts[nd[nd.length - 1]].y));
+      const below = by1 > yEnd + 1;
+      let tx = (bx0 + bx1) / 2, ty = below ? (by1 + 22) : (by0 - 9), anchor = 'middle';
+      if (tx < 62){ tx = Math.max(4, bx0); anchor = 'start'; }
+      if (tx > W - 62){ tx = Math.min(W - 4, bx1); anchor = 'end'; }
+      s += `<text x="${tx.toFixed(1)}" y="${Math.max(19, ty).toFixed(1)}" text-anchor="${anchor}" class="lbl">${esc(blockLabelText(b))}</text>`;
     }
   });
   // A / B end markers
@@ -913,10 +1025,10 @@ function shapeSVG(chain, an, ctx){
   const ax = X(a.x), ay = Y(a.y), bx = X(bEnd.x), by = Y(bEnd.y);
   s += `<circle cx="${ax.toFixed(1)}" cy="${ay.toFixed(1)}" r="6" fill="#C9281C" stroke="#fff" stroke-width="2"/>`;
   s += `<circle cx="${bx.toFixed(1)}" cy="${by.toFixed(1)}" r="6" fill="#1D4ED8" stroke="#fff" stroke-width="2"/>`;
-  const aAnchor = ax < 40 ? 'start' : 'end';
-  const bAnchor = bx > W - 40 ? 'end' : 'start';
-  s += `<text x="${(aAnchor === 'end' ? ax - 9 : ax + 9).toFixed(1)}" y="${(ay + 14).toFixed(1)}" text-anchor="${aAnchor}" class="lbl end" fill="#C9281C">A끝</text>`;
-  s += `<text x="${(bAnchor === 'end' ? bx - 9 : bx + 9).toFixed(1)}" y="${(by + 14).toFixed(1)}" text-anchor="${bAnchor}" class="lbl end" fill="#1D4ED8">B끝</text>`;
+  const aAnchor = ax < 50 ? 'start' : 'end';
+  const bAnchor = bx > W - 50 ? 'end' : 'start';
+  s += `<text x="${(aAnchor === 'end' ? ax - 10 : ax + 10).toFixed(1)}" y="${(ay + 18).toFixed(1)}" text-anchor="${aAnchor}" class="lbl end" fill="#C9281C">A끝</text>`;
+  s += `<text x="${(bAnchor === 'end' ? bx - 10 : bx + 10).toFixed(1)}" y="${(by + 18).toFixed(1)}" text-anchor="${bAnchor}" class="lbl end" fill="#1D4ED8">B끝</text>`;
   s += '</svg>';
   return s;
 }
@@ -924,23 +1036,23 @@ function shapeSVG(chain, an, ctx){
 /* Straight-pipe marking ruler (cumulative mm from A end) */
 function rulerSVG(an){
   const total = Math.max(an.total, 1);
-  const W = 360, x0 = 26, x1 = 334;
-  const yBar = 34;
+  const W = 360, x0 = 30, x1 = 330;
+  const yBar = 44;
   const marks = an.marks || [];
   const placed = [];
   let levels = 0;
   const items = marks.map((m, mi) => {
     const px = x0 + clamp(m.pos / total, 0, 1) * (x1 - x0);
     let lv = 0;
-    while (placed.some(p => p.lv === lv && Math.abs(p.x - px) < 58)) lv++;
+    while (placed.some(p => p.lv === lv && Math.abs(p.x - px) < 80)) lv++;
     placed.push({x: px, lv});
     levels = Math.max(levels, lv + 1);
-    return {px, lv, pos: m.pos, label: circ(mi + 1)};
+    return {px, lv, pos: m.pos, label: m.label || circ(mi + 1)};
   });
-  const H = 52 + Math.max(1, levels) * 15;
+  const H = 72 + Math.max(1, levels) * 22;
   let s = `<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="곧은 관 마킹 줄자">`;
-  s += `<text x="${x0}" y="13" font-size="11" font-weight="800" fill="#C9281C">A끝 0</text>`;
-  s += `<text x="${x1}" y="13" text-anchor="end" font-size="11" font-weight="800" fill="#1D4ED8">B끝 ${fmt(an.total)}</text>`;
+  s += `<text x="${x0}" y="19" text-anchor="start" class="rtxt end" fill="#C9281C">A끝 0</text>`;
+  s += `<text x="${x1}" y="19" text-anchor="end" class="rtxt end" fill="#1D4ED8">B끝 ${fmt(an.total)}</text>`;
   s += `<line x1="${x0}" y1="${yBar}" x2="${x1}" y2="${yBar}" stroke="#111214" stroke-width="7" stroke-linecap="round"/>`;
   s += `<circle cx="${x0}" cy="${yBar}" r="5.5" fill="#C9281C"/><circle cx="${x1}" cy="${yBar}" r="5.5" fill="#1D4ED8"/>`;
   // faint ticks every 500mm
@@ -951,13 +1063,13 @@ function rulerSVG(an){
   items.forEach(it => {
     s += `<line x1="${it.px.toFixed(1)}" y1="${yBar - 12}" x2="${it.px.toFixed(1)}" y2="${yBar + 12}" stroke="#E2570C" stroke-width="2.4"/>`;
     s += `<circle cx="${it.px.toFixed(1)}" cy="${yBar}" r="3.4" fill="#fff" stroke="#E2570C" stroke-width="2"/>`;
-    const ty = 52 + it.lv * 15;
+    const ty = 70 + it.lv * 22;
     let anchor = 'middle', tx = it.px;
-    if (it.px < 46){ anchor = 'start'; tx = Math.max(4, it.px - 2); }
-    if (it.px > W - 46){ anchor = 'end'; tx = Math.min(W - 4, it.px + 2); }
-    s += `<text x="${tx.toFixed(1)}" y="${ty}" text-anchor="${anchor}" font-size="11" font-weight="800" fill="#111214">${it.label} ${fmt(it.pos)}</text>`;
+    if (it.px < 58){ anchor = 'start'; tx = Math.max(2, it.px - 2); }
+    if (it.px > W - 58){ anchor = 'end'; tx = Math.min(W - 2, it.px + 2); }
+    s += `<text x="${tx.toFixed(1)}" y="${ty}" text-anchor="${anchor}" class="rtxt" fill="#111214">${it.label} ${fmt(it.pos)}</text>`;
   });
-  if (!marks.length) s += `<text x="${W/2}" y="60" text-anchor="middle" font-size="11.5" font-weight="700" fill="#565D67">굽힘 마크 없음 — 일자 구간만 있습니다</text>`;
+  if (!marks.length) s += `<text x="${W/2}" y="76" text-anchor="middle" class="rtxt note">굽힘 마크 없음 — 일자 구간만 있습니다</text>`;
   s += '</svg>';
   return s;
 }
@@ -1009,6 +1121,9 @@ function routeCanvasSVG(chain, an){
   chain.obstacles.forEach(o => {
     const p = o.pts.map(q => q.x.toFixed(1) + ',' + q.y.toFixed(1)).join(' ');
     s += `<polygon points="${p}" fill="#E6EBF1" stroke="#BCC5D0" stroke-width="${(vw*0.003).toFixed(2)}" stroke-linejoin="round"/>`;
+    let qx = 0, qy = 0; o.pts.forEach(q => { qx += q.x; qy += q.y; });
+    qx /= o.pts.length; qy /= o.pts.length;
+    s += `<text x="${qx.toFixed(1)}" y="${qy.toFixed(1)}" text-anchor="middle" dominant-baseline="central" font-size="${(vw*0.036).toFixed(2)}" font-weight="700" fill="#7A818B" style="pointer-events:none">보</text>`;
   });
 
   // pipe blocks
@@ -1047,9 +1162,9 @@ function routeCanvasSVG(chain, an){
       const p0 = pts[nd[0]], p1 = pts[nd[1]];
       const mx = (p0.x + p1.x) / 2, my = (p0.y + p1.y) / 2;
       const horiz = Math.abs(p1.x - p0.x) >= Math.abs(p1.y - p0.y);
-      const off = vw * 0.03;
+      const off = vw * 0.040;
       const tx = horiz ? mx : mx + off, ty = horiz ? my - off * 0.7 : my + off * 0.25;
-      s += `<text x="${tx.toFixed(1)}" y="${ty.toFixed(1)}" text-anchor="${horiz ? 'middle' : 'start'}" font-size="${(vw*0.032).toFixed(2)}" font-weight="800" fill="#111214" stroke="#FBFCFD" stroke-width="${(vw*0.008).toFixed(2)}" paint-order="stroke" stroke-linejoin="round" style="pointer-events:none">${fmt(b.len)}</text>`;
+      s += `<text x="${tx.toFixed(1)}" y="${ty.toFixed(1)}" text-anchor="${horiz ? 'middle' : 'start'}" font-size="${(vw*0.046).toFixed(2)}" font-weight="800" fill="#111214" stroke="#FBFCFD" stroke-width="${(vw*0.011).toFixed(2)}" paint-order="stroke" stroke-linejoin="round" style="pointer-events:none">${fmt(b.len)}</text>`;
     }
   });
   s += '</g>';
@@ -1059,8 +1174,8 @@ function routeCanvasSVG(chain, an){
     const a = pts[0], be = pts[pts.length - 1];
     s += `<circle cx="${a.x}" cy="${a.y}" r="${(vw*0.012).toFixed(2)}" fill="#C9281C" stroke="#fff" stroke-width="${(vw*0.004).toFixed(2)}"/>`;
     s += `<circle cx="${be.x}" cy="${be.y}" r="${(vw*0.012).toFixed(2)}" fill="#1D4ED8" stroke="#fff" stroke-width="${(vw*0.004).toFixed(2)}"/>`;
-    s += `<text x="${a.x}" y="${(a.y - vw*0.02).toFixed(1)}" text-anchor="middle" font-size="${(vw*0.032).toFixed(2)}" font-weight="800" fill="#C9281C">A</text>`;
-    s += `<text x="${be.x}" y="${(be.y - vw*0.02).toFixed(1)}" text-anchor="middle" font-size="${(vw*0.032).toFixed(2)}" font-weight="800" fill="#1D4ED8">B</text>`;
+    s += `<text x="${a.x}" y="${(a.y - vw*0.028).toFixed(1)}" text-anchor="middle" font-size="${(vw*0.046).toFixed(2)}" font-weight="800" fill="#C9281C">A</text>`;
+    s += `<text x="${be.x}" y="${(be.y - vw*0.028).toFixed(1)}" text-anchor="middle" font-size="${(vw*0.046).toFixed(2)}" font-weight="800" fill="#1D4ED8">B</text>`;
   }
   svg.setAttribute('viewBox', `${vx.toFixed(2)} ${vy.toFixed(2)} ${vw.toFixed(2)} ${vh.toFixed(2)}`);
   svg.style.aspectRatio = vw + ' / ' + vh;
@@ -1113,7 +1228,30 @@ function renderHome(){
         <li>규격·공제값·정척은 <b>후강 G22</b> / <b>내 벤더</b>에서 바꿔 저장</li>
       </ol>
     </div>`;
-  $('#homeFoot').textContent = `${sp.label} · 공제값 ${fmt0(tu)}mm${isRef ? '(참고값)' : ''} · 정척 ${fmt(state.stick)}mm · 시방서 270° 기준 (현장 확인)`;
+  $('#homeFoot').textContent = `${sp.label} · 공제값 ${fmt0(tu)}mm${isRef ? '(참고값)' : ''} · 정척 ${fmt(state.stick)}mm · 시방서 270° 기준 (현장 확인) · v${APP_VERSION}`;
+  updateA2hsTip();
+  updateFontBtn();
+}
+function isStandalone(){
+  try {
+    if (window.matchMedia && window.matchMedia('(display-mode: standalone)').matches) return true;
+    if (window.navigator.standalone === true) return true;
+  } catch(e){}
+  return false;
+}
+function updateA2hsTip(){
+  const tip = $('#a2hsTip'); if (!tip) return;
+  tip.hidden = isStandalone() || store.get(K.a2hs) === '1';
+}
+function applyFont(){
+  document.documentElement.classList.toggle('bigfont', !!state.fontBig);
+  updateFontBtn();
+}
+function updateFontBtn(){
+  const b = $('#fontToggle'); if (!b) return;
+  b.textContent = state.fontBig ? '글자 보통' : '글자 크게';
+  b.setAttribute('aria-pressed', state.fontBig ? 'true' : 'false');
+  b.classList.toggle('has', !!state.fontBig);
 }
 function updateCard(el, html){
   if (!el) return;
@@ -1127,8 +1265,18 @@ function issuesHTML(list){
 }
 function marksHTML(an){
   if (!an.marks || !an.marks.length) return '';
-  return `<div class="cap" style="margin-top:9px">${state.mode === 'bend' ? '굽힘 시작 마크 — 관 끝(A)에서 누적 mm (줄자로 재서 마킹)' : '절단 위치 — A끝에서 누적 mm'}</div>
-    <div class="marks">` + an.marks.map((m, i) => `<span class="mk"><i>${circ(i + 1)}</i><b>${fmt(m.pos)} mm</b></span>`).join('') + `</div>`;
+  const fit = state.mode === 'fit';
+  let h = `<div class="cap" style="margin-top:9px">${fit ? '참고 위치 — 관 끝(A)에서 누적 mm (엘보 공제 전)' : '마크 위치 = 벤더 화살표(앞쪽 기준선) — 관 끝(A)에서 누적 mm'}</div>`;
+  h += `<div class="marks">` + an.marks.map((m, i) => `<span class="mk"><i>${m.label || circ(i + 1)}</i>${m.roleText ? `<em>${m.roleText}</em>` : ''}<b>${fmt(m.pos)} mm</b></span>`).join('') + `</div>`;
+  const c = an.marks.find(m => m.role === 's3C'), l = an.marks.find(m => m.role === 's3L'), r = an.marks.find(m => m.role === 's3R');
+  if (c && l && r){
+    const dl = c.pos - l.pos, dr = r.pos - c.pos;
+    h += `<div class="cap" style="margin-top:6px">가운데 ± ${fmt1(dl)}mm (좌우 ${Math.abs(dl - dr) < 0.001 ? '같음 ✓' : '다름'})</div>`;
+  } else if (an.marks.length >= 2){
+    h += `<div class="cap" style="margin-top:6px">마크 간 이동: ` + an.marks.slice(1).map((m, i) => `${an.marks[i].label || circ(i + 1)}→${m.label || circ(i + 2)} ${fmt1(m.pos - an.marks[i].pos)}mm`).join(' · ') + `</div>`;
+  }
+  h += `<div class="cap" style="margin-top:4px">벤더 모델에 따라 화살표·노치 위치가 조금 다를 수 있어요.</div>`;
+  return h;
 }
 
 /* =========================================================
@@ -1147,11 +1295,17 @@ function renderQuickInputs(){
     h += `<div class="cap">한 번의 90° 굽힘 — 두 변 길이의 합에서 공제값(테이크업)을 한 번 뺍니다.</div>`;
   } else {
     const names = {off:'오프셋 (두 번 굽힘)', s3:'3점 새들 (보·관 넘기)', s4:'4점 새들 (보 감싸 넘기)'};
-    h += `<div class="card-h"><span>${names[t]}</span><span class="cap">${t === 's4' ? '깊이 · 폭 · 각도' : '깊이 · 각도'}</span></div>`;
-    h += qField('H', '깊이 H (mm)', v.H, true);
-    if (t === 's4') h += qField('W', '폭 W (mm) — 보·장애물 폭', v.W, false);
+    h += `<div class="card-h"><span>${names[t]}</span><span class="cap">${t === 's4' ? '장애물(보) 크기' : '깊이 · 각도'}</span></div>`;
+    if (t === 's4'){
+      h += qField('H', '보 높이(깊이) mm', v.H, true);
+      h += qField('W', '보 폭(가로) mm', v.W, false);
+      h += `<div class="cap" style="margin:-3px 0 10px">보에 닿지 않게 여유(+20~30mm)를 더해 입력하세요</div>`;
+    } else {
+      h += qField('H', '깊이 H (mm)', v.H, true);
+    }
     h += `<div class="label">${t === 's3' ? '바깥 굽힘 각도 (가운데 = 2×)' : '굽힘 각도'}</div>`;
-    h += `<div class="presets">` + ANGLES.map(a => `<button class="${v.ang === a ? 'on' : ''}" data-act="qang" data-ang="${a}">${a}°${t === 's3' ? `<small>가운데 ${a*2}°</small>` : ''}</button>`).join('') + `</div>`;
+    h += `<div class="presets">` + ANGLES.map(a => `<button class="${v.ang === a ? 'on' : ''}" data-act="qang" data-ang="${a}">${a}°</button>`).join('') + `</div>`;
+    if (t === 's3') h += `<div class="cap" style="margin:-3px 0 10px">가운데 굽힘 각도 = 바깥 각도 × 2 → 지금 <b>${v.ang * 2}°</b></div>`;
     h += `<div class="qf2">${qField('L1', 'A끝 ~ 첫 굽힘 (mm)', v.L1, false)}${qField('L2', '마지막 굽힘 ~ B끝 (mm)', v.L2, false)}</div>`;
   }
   $('#qInputs').innerHTML = h;
@@ -1170,68 +1324,112 @@ function renderQuickResults(){
   const mat = materials(an.total, state.stick);
   const angSt = angleState(an.angleSum);
   const isRef = isRefTU(state.spec);
-  const resLabel = state.mode === 'bend' ? '절단 길이' : '필요 길이 (부속 조립)';
-  const rows = [];
-  if (state.mode === 'bend'){
-    const g90 = bendGeom(90, ctx);
+  const fit = state.mode === 'fit';
+  const sp = SPECS[state.spec];
+  const R = Math.max(ctx.tu - sp.od / 2, 1);
+  const resLabel = fit ? '참고 합계 (엘보 공제 전)' : '절단 길이';
+
+  const secPrec = [], secRef = [], fitRows = [];
+
+  if (!fit){
     if (t === '90'){
-      rows.push(['계산식', `${fmt(v.L1)} + ${fmt(v.L2)} − 공제 ${fmt(g90.BD)}`]);
-      rows.push(['굽힘 공제 (1회)', `−${fmt(g90.BD)}mm`]);
-      rows.push(['굽힘 시작 마크 ①', `A끝에서 ${fmt(v.L1 - g90.T)}mm`]);
+      const g90 = bendGeom(90, ctx, 'stub90');
+      secPrec.push(['계산식', `${fmt(v.L1)} + ${fmt(v.L2)} − 공제 ${fmt(g90.BD)}`]);
+      secPrec.push(['굽힘 공제 (1회)', `−${fmt(g90.BD)}mm`]);
+      secPrec.push(['굽힘 시작 마크 ①', `A끝에서 ${fmt(an.marks[0].pos)}mm (= ${fmt(v.L1)} − ${fmt(g90.T)})`]);
     } else if (t === 'off'){
-      const g = offGeom(v.H, v.ang), bd = bendGeom(v.ang, ctx).BD;
-      rows.push(['경사 길이 D', `${fmt(g.D)}mm (H ÷ sin ${v.ang}°)`]);
-      rows.push(['당김 shrink', `${fmt(g.shrink)}mm (H × tan ${v.ang/2}°)`]);
-      rows.push(['굽힘 공제 2회', `−${fmt(bd * 2)}mm`]);
+      const g = offGeom(v.H, v.ang), th = bendGeom(v.ang, ctx, 'cl');
+      const travel = an.marks.length > 1 ? an.marks[1].pos - an.marks[0].pos : 0;
+      secPrec.push(['①→② 마크 이동 (중심선 R)', `${fmt1(travel)} mm`]);
+      secPrec.push(['경사 길이 D', `${fmt(g.D)} mm (H ÷ sin ${v.ang}°)`]);
+      secPrec.push(['당김(shrink)', `${fmt(g.shrink)} mm (H × tan ${v.ang / 2}°)`]);
+      secPrec.push(['굽힘 공제 (2회)', `−${fmtBD(th.BD * 2)} mm`]);
+      secRef.push([`배수 × ${fmtMult(fieldMult(v.ang))} (1 ÷ sin ${v.ang}°)`, `${fmt(v.H)} × ${fmtMult(fieldMult(v.ang))} = ${fmt(g.D)} mm`]);
     } else if (t === 's3'){
-      const g = offGeom(v.H, v.ang), bd1 = bendGeom(v.ang, ctx).BD, bd2 = bendGeom(v.ang * 2, ctx).BD;
-      rows.push(['경사 d × 2', `${fmt(g.D)}mm × 2 (H ÷ sin ${v.ang}°)`]);
-      rows.push(['당김 shrink', `${fmt(g.shrink * 2)}mm (2 × H × tan ${v.ang/2}°)`]);
-      rows.push(['굽힘 공제', `−${fmt(bd1 * 2 + bd2)}mm (${v.ang}°×2 + ${v.ang*2}°×1)`]);
+      const g = offGeom(v.H, v.ang);
+      const l = an.marks.find(m => m.role === 's3L'), c = an.marks.find(m => m.role === 's3C'), r = an.marks.find(m => m.role === 's3R');
+      const d = (c && l) ? c.pos - l.pos : 0;
+      secPrec.push(['① 가운데 (장애물 중심)', `${fmt(c.pos)} mm`]);
+      secPrec.push(['② 왼쪽', `${fmt(l.pos)} mm (가운데 − ${fmt1(d)})`]);
+      secPrec.push(['③ 오른쪽', `${fmt(r.pos)} mm (가운데 + ${fmt1(d)})`]);
+      secPrec.push(['좌·우 마크 간격 (정밀)', `${fmt1(d)} mm · 좌우 같음`]);
+      secPrec.push(['당김(shrink)', `${fmt(g.shrink * 2)} mm (2 × H × tan ${v.ang / 2}°)`]);
+      if (c && c.bendStart != null) secPrec.push([`가운데 굽힘(${v.ang * 2}°) 화살표 시작`, `${fmt(c.bendStart)} mm (① − ${fmt1(c.pos - c.bendStart)})`]);
+      secRef.push([`가운데 ± H × ${fmtMult(fieldMult(v.ang))} (1 ÷ sin ${v.ang}°)`, `± ${fmt(g.D)} mm`]);
+      if (Math.abs(v.ang - 22.5) < 0.01){
+        secRef.push(['인쇄표 배수 × 2.5 (45° 센터)', `가운데 ± ${fmt(v.H * 2.5)} mm`]);
+        secRef.push(['인쇄표 당김 3/16″/inch', `${fmt(v.H * 0.1875)} mm (정밀 ${fmt(g.shrink * 2)} mm)`]);
+      }
+      if (Math.abs(v.ang - 30) < 0.01) secRef.push(['인쇄표 배수 × 2.0 (60° 센터)', `가운데 ± ${fmt(v.H * 2.0)} mm`]);
     } else if (t === 's4'){
-      const g = offGeom(v.H, v.ang), bd = bendGeom(v.ang, ctx).BD;
-      rows.push(['경사 d × 2', `${fmt(g.D)}mm × 2 (H ÷ sin ${v.ang}°)`]);
-      rows.push(['상단 수평 W', `${fmt(v.W)}mm`]);
-      rows.push(['경사 여분', `${fmt(g.shrink * 2)}mm (2 × H × tan ${v.ang/2}°)`]);
-      rows.push(['굽힘 공제 4회', `−${fmt(bd * 4)}mm`]);
+      const g = offGeom(v.H, v.ang), th = bendGeom(v.ang, ctx, 'cl');
+      const travelSide = an.marks.length > 1 ? an.marks[1].pos - an.marks[0].pos : 0;
+      const travelTop = an.marks.length > 2 ? an.marks[2].pos - an.marks[1].pos : 0;
+      secPrec.push(['경사 마크 이동 (①→② · ③→④)', `${fmt1(travelSide)} mm`]);
+      secPrec.push(['상단 마크 이동 (②→③)', `${fmt1(travelTop)} mm`]);
+      secPrec.push(['당김(shrink)', `${fmt(g.shrink * 2)} mm (2 × H × tan ${v.ang / 2}°)`]);
+      secPrec.push(['굽힘 공제 (4회)', `−${fmtBD(th.BD * 4)} mm`]);
+      secRef.push([`경사 ${v.ang}° × ${fmtMult(fieldMult(v.ang))} (1 ÷ sin ${v.ang}°)`, `${fmt(v.H)} × ${fmtMult(fieldMult(v.ang))} = ${fmt(g.D)} mm`]);
+      secRef.push(['상단 폭 W', `${fmt(v.W)} mm`]);
     }
   } else {
-    const els = t === '90' ? '90°' : t === 'off' ? `${v.ang}° × 2` : t === 's3' ? `${v.ang}° / ${v.ang*2}° / ${v.ang}°` : `${v.ang}° × 4`;
-    rows.push(['엘보 개수', `${an.bends.length}개 (${els})`]);
-    if (t === 'off') rows.push(['경사 길이 D', `${fmt(offGeom(v.H, v.ang).D)}mm`]);
-    if (t === 's3') rows.push(['경사 d × 2', `${fmt(offGeom(v.H, v.ang).D * 2)}mm`]);
-    if (t === 's4') rows.push(['경사 d × 2 + 상단 W', `${fmt(offGeom(v.H, v.ang).D * 2)} + ${fmt(v.W)}mm`]);
-    rows.push(['굽힘 공제', '없음 — 구간 길이를 그대로 더함']);
+    const els = t === '90' ? '90°' : t === 'off' ? `${v.ang}° × 2` : t === 's3' ? `${v.ang}° / ${v.ang * 2}° / ${v.ang}°` : `${v.ang}° × 4`;
+    fitRows.push(['엘보 개수', `${an.bends.length}개 (${els})`]);
+    if (t === 'off') fitRows.push(['경사 길이 D', `${fmt(offGeom(v.H, v.ang).D)}mm`]);
+    if (t === 's3') fitRows.push(['경사 d × 2', `${fmt(offGeom(v.H, v.ang).D * 2)}mm`]);
+    if (t === 's4') fitRows.push(['경사 d × 2', `${fmt(offGeom(v.H, v.ang).D * 2)}mm`]);
+    fitRows.push(['굽힘 공제', '없음 — 구간 길이를 그대로 더한 참고값']);
   }
-  let h = `<div class="card-h"><span>결과</span><span class="cap">${state.mode === 'bend' ? '현장 밴딩' : '부속(엘보) 조립'}</span></div>`;
+
+  let h = `<div class="card-h"><span>결과</span><span class="cap">${fit ? '부속(엘보) 조립' : '현장 밴딩'} · v${APP_VERSION}</span></div>`;
+  if (fit) h += fitNoticeHTML();
   h += `<div class="totalrow"><div><span class="cap">${resLabel}</span><div class="res-num">${fmt(an.total)}<span class="res-unit">mm</span></div></div></div>`;
-  h += `<div class="dl">` + rows.map(r => `<div class="row"><span>${esc(r[0])}</span><b>${esc(r[1])}</b></div>`).join('') + `</div>`;
+  if (!fit){
+    h += `<div class="calc-sec"><div class="sec-t">정밀 계산 (중심선 R 기준 · R ${fmt1(R)}mm)</div><div class="dl">` +
+      secPrec.map(r => `<div class="row"><span>${esc(r[0])}</span><b>${esc(r[1])}</b></div>`).join('') + `</div></div>`;
+    if (secRef.length){
+      h += `<div class="calc-sec ref"><div class="sec-t">현장 배수 참고</div><div class="dl">` +
+        secRef.map(r => `<div class="row"><span>${esc(r[0])}</span><b>${esc(r[1])}</b></div>`).join('') + `</div></div>`;
+    }
+  } else {
+    h += `<div class="calc-sec"><div class="sec-t">엘보 집계 (참고)</div><div class="dl">` +
+      fitRows.map(r => `<div class="row"><span>${esc(r[0])}</span><b>${esc(r[1])}</b></div>`).join('') + `</div></div>`;
+  }
   h += `<div class="sg">
-      <div class="cell"><span>정척(${fmt(state.stick)}mm) 본수</span><b>${mat.sticks}본</b></div>
+      <div class="cell"><span>정척 ${fmt(state.stick)}mm</span><b>${mat.sticks}본</b></div>
       <div class="cell"><span>커플링</span><b>${mat.couplings}개</b></div>
       <div class="cell"><span>마지막 자투리</span><b>${fmt(mat.leftover)}mm</b></div>
-      <div class="cell"><span>${state.mode === 'bend' ? '굽힘 공제 합계' : '엘보'}</span><b>${state.mode === 'bend' ? '−' + fmt(an.bdSum) + 'mm' : an.bends.length + '개'}</b></div>
+      <div class="cell"><span>${fit ? '엘보' : '굽힘 공제 합계'}</span><b>${fit ? an.bends.length + '개' : '−' + fmt(an.bdSum) + 'mm'}</b></div>
     </div>`;
   h += `<div class="angbadge ${angSt}"><span>누적 굽힘 각도 ${fmt0(an.angleSum)}°</span><b>${angleLabel(angSt)}</b></div>`;
   h += `<div class="angnote ${angSt === 'r' ? 'r' : ''}">${angleLabelLong(angSt)} · 현장 시방서 기준 270° 기준 (현장 확인)${angSt === 'r' ? ' — 270° 초과(풀박스 검토)' : ''}</div>`;
+  if (!fit) h += radiusNoteHTML(ctx);
+  h += tightMarginHTML(mat);
   h += issuesHTML(blockIssues(blocks).concat(an.issues));
   if (isRef){
-    h += `<button class="refnote" data-act="openSheet"><span>공제값 ${fmt0(ctx.tu)}mm · <b>참고값</b> 사용 중 · 실측 저장 권장</span><span>›</span></button>`;
+    h += `<button class="refnote" data-act="openSheet"><span>공제값 ${fmt0(ctx.tu)}mm · <b>참고값</b> 사용 중 · 내 벤더로 1회 실측 필수</span><span>›</span></button>`;
   } else {
-    h += `<div class="cap" style="margin-top:8px">내 벤더 공제값 ${fmt0(ctx.tu)}mm 적용 중 (${SPECS[state.spec].label})</div>`;
+    h += `<div class="cap" style="margin-top:8px">내 벤더 공제값 ${fmt0(ctx.tu)}mm 적용 중 (${sp.label})${fit ? '' : ' · 90°는 공제값, 그 외 각도는 중심선 R 기준'}</div>`;
   }
   $('#qSummary').innerHTML = h;
 
   $('#qDiagram').innerHTML = `<div class="card-h"><span>배관 모양 · A끝 → B끝</span><span class="cap">그림 비율 아님</span></div>` +
     shapeSVG(chain, an, ctx) +
     `<div class="legend"><span class="lg-a">A끝</span><span class="lg-b">B끝</span></div>`;
-  $('#qRuler').innerHTML = `<div class="card-h"><span>${state.mode === 'bend' ? '곧은 관 마킹 줄자' : '절단 줄자'}</span><span class="cap">A끝 빨강 → B끝 파랑</span></div>` +
+  $('#qRuler').innerHTML = `<div class="card-h"><span>${fit ? '절단 참고 줄자' : '곧은 관 마킹 줄자'}</span><span class="cap">A끝 빨강 → B끝 파랑</span></div>` +
     rulerSVG(an) + marksHTML(an);
 }
 
 /* =========================================================
    ROUTE BUILDER RENDER
    ========================================================= */
+function sideLabel(dir, side){
+  const sv = VDIR[(dir + (side === 'R' ? 1 : 3)) % 4];
+  if (sv[1] === -1) return '위로 (∩)';
+  if (sv[1] === 1) return '아래로 (∪)';
+  if (sv[0] === 1) return '오른쪽';
+  return '왼쪽';
+}
 function editorHTML(){
   const b = selectedBlock();
   if (!b){
@@ -1262,27 +1460,33 @@ function editorHTML(){
   const isOff = b.type === 'offset', isS3 = b.type === 'saddle3', isS4 = b.type === 'saddle4';
   const title = isOff ? '오프셋' : isS3 ? '3점 새들' : '4점 새들';
   const ctx = ctxNow(), g = offGeom(b.H, b.ang);
+  const th = bendGeom(b.ang, ctx, 'cl'), th2 = bendGeom(b.ang * 2, ctx, 'cl');
+  const Sd = g.D - th.T - th2.T;
+  const mv = th.A + g.D - 2 * th.T;                 // centerline mark travel for one slope
   let derived = '';
-  if (isOff) derived = `경사 ${fmt(g.D)}mm · 당김 ${fmt(g.shrink)}mm`;
-  if (isS3) derived = `경사 ${fmt(g.D)}mm × 2 · 당김 ${fmt(g.shrink * 2)}mm`;
-  if (isS4) derived = `경사 ${fmt(g.D)}mm × 2 · 경사 여분 ${fmt(g.shrink * 2)}mm`;
+  if (isOff) derived = `경사 ${fmt(g.D)}mm · 당김 ${fmt(g.shrink)}mm · 마크 이동(정밀) ${fmt1(mv)}mm · 현장 배수 ×${fmtMult(fieldMult(b.ang))} = ${fmt(g.D)}mm`;
+  if (isS3) derived = `중심선 마크 가운데 ± ${fmt1(th.A / 2 + Sd + th2.A / 2)}mm · 당김 ${fmt(g.shrink * 2)}mm · 현장 배수 ×${fmtMult(fieldMult(b.ang))} = ${fmt(g.D)}mm`;
+  if (isS4) derived = `경사 마크 이동 ${fmt1(mv)}mm · 상단 ${fmt1(th.A + b.W - 2 * th.T)}mm · 당김 ${fmt(g.shrink * 2)}mm · 현장 배수 ×${fmtMult(fieldMult(b.ang))} = ${fmt(g.D)}mm`;
   if (state.mode === 'bend'){
-    const bd = bendGeom(b.ang, ctx).BD;
-    derived += isS4 ? ` · 굽힘 공제 4×${fmt(bd)}` : isS3 ? ` · 굽힘 공제 ${fmt(bd * 2 + bendGeom(b.ang * 2, ctx).BD)}` : ` · 굽힘 공제 2×${fmt(bd)}`;
+    derived += isS4 ? ` · 굽힘 공제 4×${fmtBD(th.BD)}` : isS3 ? ` · 굽힘 공제 ${fmtBD(th.BD * 2 + th2.BD)}` : ` · 굽힘 공제 2×${fmtBD(th.BD)}`;
   } else {
-    derived += ` · 엘보 ${isS4 ? 4 : isS3 ? 3 : 2}개`;
+    derived += ` · 엘보 ${isS4 ? 4 : isS3 ? 3 : 2}개 (참고용)`;
   }
   let h = `<div class="ed-head"><b>구간 ${idx} · ${title}</b>${del}</div>`;
+  if (isS4) h += `<div class="sec-t" style="margin-top:2px">장애물(보) 크기</div>`;
   h += `<div class="qf2">`;
-  h += `<label><span class="label">깊이 H (mm)</span><input id="ed-H" class="num" data-field="H" type="text" inputmode="numeric" pattern="[0-9]*" autocomplete="off" value="${b.H}"></label>`;
-  if (isS4) h += `<label><span class="label">폭 W (mm)</span><input id="ed-W" class="num" data-field="W" type="text" inputmode="numeric" pattern="[0-9]*" autocomplete="off" value="${b.W}"></label>`;
+  h += `<label><span class="label">${isS4 ? '보 높이(깊이) mm' : '깊이 H (mm)'}</span><input id="ed-H" class="num" data-field="H" type="text" inputmode="numeric" pattern="[0-9]*" autocomplete="off" value="${b.H}"></label>`;
+  if (isS4) h += `<label><span class="label">보 폭(가로) mm</span><input id="ed-W" class="num" data-field="W" type="text" inputmode="numeric" pattern="[0-9]*" autocomplete="off" value="${b.W}"></label>`;
   h += `</div>`;
+  if (isS4) h += `<div class="cap" style="margin-top:5px">보에 닿지 않게 여유(+20~30mm)를 더해 입력하세요</div>`;
   h += `<div class="label" style="margin-top:9px">${isS3 ? '바깥 굽힘 각도 (가운데 = 2×)' : '굽힘 각도'}</div>`;
-  h += `<div class="presets">` + ANGLES.map(a => `<button class="${b.ang === a ? 'on' : ''}" data-act="setAng" data-ang="${a}">${a}°${isS3 ? `<small>가운데 ${a*2}°</small>` : ''}</button>`).join('') + `</div>`;
-  h += `<div class="label">넘기는 방향 (진행 방향 기준)</div>
+  h += `<div class="presets">` + ANGLES.map(a => `<button class="${b.ang === a ? 'on' : ''}" data-act="setAng" data-ang="${a}">${a}°</button>`).join('') + `</div>`;
+  if (isS3) h += `<div class="cap" style="margin:-3px 0 10px">가운데 굽힘 각도 = 바깥 각도 × 2 → 지금 <b>${b.ang * 2}°</b></div>`;
+  const dirHere = dirAfter(state.route.slice(0, Math.max(0, idx - 1)), state.startDir);
+  h += `<div class="label">넘기는 방향 (화면 기준)</div>
       <div class="segs">
-        <button class="${b.side === 'L' ? 'on' : ''}" data-act="setSide" data-val="L">↰ 좌측(위)</button>
-        <button class="${b.side === 'R' ? 'on' : ''}" data-act="setSide" data-val="R">↱ 우측(아래)</button>
+        <button class="${b.side === 'L' ? 'on' : ''}" data-act="setSide" data-val="L">${sideLabel(dirHere, 'L')}</button>
+        <button class="${b.side === 'R' ? 'on' : ''}" data-act="setSide" data-val="R">${sideLabel(dirHere, 'R')}</button>
       </div>`;
   h += `<div class="derived">${derived}</div>`;
   return h;
@@ -1315,16 +1519,20 @@ function summaryHTML(chain, an){
   const dx = Math.abs(bEnd.x - a.x), dy = Math.abs(bEnd.y - a.y);
   const ev = closureEval(chain);
   const allIssues = blockIssues(state.route).concat(an.issues);
-  let h = `<div class="card-h"><span>재료 · 요약</span><span class="cap">${state.mode === 'bend' ? '현장 밴딩' : '부속(엘보) 조립'} · ${SPECS[state.spec].label}</span></div>`;
-  h += `<div class="totalrow"><div><span class="cap">총 필요 길이</span><div class="res-num">${fmt(an.total)}<span class="res-unit">mm</span></div></div></div>`;
+  const fit = state.mode === 'fit';
+  let h = `<div class="card-h"><span>재료 · 요약</span><span class="cap">${fit ? '부속(엘보) 조립' : '현장 밴딩'} · ${SPECS[state.spec].label} · v${APP_VERSION}</span></div>`;
+  if (fit) h += fitNoticeHTML();
+  h += `<div class="totalrow"><div><span class="cap">${fit ? '참고 합계 (엘보 공제 전)' : '총 필요 길이'}</span><div class="res-num">${fmt(an.total)}<span class="res-unit">mm</span></div></div></div>`;
   h += `<div class="sg">
-      <div class="cell"><span>정척(${fmt(state.stick)}mm) 본수</span><b>${mat.sticks}본</b></div>
+      <div class="cell"><span>정척 ${fmt(state.stick)}mm</span><b>${mat.sticks}본</b></div>
       <div class="cell"><span>커플링</span><b>${mat.couplings}개</b></div>
       <div class="cell"><span>마지막 자투리</span><b>${fmt(mat.leftover)}mm</b></div>
       <div class="cell"><span>${state.mode === 'bend' ? '굽힘 공제 합계' : '엘보'}</span><b>${state.mode === 'bend' ? '−' + fmt(an.bdSum) + 'mm' : an.bends.length + '개'}</b></div>
     </div>`;
   h += `<div class="angbadge ${angSt}"><span>누적 굽힘 각도 ${fmt0(an.angleSum)}°</span><b>${angleLabel(angSt)}</b></div>`;
   h += `<div class="angnote ${angSt === 'r' ? 'r' : ''}">${angleLabelLong(angSt)} · 현장 시방서 기준 270° 기준 (현장 확인)${angSt === 'r' ? ' — 270° 초과(풀박스 검토)' : ''}</div>`;
+  if (!fit) h += radiusNoteHTML(ctx);
+  h += tightMarginHTML(mat);
   h += `<div class="cap" style="margin-top:6px">커플링은 정척 이음매 기준(박스 커넥터·부싱 제외) · 공제값 ${fmt0(ctx.tu)}mm ${isRefTU(state.spec) ? '(참고값)' : '(내 실측값)'} · 굽힘 반경 R ${fmt1(Math.max(ctx.tu - SPECS[state.spec].od / 2, 1))}mm</div>`;
   h += issuesHTML(allIssues);
   h += `<details class="closure" id="closureBox"${state.closureOpen ? ' open' : ''}>
@@ -1344,8 +1552,8 @@ function summaryHTML(chain, an){
 function reportHTML(chain, an){
   return `<div class="card-h"><span>작업지시서</span><span class="cap">PNG 1장 · 카톡 공유</span></div>
     <input id="memoInput" class="report-memo" type="text" maxlength="80" placeholder="메모 (위치·현장·반장 등)" value="${esc(state.memo)}" autocomplete="off">
-    <a id="savePng" class="btn report-btn" href="#" download="전선관_작업지시서.png" data-act="savePng">작업지시서 이미지 저장/공유</a>
-    <div class="cap" style="margin-top:7px;line-height:1.45">배관 도식 · 마킹 줄자 · 규격 · 총 길이/본수/커플링 · 메모를 1장 PNG로 만듭니다. 공유 시트에서 저장·카톡 전송.</div>`;
+    <button id="savePng" class="btn report-btn" type="button" data-act="savePng">작업지시서 이미지 공유/저장</button>
+    <div class="cap" style="margin-top:7px;line-height:1.45">아이폰·아이패드는 공유 시트(사진 저장·카톡)로 바로 넘깁니다. 공유 시트가 안 뜨면 미리보기 화면이 열리니 이미지를 길게 눌러 '사진에 저장' 후 카톡으로 보내세요.</div>`;
 }
 
 function renderRoute(){
@@ -1381,7 +1589,7 @@ function renderRoute(){
    ========================================================= */
 function renderSheet(){
   const spId = state.spec, sp = SPECS[spId], tu = getTU(spId), ref = sp.tuRef, isRef = isRefTU(spId);
-  let h = `<p class="sheet-note">KS C 8401 강제 전선관 — 외경과 기본 공제값은 <b>참고값</b>입니다. 내 벤더로 90° 실측한 값으로 덮어쓰세요.</p>`;
+  let h = `<p class="sheet-note">KS C 8401 강제 전선관 — 외경은 표준값, 기본 공제값은 <b>일반 참고값</b>입니다. 내 벤더로 90° 1회 실측한 값으로 덮어쓰세요.</p>`;
   SPEC_GROUPS.forEach(g => {
     h += `<div class="sg-title">${g.name}<span>${g.sub}</span></div><div class="specgrid">`;
     g.items.forEach(id => {
@@ -1391,6 +1599,7 @@ function renderSheet(){
     });
     h += `</div>`;
   });
+  h += `<div class="cap">더 큰 관 규격(G42 · G54 · C51 이상)은 추후 업데이트 예정입니다.</div>`;
   h += `<div class="box">
       <div class="box-t">내 벤더 공제값 (90° 테이크업) — ${sp.label}</div>
       <div class="tu-row">
@@ -1398,7 +1607,7 @@ function renderSheet(){
         <span class="unit">mm</span>
         <button class="btn sm" data-act="saveTU">저장</button>
       </div>
-      <div class="cap">${isRef ? `지금은 참고값 ${ref}mm 사용 중 (KS C 8401 굽힘 시험 기준)` : `내 실측값 ${fmt0(tu)}mm 사용 중 · 참고값 ${ref}mm`} · 굽힘 반경 R ${fmt1(Math.max(tu - sp.od / 2, 1))}mm</div>
+      <div class="cap">${isRef ? `지금은 참고값 ${ref}mm 사용 중 (일반 참고값 · 내 벤더로 1회 실측 필수)` : `내 실측값 ${fmt0(tu)}mm 사용 중 · 참고값 ${ref}mm`} · 굽힘 반경 R ${fmt1(Math.max(tu - sp.od / 2, 1))}mm</div>
       ${isRef ? '' : `<button class="btn ghost sm" data-act="resetTU">참고값으로 되돌리기</button>`}
     </div>
     <div class="box">
@@ -1410,12 +1619,32 @@ function renderSheet(){
       </div>
       <div class="cap">기본 3,660mm (KS C 8401 정척 ±5mm) · 미국 10ft = 3,048mm</div>
     </div>
+    <div class="box">
+      <div class="box-t">글자 크기</div>
+      <div class="segs">
+        <button class="${state.fontBig ? '' : 'on'}" data-act="fontSet" data-val="normal">보통</button>
+        <button class="${state.fontBig ? 'on' : ''}" data-act="fontSet" data-val="big">글자 크게</button>
+      </div>
+      <div class="cap">50~60대 눈에 맞춰 글자를 약 18% 키웁니다 (이 기기에 저장).</div>
+    </div>
+    <div class="box">
+      <div class="box-t">설정 백업 · 복원</div>
+      <div class="cap">내 벤더 공제값(규격별)·정척을 텍스트로 복사해 두면 브라우저 저장값이 지워져도 되살릴 수 있어요.</div>
+      <div class="btnrow">
+        <button class="btn ghost sm" data-act="backupCopy">설정 복사(백업)</button>
+        <button class="btn ghost sm" data-act="restoreOpen">설정 붙여넣기(복원)</button>
+      </div>
+      <textarea id="backupArea" class="bk-area" rows="3" placeholder="여기에 백업 텍스트를 붙여넣으세요" hidden></textarea>
+      <button id="restoreExec" class="btn sm" data-act="restoreExec" hidden>복원 실행</button>
+    </div>
     <div class="help">
       <b>공제값(TU)이란?</b> 90°로 굽힐 때 관 끝에서 굽힘 시작 마크(화살표)까지의 거리입니다.<br>
       스텁 높이 H → <b>마크 위치 = H − 공제값</b>. 굽힘 반경 R = 공제값 − 외경/2.<br>
-      각도 θ 굽힘 공제: <b>BD = 2·(R+r)·tan(θ/2) − R·θ</b> (r = 외경/2, θ는 라디안).<br>
-      부속(엘보) 모드에서는 공제값 없이 구간 길이를 그대로 더합니다.
-    </div>`;
+      90° 굽힘은 공제값 그대로, 오프셋·새들(90° 외 각도)은 <b>중심선 R 기준</b> T = R·tan(θ/2), 호 A = R·θ.<br>
+      현장 배수(1 ÷ sin θ)는 참고값으로 함께 표시합니다. 마크는 <b>벤더 화살표(앞쪽 기준선)</b>에 맞춥니다.<br>
+      부속(엘보) 모드는 엘보 치수 공제 준비 중이라 개수 집계·참고용입니다.
+    </div>
+    <div class="verline">전선관 배관 계산기 v${APP_VERSION} · 오프라인 · 카메라 없음 · 외부 전송 없음</div>`;
   const sb = $('#sheetBody');
   const keep = sb.scrollTop;
   sb.innerHTML = h;
@@ -1503,6 +1732,11 @@ function makeReportCanvas(){
   y += 42;
   g.fillStyle = '#111214'; g.font = font(24, 700);
   y = wrapCanvasText(g, state.route.map(blockDesc).join('  →  ') || '(구간 없음)', M, y, W - 2*M, 34);
+  if (state.mode === 'fit'){
+    y += 40;
+    g.fillStyle = '#8A4A05'; g.font = font(24, 800);
+    y = wrapCanvasText(g, '엘보 치수 공제 준비 중 — 참고용 합계입니다. 제조사별 엘보·노멀밴드 길이만큼 직접 빼고 절단하세요.', M, y - 8, W - 2*M, 32);
+  }
   if (state.memo && state.memo.trim()){
     g.fillStyle = '#111214'; g.font = font(24, 700);
     y = wrapCanvasText(g, '메모: ' + state.memo.trim(), M, y + 4, W - 2*M, 34);
@@ -1523,6 +1757,11 @@ function makeReportCanvas(){
     g.beginPath();
     o.pts.forEach((p, i) => i ? g.lineTo(PX(p.x), PY(p.y)) : g.moveTo(PX(p.x), PY(p.y)));
     g.closePath(); g.fillStyle = '#E6EBF1'; g.fill(); g.strokeStyle = '#BCC5D0'; g.lineWidth = 2.5; g.stroke();
+    let qx = 0, qy = 0; o.pts.forEach(p => { qx += PX(p.x); qy += PY(p.y); });
+    qx /= o.pts.length; qy /= o.pts.length;
+    g.font = font(24, 700); g.fillStyle = '#7A818B'; g.textAlign = 'center';
+    g.fillText('보', qx, qy + 9);
+    g.textAlign = 'left';
   });
   g.beginPath();
   pts.forEach((p, i) => i ? g.lineTo(PX(p.x), PY(p.y)) : g.moveTo(PX(p.x), PY(p.y)));
@@ -1586,7 +1825,7 @@ function makeReportCanvas(){
     g.strokeStyle = '#E2570C'; g.lineWidth = 4; g.stroke();
     const ty = barY + 64 + lv * 34;
     g.font = font(25, 800); g.fillStyle = '#111214';
-    const label = `${circ(i + 1)} ${fmt(m.pos)}`;
+    const label = `${m.label || circ(i + 1)} ${fmt(m.pos)}`;
     const wTxt = g.measureText(label).width;
     g.fillText(label, Math.max(M, Math.min(W - M - wTxt, px - wTxt / 2)), ty);
     rulerMaxY = Math.max(rulerMaxY, ty);
@@ -1604,7 +1843,7 @@ function makeReportCanvas(){
   const angColor = angSt === 'r' ? '#A31D13' : angSt === 'a' ? '#8A4A05' : '#146435';
   g.fillStyle = '#EEF1F4'; roundRectPath(g, M, y, W - 2*M, 132, 18); g.fill();
   g.fillStyle = '#565D67'; g.font = font(23, 700); g.textAlign = 'left';
-  g.fillText('총 필요 길이', M + 24, y + 42);
+  g.fillText(state.mode === 'fit' ? '참고 합계 (엘보 공제 전)' : '총 필요 길이', M + 24, y + 42);
   g.fillStyle = '#111214'; g.font = font(64, 800);
   const totalStr = fmt(an.total);
   g.fillText(totalStr, M + 24, y + 108);
@@ -1618,7 +1857,7 @@ function makeReportCanvas(){
   const gap = 14, cw = (W - 2*M - gap * 3) / 4, ch = 120;
   const angShort = angSt === 'r' ? '초과 · 풀박스 검토' : angSt === 'a' ? '주의 (180°↑)' : '양호 (<180°)';
   const cells = [
-    [`정척(${fmt(state.stick)}mm) 본수`, `${mat.sticks}본`, '#111214', 34],
+    [`정척 ${fmt(state.stick)}mm`, `${mat.sticks}본`, '#111214', 34],
     ['커플링', `${mat.couplings}개`, '#111214', 34],
     ['마지막 자투리', `${fmt(mat.leftover)}mm`, '#111214', 34],
     [`누적 굽힘 각도 ${fmt0(an.angleSum)}°`, angShort, angColor, 25]
@@ -1647,7 +1886,7 @@ function makeReportCanvas(){
   y += 34;
   g.fillStyle = '#565D67'; g.font = font(21, 600); g.textAlign = 'left';
   g.fillText('오프라인 · 카메라 없음 — 계산 참고용입니다. 현장 실측 후 시공하세요.', M, y);
-  g.textAlign = 'right'; g.fillText('전선관 배관 계산기', W - M, y);
+  g.textAlign = 'right'; g.fillText('전선관 배관 계산기 v' + APP_VERSION, W - M, y);
   g.textAlign = 'left';
   y += 30;
 
@@ -1817,6 +2056,13 @@ function bindEvents(){
     if (act === 'saveTU'){ saveTUFromInput(); return; }
     if (act === 'resetTU'){ store.del(K.tu(state.spec)); renderSheet(); refreshBehind(); toast('참고값으로 되돌렸어요'); return; }
     if (act === 'saveStick'){ saveStickFromInput(); return; }
+    if (act === 'toggleFont'){ state.fontBig = !state.fontBig; store.set(K.font, state.fontBig ? 'big' : 'normal'); applyFont(); return; }
+    if (act === 'fontSet'){ state.fontBig = el.dataset.val === 'big'; store.set(K.font, state.fontBig ? 'big' : 'normal'); applyFont(); renderSheet(); return; }
+    if (act === 'dismissA2hs'){ store.set(K.a2hs, '1'); updateA2hsTip(); return; }
+    if (act === 'backupCopy'){ backupCopy(); return; }
+    if (act === 'restoreOpen'){ restoreOpen(); return; }
+    if (act === 'restoreExec'){ restoreExec(); return; }
+    if (act === 'closeShare'){ closeShareModal(); return; }
     if (act === 'qtab'){
       const t = el.dataset.tab;
       if (t !== state.quickTab){ state.quickTab = t; renderQuickAll(); updateVars(); }
@@ -1833,7 +2079,7 @@ function bindEvents(){
     if (act === 'undo'){ undoRoute(); return; }
     if (act === 'loadExample'){
       pushUndo(); state.startDir = 0; state.route = EXAMPLE_BLOCKS(); state.selected = null; state.editUndoPushed = false;
-      commitRoute(); toast('예시 배관(일자 1200 → 4점 새들 → 일자 1500)을 불러왔어요');
+      commitRoute(); toast('예시 배관(일자 1200 → 4점 새들 아래로 ∪ → 일자 1500)을 불러왔어요');
       return;
     }
     if (act === 'newRoute'){
@@ -1878,16 +2124,8 @@ function bindEvents(){
       pushUndo(); b.side = el.dataset.val === 'R' ? 'R' : 'L'; state.editUndoPushed = false; commitRoute(); return;
     }
     if (act === 'savePng'){
-      try {
-        const cv = makeReportCanvas();
-        const a = document.getElementById('savePng');
-        a.href = cv.toDataURL('image/png');
-        a.download = '전선관_작업지시서_' + stamp() + '.png';
-        toast('작업지시서 이미지를 만들었어요 — 공유 시트에서 저장/카톡 전송');
-      } catch(err){
-        e.preventDefault();
-        toast('이미지 생성에 실패했어요');
-      }
+      e.preventDefault();
+      makeAndShareReport();
       return;
     }
   });
@@ -1970,7 +2208,9 @@ function bindEvents(){
   }, true);
 
   document.addEventListener('keydown', function(e){
-    if (e.key === 'Escape' && !$('#sheet').hidden) closeSheet();
+    if (e.key !== 'Escape') return;
+    if (!$('#shareModal').hidden){ closeShareModal(); return; }
+    if (!$('#sheet').hidden) closeSheet();
   });
 }
 
@@ -1979,9 +2219,119 @@ function saveQuickDebounced(){
   saveQuickTimer = setTimeout(() => store.set(K.quick, JSON.stringify(state.quick)), 250);
 }
 
+/* =========================================================
+   REPORT SHARE (navigator.share → in-app preview fallback)
+   ========================================================= */
+function openShareModal(cv, fname){
+  const url = cv.toDataURL('image/png');
+  $('#shareBody').innerHTML = `
+    <p class="share-tip"><b>이미지를 길게 눌러 '사진에 저장' 후 카톡으로 보내세요</b></p>
+    <img class="share-img" id="shareImg" src="${url}" alt="전선관 작업지시서">
+    <a class="btn ghost" id="shareSaveLink" href="${url}" download="${esc(fname)}">파일로 저장 (PC 브라우저)</a>
+    <button class="btn" type="button" data-act="closeShare">닫기</button>
+    <p class="cap">이 기기·브라우저에서는 공유 시트를 바로 띄울 수 없어 미리보기로 열었어요. 이미지를 길게 눌러 '사진 앱에 저장' → 카톡에서 사진 선택.</p>`;
+  $('#shareModal').hidden = false;
+}
+function closeShareModal(){
+  const m = $('#shareModal'); if (m) m.hidden = true;
+  const b = $('#shareBody'); if (b) b.innerHTML = '';
+}
+function makeAndShareReport(){
+  let cv;
+  try { cv = makeReportCanvas(); } catch(err){ toast('이미지 생성에 실패했어요'); return; }
+  const fname = '전선관_작업지시서_' + stamp() + '.png';
+  const anNow = state.view && state.view.an ? state.view.an : null;
+  const shareText = '전선관 작업지시서 · ' + SPECS[state.spec].label + (anNow ? ' · 총 ' + fmt(anNow.total) + 'mm' : '');
+  const finish = function(blob){
+    if (!blob){ toast('이미지 생성에 실패했어요'); return; }
+    let file = null;
+    try { file = new File([blob], fname, { type: 'image/png' }); } catch(err){ file = null; }
+    if (file && navigator.share && navigator.canShare){
+      let can = false;
+      try { can = navigator.canShare({ files: [file] }); } catch(err){ can = false; }
+      if (can){
+        navigator.share({ files: [file], title: '전선관 작업지시서', text: shareText })
+          .then(function(){ toast('공유 시트를 열었어요'); })
+          .catch(function(err){
+            if (err && err.name === 'AbortError') return;          // 사용자가 닫음
+            openShareModal(cv, fname);
+          });
+        return;
+      }
+    }
+    openShareModal(cv, fname);
+  };
+  try {
+    cv.toBlob(finish, 'image/png');
+  } catch(err){
+    finish(null);
+  }
+}
+
+/* =========================================================
+   BACKUP / RESTORE (내 벤더 공제값 + 정척)
+   ========================================================= */
+function backupPayload(){
+  const tu = {};
+  Object.keys(SPECS).forEach(id => { const o = tuOverride(id); if (o != null) tu[id] = o; });
+  return { app: '전선관 배관 계산기', v: APP_VERSION, spec: state.spec, mode: state.mode, stick: state.stick, tu };
+}
+function backupText(){ return 'PIPCALC-BACKUP ' + JSON.stringify(backupPayload()); }
+function showBackupArea(txt){
+  const ta = $('#backupArea'); if (!ta) return;
+  ta.hidden = false; ta.value = txt; ta.focus(); try { ta.select(); } catch(e){}
+  toast('아래 상자에 백업 텍스트가 나왔어요 — 길게 눌러 전체 복사하세요');
+}
+function backupCopy(){
+  const txt = backupText();
+  let tried = false;
+  try {
+    if (navigator.clipboard && navigator.clipboard.writeText){
+      tried = true;
+      navigator.clipboard.writeText(txt).then(function(){
+        toast('설정을 클립보드에 복사했어요 — 메모·나에게 보내기로 보관하세요');
+      }).catch(function(){ showBackupArea(txt); });
+    }
+  } catch(e){ tried = false; }
+  if (!tried) showBackupArea(txt);
+}
+function restoreOpen(){
+  const ta = $('#backupArea'), b = $('#restoreExec');
+  if (!ta) return;
+  ta.hidden = false; if (b) b.hidden = false;
+  ta.value = ''; ta.focus();
+}
+function restoreExec(){
+  const ta = $('#backupArea'); if (!ta) return;
+  const raw = String(ta.value || '').trim();
+  if (!raw){ toast('붙여넣은 백업 텍스트가 없어요'); return; }
+  const txt = raw.replace(/^PIPCALC-BACKUP\s*/i, '');
+  let d = null;
+  try { d = JSON.parse(txt); } catch(e){ toast('백업 텍스트를 읽지 못했어요 — 복사한 내용을 그대로 붙여넣으세요'); return; }
+  if (!d || typeof d !== 'object'){ toast('백업 텍스트 형식이 맞지 않아요'); return; }
+  let n = 0;
+  if (d.tu && typeof d.tu === 'object'){
+    Object.keys(d.tu).forEach(id => {
+      if (!SPECS[id]) return;
+      const v = parseFloat(d.tu[id]);
+      if (isFinite(v) && v >= 5 && v <= 2000){ store.set(K.tu(id), String(Math.round(v))); n++; }
+    });
+  }
+  let stickOk = false;
+  if (isFinite(Number(d.stick)) && Number(d.stick) >= 500 && Number(d.stick) <= 30000){
+    state.stick = Math.round(Number(d.stick)); store.set(K.stick, String(state.stick)); stickOk = true;
+  }
+  if (d.spec && SPECS[d.spec]){ state.spec = d.spec; store.set(K.spec, d.spec); }
+  if (d.mode === 'fit' || d.mode === 'bend'){ state.mode = d.mode; store.set(K.mode, state.mode); }
+  if (!n && !stickOk){ toast('복원할 공제값·정척이 없어요'); return; }
+  renderSheet(); refreshBehind();
+  toast('설정을 복원했어요 (공제값 ' + n + '개' + (stickOk ? ' · 정척' : '') + ')');
+}
+
 /* ---------- init ---------- */
 function init(){
   bindEvents();
+  applyFont();
   const hash = (location.hash || '').replace('#', '');
   const startScreen = (hash === 'quick' || hash === 'route') ? hash : 'home';
   state.screen = startScreen;
