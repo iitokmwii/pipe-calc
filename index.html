@@ -99,7 +99,7 @@ svg{display:block}
 .angnote{font-size:calc(14px*var(--fz));color:var(--quiet);margin-top:6px;line-height:1.45;font-weight:600}
 .angnote.r{color:var(--red-t)}
 .warn{display:flex;gap:7px;background:var(--red-bg);color:var(--red-t);border-radius:var(--rs);padding:9px 11px;font-weight:700;font-size:calc(15px*var(--fz));margin-top:7px;line-height:1.42}
-.warn::before{content:'!';flex:none;width:20px;height:20px;border-radius:999px;background:var(--red);color:#fff;font-size:calc(13px*var(--fz));font-weight:800;display:inline-flex;align-items:center;justify-content:center;margin-top:1px}
+.warn::before{content:'!';flex:none;width:20px;height:20px;border-radius:999px;background:var(--red);color:#fff;font-size:calc(14px*var(--fz));font-weight:800;display:inline-flex;align-items:center;justify-content:center;margin-top:1px}
 .refnote{display:flex;align-items:center;justify-content:space-between;gap:8px;background:var(--amber-bg);color:var(--amber-t);border-radius:var(--rs);padding:9px 12px;font-size:calc(14px*var(--fz));font-weight:700;margin-top:8px;width:100%;text-align:left;line-height:1.4;min-height:44px}
 .refnote b{text-decoration:underline;text-underline-offset:2px}
 .dl{margin-top:9px;display:flex;flex-direction:column;gap:5px}
@@ -155,7 +155,7 @@ svg .lbl.end{font-size:calc(15px*var(--fz));font-weight:800;stroke-width:3px}
 .presets{display:grid;grid-template-columns:repeat(5,1fr);gap:5px;margin:0 0 10px}
 .presets button{height:50px;border-radius:12px;background:var(--fill);font-size:calc(16px*var(--fz));font-weight:800;padding:0 2px}
 .presets button.on{background:var(--key);color:#fff}
-.presets button small{display:block;font-size:calc(10px*var(--fz));font-weight:700;opacity:.72;line-height:1.1;margin-top:1px;white-space:nowrap;letter-spacing:-.02em}
+.presets button small{display:block;font-size:calc(14px*var(--fz));font-weight:700;opacity:.72;line-height:1.1;margin-top:1px;white-space:nowrap;letter-spacing:-.02em}
 .carrybar{position:fixed;left:0;right:0;bottom:0;z-index:30;background:#fff;border-top:1px solid var(--line);padding:10px 12px calc(10px + env(safe-area-inset-bottom))}
 .carrybar .carry{width:100%;max-width:620px;margin:0 auto;height:56px;border-radius:14px;background:var(--key);color:#fff;font-size:calc(18px*var(--fz));font-weight:800;display:flex;align-items:center;justify-content:center}
 @media (min-width:768px){
@@ -286,7 +286,7 @@ html.bigfont{--fz:1.18}
 .calc-sec.ref{background:var(--fill);border-radius:var(--rs);padding:8px 11px}
 .calc-sec.ref .sec-t{color:var(--text)}
 .ambernote{display:flex;gap:7px;background:var(--amber-bg);color:var(--amber-t);border-radius:var(--rs);padding:9px 11px;font-weight:700;font-size:calc(14px*var(--fz));margin-top:7px;line-height:1.42}
-.ambernote::before{content:'!';flex:none;width:20px;height:20px;border-radius:999px;background:var(--amber);color:#fff;font-size:calc(13px*var(--fz));font-weight:800;display:inline-flex;align-items:center;justify-content:center;margin-top:1px}
+.ambernote::before{content:'!';flex:none;width:20px;height:20px;border-radius:999px;background:var(--amber);color:#fff;font-size:calc(14px*var(--fz));font-weight:800;display:inline-flex;align-items:center;justify-content:center;margin-top:1px}
 .fitnotice{display:flex;flex-direction:column;gap:3px;background:var(--amber-bg);color:var(--amber-t);border-radius:var(--rs);padding:10px 12px;margin:8px 0 4px;font-size:calc(14px*var(--fz));line-height:1.45}
 .fitnotice b{font-size:calc(15px*var(--fz));font-weight:800}
 .fitnotice span{font-weight:600}
@@ -310,6 +310,9 @@ html.bigfont{--fz:1.18}
 svg .rtxt{font-size:calc(16px*var(--fz));font-weight:800}
 svg .rtxt.end{font-size:calc(15px*var(--fz))}
 svg .rtxt.note{font-size:calc(15px*var(--fz));font-weight:700;fill:#565D67}
+svg .rtxt.ref{font-size:calc(14px*var(--fz));font-weight:700;fill:#565D67}
+svg .rtxt.splice{font-size:calc(14px*var(--fz));font-weight:700;fill:#7A818B}
+svg .rtxt.splice.bad{fill:#8A4A05}
 svg .obslbl{font-size:calc(14px*var(--fz));font-weight:700;fill:#7A818B;paint-order:stroke;stroke:#fff;stroke-width:3px;stroke-linejoin:round}
 </style>
 <link rel="manifest" href="./manifest.json">
@@ -477,11 +480,13 @@ svg .obslbl{font-size:calc(14px*var(--fz));font-weight:700;fill:#7A818B;paint-or
 <script>
 'use strict';
 /* =========================================================
-   전선관 배관 계산기 v1 — 오프라인 · 카메라 없음 · self-contained
+   전선관 배관 계산기 v2.1 — 오프라인 · 카메라 없음 · self-contained
+   (v2.1: 3점 새들 마크 3개 모두 벤더 화살표=굽힘 시작 기준 · 장애물 중심은 참고선 ·
+          정척 이음매 표시/겹침 경고 · 작업지시서 PNG 사전 렌더 캐시)
    ========================================================= */
 
 /* ---------- constants ---------- */
-const APP_VERSION = '2.0';
+const APP_VERSION = '2.1';
 const SPEC_GROUPS = [
   {id:'G', name:'후강(G)', sub:'두꺼운 강관 · 현장 기본', items:['G16','G22','G28','G36']},
   {id:'C', name:'박강(C)', sub:'얇은 강관 · 나사 있음', items:['C19','C25','C31','C39']},
@@ -799,7 +804,7 @@ function analyze(chain, ctx){
     const aE = (i === n - 1) ? 0 : corners[i+1];
     const gS = G[i], gE = G[i+1];
     if (aS > 0.001){
-      marks.push({pos: dev, angle: aS, node: i, kind: (cornerKind && cornerKind[i]) || 'cl'});
+      marks.push({pos: dev, angle: aS, node: i, kind: (cornerKind && cornerKind[i]) || 'cl', arc: gS.A});
       bends.push({node: i, angle: aS});
       angleSum += aS; bdSum += gS.BD; arcSum += gS.A;
       dev += gS.A;
@@ -819,23 +824,25 @@ function analyze(chain, ctx){
     dev += straight;
   }
   if (conflicts.length) issues.unshift('굽힘 두 개가 같은 위치에 붙어 있어요 — 사이에 일자 구간을 넣어 주세요');
-  // v2: 3-point saddle → symmetric center-based marks (가운데 ① + 양쪽 같은 거리 ②/③)
+  // v2.1: 3점 새들 → 세 마크(② 왼쪽·① 가운데·③ 오른쪽) 모두 '벤더 화살표 = 굽힘 시작' 기준 그대로.
+  //       장애물 중심은 가운데 굽힘 호의 중점으로 따로 계산한 참고값 (굽힘 마크 아님).
   const byNode = {};
   marks.forEach((m, i) => { byNode[m.node] = i; });
+  const refs = [];
   spans.forEach(sp => {
     if (sp.type !== 'saddle3') return;
     const iL = byNode[sp.nodes[0]], iC = byNode[sp.nodes[1]], iR = byNode[sp.nodes[2]];
     if (iL == null || iC == null || iR == null) return;
     if (!(iL < iC && iC < iR)) return;
-    const mid = (marks[iL].pos + marks[iR].pos) / 2;
-    marks[iC].bendStart = marks[iC].pos;   // center-bend arrow position before centering
-    marks[iC].pos = mid;                   // 가운데 ① = 정확히 ②·③의 중점
     marks[iL].role = 's3L'; marks[iC].role = 's3C'; marks[iR].role = 's3R';
+    const oc = marks[iC].pos + (marks[iC].arc || 0) / 2;   // 가운데 굽힘 호 중점 = 장애물 중심
+    marks[iL].obsCenter = oc; marks[iC].obsCenter = oc; marks[iR].obsCenter = oc;
+    refs.push({pos: oc, kind: 'obs', label: '장애물 중심'});
   });
   // dedupe issues
   const uniq = [];
   issues.forEach(t => { if (uniq.indexOf(t) < 0) uniq.push(t); });
-  return markRoles({total: dev, marks, bends, issues: uniq, angleSum, bdSum, arcSum});
+  return markRoles({total: dev, marks, bends, issues: uniq, angleSum, bdSum, arcSum, refs});
 }
 
 function angleState(sum){ if (sum >= 270 - 0.001) return 'r'; if (sum >= 180 - 0.001) return 'a'; return 'g'; }
@@ -852,6 +859,26 @@ function angleLabelLong(st){
 function materials(total, stick){
   const sticks = total > 0.5 ? Math.ceil(total / stick) : 0;
   return {sticks, leftover: sticks > 0 ? Math.max(0, sticks * stick - total) : 0, couplings: Math.max(0, sticks - 1)};
+}
+
+/* v2.1: 정척 이음매 위치 = 사용자 정척 길이의 배수(3,660 · 7,320 · …), 관 총길이 미만 */
+function spliceList(total, stick){
+  const out = [];
+  if (!(stick > 0) || !(total > 0)) return out;
+  for (let p = stick; p < total - 0.5; p += stick) out.push(p);
+  return out;
+}
+/* 굽힘 구간 = 굽힘 시작(마크) ~ 굽힘 끝(호 길이), 양쪽 50mm 여유 포함. 그 안에 이음매가 들면 겹침 */
+function spliceOverlaps(an, stick){
+  const sp = spliceList(an.total, stick);
+  if (!sp.length) return [];
+  const zones = (an.marks || []).map(m => ({a: m.pos - 50, b: m.pos + (m.arc || 0) + 50}));
+  return sp.filter(p => zones.some(z => p >= z.a && p <= z.b));
+}
+function spliceWarnHTML(an){
+  const bad = spliceOverlaps(an, state.stick);
+  if (!bad.length) return '';
+  return `<div class="ambernote">정척 이음매(${fmt(bad[0])}mm)가 굽힘 구간과 겹칠 수 있음 — 앞쪽 길이를 조정하세요</div>`;
 }
 
 /* field offset multiplier = 1 / sin θ  (e.g. 30° → 2.0, 45° → 1.414, 22.5° → 2.613) */
@@ -1039,17 +1066,37 @@ function rulerSVG(an){
   const W = 360, x0 = 30, x1 = 330;
   const yBar = 44;
   const marks = an.marks || [];
+  const refs = an.refs || [];
+  const splices = spliceList(an.total, state.stick);
+  const badSplices = spliceOverlaps(an, state.stick);
+  const xAt = p => x0 + clamp(p / total, 0, 1) * (x1 - x0);
   const placed = [];
   let levels = 0;
   const items = marks.map((m, mi) => {
-    const px = x0 + clamp(m.pos / total, 0, 1) * (x1 - x0);
+    const px = xAt(m.pos);
     let lv = 0;
     while (placed.some(p => p.lv === lv && Math.abs(p.x - px) < 80)) lv++;
     placed.push({x: px, lv});
     levels = Math.max(levels, lv + 1);
     return {px, lv, pos: m.pos, label: m.label || circ(mi + 1)};
   });
-  const H = 72 + Math.max(1, levels) * 22;
+  const markRows = Math.max(1, levels);
+  let yNext = 70 + markRows * 22;
+  const refY = refs.length ? yNext : 0;
+  if (refs.length) yNext += 22;
+  // v2.1: 정척 이음매 라벨 (겹치면 다음 줄)
+  const sPlaced = []; let sLevels = 0;
+  const sItems = splices.map(p => {
+    const px = xAt(p);
+    let lv = 0;
+    while (sPlaced.some(q => q.lv === lv && Math.abs(q.x - px) < 104)) lv++;
+    sPlaced.push({x: px, lv});
+    sLevels = Math.max(sLevels, lv + 1);
+    return {px, lv, pos: p, bad: badSplices.indexOf(p) >= 0};
+  });
+  const spliceY = sItems.length ? yNext : 0;
+  const lastY = Math.max(70 + (markRows - 1) * 22, refs.length ? refY : 0, sItems.length ? spliceY + (sLevels - 1) * 20 : 0);
+  const H = Math.max(72 + markRows * 22, lastY + 16);
   let s = `<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="곧은 관 마킹 줄자">`;
   s += `<text x="${x0}" y="19" text-anchor="start" class="rtxt end" fill="#C9281C">A끝 0</text>`;
   s += `<text x="${x1}" y="19" text-anchor="end" class="rtxt end" fill="#1D4ED8">B끝 ${fmt(an.total)}</text>`;
@@ -1060,6 +1107,16 @@ function rulerSVG(an){
     const px = x0 + (t / total) * (x1 - x0);
     s += `<line x1="${px.toFixed(1)}" y1="${yBar - 4}" x2="${px.toFixed(1)}" y2="${yBar + 4}" stroke="#fff" stroke-opacity=".55" stroke-width="1.2"/>`;
   }
+  // v2.1: 정척 이음매 — 가는 회색 점선 (굽힘 구간과 겹치면 주황)
+  sItems.forEach(it => {
+    s += `<line x1="${it.px.toFixed(1)}" y1="${yBar - 10}" x2="${it.px.toFixed(1)}" y2="${yBar + 10}" stroke="${it.bad ? '#9A5B06' : '#7A818B'}" stroke-width="1.3" stroke-dasharray="2.5 2.5"/>`;
+  });
+  // v2.1: 장애물 중심 참고선 — 굽힘 마크 아님 (회색 점선 + 빈 원)
+  refs.forEach(r => {
+    const px = xAt(r.pos);
+    s += `<line x1="${px.toFixed(1)}" y1="${yBar - 14}" x2="${px.toFixed(1)}" y2="${yBar + 14}" stroke="#7A818B" stroke-width="1.6" stroke-dasharray="4 2.5"/>`;
+    s += `<circle cx="${px.toFixed(1)}" cy="${yBar}" r="4.2" fill="#fff" stroke="#7A818B" stroke-width="1.8"/>`;
+  });
   items.forEach(it => {
     s += `<line x1="${it.px.toFixed(1)}" y1="${yBar - 12}" x2="${it.px.toFixed(1)}" y2="${yBar + 12}" stroke="#E2570C" stroke-width="2.4"/>`;
     s += `<circle cx="${it.px.toFixed(1)}" cy="${yBar}" r="3.4" fill="#fff" stroke="#E2570C" stroke-width="2"/>`;
@@ -1070,6 +1127,14 @@ function rulerSVG(an){
     s += `<text x="${tx.toFixed(1)}" y="${ty}" text-anchor="${anchor}" class="rtxt" fill="#111214">${it.label} ${fmt(it.pos)}</text>`;
   });
   if (!marks.length) s += `<text x="${W/2}" y="76" text-anchor="middle" class="rtxt note">굽힘 마크 없음 — 일자 구간만 있습니다</text>`;
+  refs.forEach(r => {
+    const tx = Math.max(86, Math.min(W - 86, xAt(r.pos)));
+    s += `<text x="${tx.toFixed(1)}" y="${refY}" text-anchor="middle" class="rtxt ref">${esc(r.label)} ${fmt(r.pos)} (참고)</text>`;
+  });
+  sItems.forEach(it => {
+    const tx = Math.max(42, Math.min(W - 42, it.px));
+    s += `<text x="${tx.toFixed(1)}" y="${spliceY + it.lv * 20}" text-anchor="middle" class="rtxt splice${it.bad ? ' bad' : ''}">이음 ${fmt(it.pos)}</text>`;
+  });
   s += '</svg>';
   return s;
 }
@@ -1269,9 +1334,10 @@ function marksHTML(an){
   let h = `<div class="cap" style="margin-top:9px">${fit ? '참고 위치 — 관 끝(A)에서 누적 mm (엘보 공제 전)' : '마크 위치 = 벤더 화살표(앞쪽 기준선) — 관 끝(A)에서 누적 mm'}</div>`;
   h += `<div class="marks">` + an.marks.map((m, i) => `<span class="mk"><i>${m.label || circ(i + 1)}</i>${m.roleText ? `<em>${m.roleText}</em>` : ''}<b>${fmt(m.pos)} mm</b></span>`).join('') + `</div>`;
   const c = an.marks.find(m => m.role === 's3C'), l = an.marks.find(m => m.role === 's3L'), r = an.marks.find(m => m.role === 's3R');
-  if (c && l && r){
+  if (c && l && r && c.obsCenter != null){
     const dl = c.pos - l.pos, dr = r.pos - c.pos;
-    h += `<div class="cap" style="margin-top:6px">가운데 ± ${fmt1(dl)}mm (좌우 ${Math.abs(dl - dr) < 0.001 ? '같음 ✓' : '다름'})</div>`;
+    h += `<div class="cap" style="margin-top:6px">장애물 중심 (참고): ${fmt(c.obsCenter)}mm · 굽힘 마크 아님</div>`;
+    h += `<div class="cap" style="margin-top:4px">마크 간격 ②→① ${fmt1(dl)}mm · ①→③ ${fmt1(dr)}mm (벤더 화살표 기준)</div>`;
   } else if (an.marks.length >= 2){
     h += `<div class="cap" style="margin-top:6px">마크 간 이동: ` + an.marks.slice(1).map((m, i) => `${an.marks[i].label || circ(i + 1)}→${m.label || circ(i + 2)} ${fmt1(m.pos - an.marks[i].pos)}mm`).join(' · ') + `</div>`;
   }
@@ -1348,19 +1414,20 @@ function renderQuickResults(){
     } else if (t === 's3'){
       const g = offGeom(v.H, v.ang);
       const l = an.marks.find(m => m.role === 's3L'), c = an.marks.find(m => m.role === 's3C'), r = an.marks.find(m => m.role === 's3R');
-      const d = (c && l) ? c.pos - l.pos : 0;
-      secPrec.push(['① 가운데 (장애물 중심)', `${fmt(c.pos)} mm`]);
-      secPrec.push(['② 왼쪽', `${fmt(l.pos)} mm (가운데 − ${fmt1(d)})`]);
-      secPrec.push(['③ 오른쪽', `${fmt(r.pos)} mm (가운데 + ${fmt1(d)})`]);
-      secPrec.push(['좌·우 마크 간격 (정밀)', `${fmt1(d)} mm · 좌우 같음`]);
+      const dL = (c && l) ? c.pos - l.pos : 0, dR = (c && r) ? r.pos - c.pos : 0;
+      const oc = c.obsCenter != null ? c.obsCenter : c.pos;
+      secPrec.push(['② 왼쪽 (첫 굽힘 시작)', `${fmt(l.pos)} mm`]);
+      secPrec.push(['① 가운데 (가운데 굽힘 시작)', `${fmt(c.pos)} mm`]);
+      secPrec.push(['③ 오른쪽 (마지막 굽힘 시작)', `${fmt(r.pos)} mm`]);
+      secPrec.push(['장애물 중심 (참고)', `${fmt(oc)} mm — 굽힘 마크 아님`]);
+      secPrec.push(['마크 간격 ②→① · ①→③', `${fmt1(dL)} mm · ${fmt1(dR)} mm`]);
       secPrec.push(['당김(shrink)', `${fmt(g.shrink * 2)} mm (2 × H × tan ${v.ang / 2}°)`]);
-      if (c && c.bendStart != null) secPrec.push([`가운데 굽힘(${v.ang * 2}°) 화살표 시작`, `${fmt(c.bendStart)} mm (① − ${fmt1(c.pos - c.bendStart)})`]);
-      secRef.push([`가운데 ± H × ${fmtMult(fieldMult(v.ang))} (1 ÷ sin ${v.ang}°)`, `± ${fmt(g.D)} mm`]);
+      secRef.push([`장애물 중심 ± H × ${fmtMult(fieldMult(v.ang))} (1 ÷ sin ${v.ang}°)`, `± ${fmt(g.D)} mm (중심 ${fmt(oc)} → ${fmt(oc - g.D)} / ${fmt(oc + g.D)})`]);
       if (Math.abs(v.ang - 22.5) < 0.01){
-        secRef.push(['인쇄표 배수 × 2.5 (45° 센터)', `가운데 ± ${fmt(v.H * 2.5)} mm`]);
+        secRef.push(['인쇄표 배수 × 2.5 (45° 센터)', `장애물 중심 ± ${fmt(v.H * 2.5)} mm`]);
         secRef.push(['인쇄표 당김 3/16″/inch', `${fmt(v.H * 0.1875)} mm (정밀 ${fmt(g.shrink * 2)} mm)`]);
       }
-      if (Math.abs(v.ang - 30) < 0.01) secRef.push(['인쇄표 배수 × 2.0 (60° 센터)', `가운데 ± ${fmt(v.H * 2.0)} mm`]);
+      if (Math.abs(v.ang - 30) < 0.01) secRef.push(['인쇄표 배수 × 2.0 (60° 센터)', `장애물 중심 ± ${fmt(v.H * 2.0)} mm`]);
     } else if (t === 's4'){
       const g = offGeom(v.H, v.ang), th = bendGeom(v.ang, ctx, 'cl');
       const travelSide = an.marks.length > 1 ? an.marks[1].pos - an.marks[0].pos : 0;
@@ -1406,6 +1473,7 @@ function renderQuickResults(){
   if (!fit) h += radiusNoteHTML(ctx);
   h += tightMarginHTML(mat);
   h += issuesHTML(blockIssues(blocks).concat(an.issues));
+  h += spliceWarnHTML(an);
   if (isRef){
     h += `<button class="refnote" data-act="openSheet"><span>공제값 ${fmt0(ctx.tu)}mm · <b>참고값</b> 사용 중 · 내 벤더로 1회 실측 필수</span><span>›</span></button>`;
   } else {
@@ -1465,7 +1533,7 @@ function editorHTML(){
   const mv = th.A + g.D - 2 * th.T;                 // centerline mark travel for one slope
   let derived = '';
   if (isOff) derived = `경사 ${fmt(g.D)}mm · 당김 ${fmt(g.shrink)}mm · 마크 이동(정밀) ${fmt1(mv)}mm · 현장 배수 ×${fmtMult(fieldMult(b.ang))} = ${fmt(g.D)}mm`;
-  if (isS3) derived = `중심선 마크 가운데 ± ${fmt1(th.A / 2 + Sd + th2.A / 2)}mm · 당김 ${fmt(g.shrink * 2)}mm · 현장 배수 ×${fmtMult(fieldMult(b.ang))} = ${fmt(g.D)}mm`;
+  if (isS3) derived = `마크 간격 ②→① ${fmt1(th.A + Sd)}mm · ①→③ ${fmt1(th2.A + Sd)}mm · 장애물 중심(참고) = ① + ${fmt1(th2.A / 2)}mm · 당김 ${fmt(g.shrink * 2)}mm · 현장 배수 ×${fmtMult(fieldMult(b.ang))} = ${fmt(g.D)}mm`;
   if (isS4) derived = `경사 마크 이동 ${fmt1(mv)}mm · 상단 ${fmt1(th.A + b.W - 2 * th.T)}mm · 당김 ${fmt(g.shrink * 2)}mm · 현장 배수 ×${fmtMult(fieldMult(b.ang))} = ${fmt(g.D)}mm`;
   if (state.mode === 'bend'){
     derived += isS4 ? ` · 굽힘 공제 4×${fmtBD(th.BD)}` : isS3 ? ` · 굽힘 공제 ${fmtBD(th.BD * 2 + th2.BD)}` : ` · 굽힘 공제 2×${fmtBD(th.BD)}`;
@@ -1535,6 +1603,7 @@ function summaryHTML(chain, an){
   h += tightMarginHTML(mat);
   h += `<div class="cap" style="margin-top:6px">커플링은 정척 이음매 기준(박스 커넥터·부싱 제외) · 공제값 ${fmt0(ctx.tu)}mm ${isRefTU(state.spec) ? '(참고값)' : '(내 실측값)'} · 굽힘 반경 R ${fmt1(Math.max(ctx.tu - SPECS[state.spec].od / 2, 1))}mm</div>`;
   h += issuesHTML(allIssues);
+  h += spliceWarnHTML(an);
   h += `<details class="closure" id="closureBox"${state.closureOpen ? ' open' : ''}>
       <summary>폐합 검증 (Closure Check)</summary>
       <div class="cl-body">
@@ -1582,6 +1651,7 @@ function renderRoute(){
         ? '배관을 탭해 구간 선택 · 아래 [일자][90°][오프셋][3점 새들][4점 새들] 또는 방향(↑→↓←)으로 파이프 끝에 이어 붙입니다.'
         : '빈 모눈 — 방향(↑→↓←)을 누르면 그 방향으로 첫 일자 구간이 놓입니다.');
   updateVars();
+  scheduleReportCache();
 }
 
 /* =========================================================
@@ -1813,6 +1883,25 @@ function makeReportCanvas(){
   g.fillStyle = '#C9281C'; g.beginPath(); g.arc(x0, barY, 11, 0, Math.PI*2); g.fill();
   g.fillStyle = '#1D4ED8'; g.beginPath(); g.arc(x1, barY, 11, 0, Math.PI*2); g.fill();
   const total = Math.max(an.total, 1);
+  const xAtC = p => x0 + clamp(p / total, 0, 1) * (x1 - x0);
+  const splicesC = spliceList(an.total, state.stick);
+  const badC = spliceOverlaps(an, state.stick);
+  // v2.1: 정척 이음매 — 가는 점선 (굽힘 구간과 겹치면 주황)
+  splicesC.forEach(p => {
+    const px = xAtC(p), bad = badC.indexOf(p) >= 0;
+    g.strokeStyle = bad ? '#9A5B06' : '#7A818B'; g.lineWidth = 3; g.setLineDash([8, 7]); g.lineCap = 'butt';
+    g.beginPath(); g.moveTo(px, barY - 20); g.lineTo(px, barY + 20); g.stroke();
+    g.setLineDash([]);
+  });
+  // v2.1: 장애물 중심 참고선 — 굽힘 마크 아님 (회색 점선 + 빈 원)
+  (an.refs || []).forEach(r => {
+    const px = xAtC(r.pos);
+    g.strokeStyle = '#7A818B'; g.lineWidth = 4; g.setLineDash([10, 6]); g.lineCap = 'butt';
+    g.beginPath(); g.moveTo(px, barY - 30); g.lineTo(px, barY + 30); g.stroke();
+    g.setLineDash([]);
+    g.fillStyle = '#fff'; g.beginPath(); g.arc(px, barY, 10, 0, Math.PI*2); g.fill();
+    g.strokeStyle = '#7A818B'; g.lineWidth = 4; g.stroke();
+  });
   let placed = [], rulerMaxY = barY + 46;
   (an.marks || []).forEach((m, i) => {
     const px = x0 + clamp(m.pos / total, 0, 1) * (x1 - x0);
@@ -1836,6 +1925,35 @@ function makeReportCanvas(){
     rulerMaxY = barY + 64;
   }
   y = rulerMaxY + 36;
+  // v2.1: 참고 라벨 (장애물 중심 · 굽힘 마크 아님) + 정척 이음매 라벨
+  const refsC = an.refs || [];
+  if (refsC.length || splicesC.length){
+    let ry = rulerMaxY + 32;
+    refsC.forEach(r => {
+      g.font = font(25, 700); g.fillStyle = '#565D67'; g.textAlign = 'center';
+      const txt = `${r.label} ${fmt(r.pos)} (참고)`;
+      const wTxt = g.measureText(txt).width;
+      g.fillText(txt, Math.max(M + wTxt / 2, Math.min(W - M - wTxt / 2, xAtC(r.pos))), ry);
+      g.textAlign = 'left';
+      ry += 34;
+    });
+    if (splicesC.length){
+      const spPlaced = []; let sLevels = 1;
+      splicesC.forEach(p => {
+        const px = xAtC(p); let lv = 0;
+        while (spPlaced.some(q => q.lv === lv && Math.abs(q.x - px) < 210)) lv++;
+        spPlaced.push({x: px, lv}); sLevels = Math.max(sLevels, lv + 1);
+        const bad = badC.indexOf(p) >= 0;
+        g.font = font(24, 700); g.fillStyle = bad ? '#8A4A05' : '#565D67'; g.textAlign = 'center';
+        const txt = '이음 ' + fmt(p);
+        const wTxt = g.measureText(txt).width;
+        g.fillText(txt, Math.max(M + wTxt / 2, Math.min(W - M - wTxt / 2, px)), ry + lv * 32);
+        g.textAlign = 'left';
+      });
+      ry += (sLevels - 1) * 32 + 34;
+    }
+    y = ry + 2;
+  }
 
   // summary
   const mat = materials(an.total, state.stick);
@@ -1877,6 +1995,7 @@ function makeReportCanvas(){
 
   // issues
   const issues = blockIssues(state.route).concat(an.issues);
+  spliceOverlaps(an, state.stick).slice(0, 1).forEach(p => issues.push(`정척 이음매(${fmt(p)}mm)가 굽힘 구간과 겹칠 수 있음 — 앞쪽 길이를 조정하세요`));
   issues.slice(0, 4).forEach(t => { g.fillStyle = '#A31D13'; g.font = font(24, 700); y = wrapCanvasText(g, '! ' + t, M, y + 6, W - 2*M, 32); });
   if (issues.length) y += 8;
 
@@ -2181,6 +2300,7 @@ function bindEvents(){
       state.memo = el.value;
       clearTimeout(saveMemoTimer);
       saveMemoTimer = setTimeout(() => store.set(K.memo, state.memo), 250);
+      scheduleReportCache();
       return;
     }
     if (el.id === 'tuInput' || el.id === 'stickInput'){ sanitizeDigits(el); return; }
@@ -2220,7 +2340,40 @@ function saveQuickDebounced(){
 }
 
 /* =========================================================
-   REPORT SHARE (navigator.share → in-app preview fallback)
+   v2.1: 작업지시서 PNG 사전 렌더 캐시
+   — 경로/요약이 바뀌면(디바운스) 캔버스→Blob→File 까지 미리 만들어 둔다.
+   — 저장/공유를 탭하면 캐시된 File 로 navigator.share({files}) 를 사용자 제스처
+     안에서 곧바로(동기 호출) 띄워 iOS Safari 공유 시트 성공률을 높인다.
+   ========================================================= */
+let reportCache = null;          // {key, file, canvas, fname, blob}
+let reportCacheTimer = null;
+function reportKey(){
+  let tu = null; try { tu = getTU(state.spec); } catch(err){}
+  return JSON.stringify([snapshot(), state.memo || '', state.spec, state.mode, state.stick, tu]);
+}
+function scheduleReportCache(){
+  clearTimeout(reportCacheTimer);
+  reportCacheTimer = setTimeout(buildReportCache, 450);
+}
+function buildReportCache(){
+  if (state.screen !== 'route') return;
+  const key = reportKey();
+  if (reportCache && reportCache.key === key) return;
+  let cv;
+  try { cv = makeReportCanvas(); } catch(err){ return; }
+  const fname = '전선관_작업지시서_' + stamp() + '.png';
+  try {
+    cv.toBlob(function(blob){
+      if (!blob) return;
+      if (reportKey() !== key) return;           // 그사이에 내용이 바뀜 → 버림
+      let file = null;
+      try { file = new File([blob], fname, { type: 'image/png' }); } catch(err){ file = null; }
+      reportCache = {key, file, canvas: cv, fname, blob};
+    }, 'image/png');
+  } catch(err){}
+}
+/* =========================================================
+   REPORT SHARE (cached File → navigator.share in gesture → in-app preview fallback)
    ========================================================= */
 function openShareModal(cv, fname){
   const url = cv.toDataURL('image/png');
@@ -2236,29 +2389,48 @@ function closeShareModal(){
   const m = $('#shareModal'); if (m) m.hidden = true;
   const b = $('#shareBody'); if (b) b.innerHTML = '';
 }
+function canShareFile(file){
+  if (!file || !navigator.share || !navigator.canShare) return false;
+  try { return !!navigator.canShare({ files: [file] }); } catch(err){ return false; }
+}
 function makeAndShareReport(){
+  const anNow = state.view && state.view.an ? state.view.an : null;
+  const shareText = '전선관 작업지시서 · ' + SPECS[state.spec].label + (anNow ? ' · 총 ' + fmt(anNow.total) + 'mm' : '');
+  const key = reportKey();
+  const cached = (reportCache && reportCache.key === key && reportCache.file) ? reportCache : null;
+  // 공유 시도: 가능하면 지금(사용자 제스처 안)에서 바로 호출. 호출했으면 true
+  const tryShare = function(cv, fname, file){
+    if (!canShareFile(file)) return false;
+    let p;
+    try {
+      p = navigator.share({ files: [file], title: '전선관 작업지시서', text: shareText });
+    } catch(err){
+      openShareModal(cv, fname); return true;
+    }
+    if (p && p.then){
+      p.then(function(){ toast('공유 시트를 열었어요'); })
+       .catch(function(err){
+         if (err && err.name === 'AbortError') return;          // 사용자가 닫음
+         openShareModal(cv, fname);
+       });
+    } else toast('공유 시트를 열었어요');
+    return true;
+  };
+  // 1) 미리 만들어 둔 File 이 있으면 지금 바로 공유 (iOS Safari 제스처 유지)
+  if (cached){
+    if (tryShare(cached.canvas, cached.fname, cached.file)) return;
+    openShareModal(cached.canvas, cached.fname); return;
+  }
+  // 2) 캐시가 없거나 내용이 막 바뀜 → 지금 생성 (비동기 · 공유 시트는 모달 폴백 유지)
   let cv;
   try { cv = makeReportCanvas(); } catch(err){ toast('이미지 생성에 실패했어요'); return; }
   const fname = '전선관_작업지시서_' + stamp() + '.png';
-  const anNow = state.view && state.view.an ? state.view.an : null;
-  const shareText = '전선관 작업지시서 · ' + SPECS[state.spec].label + (anNow ? ' · 총 ' + fmt(anNow.total) + 'mm' : '');
   const finish = function(blob){
     if (!blob){ toast('이미지 생성에 실패했어요'); return; }
     let file = null;
     try { file = new File([blob], fname, { type: 'image/png' }); } catch(err){ file = null; }
-    if (file && navigator.share && navigator.canShare){
-      let can = false;
-      try { can = navigator.canShare({ files: [file] }); } catch(err){ can = false; }
-      if (can){
-        navigator.share({ files: [file], title: '전선관 작업지시서', text: shareText })
-          .then(function(){ toast('공유 시트를 열었어요'); })
-          .catch(function(err){
-            if (err && err.name === 'AbortError') return;          // 사용자가 닫음
-            openShareModal(cv, fname);
-          });
-        return;
-      }
-    }
+    try { reportCache = {key, file, canvas: cv, fname, blob}; } catch(err){}
+    if (tryShare(cv, fname, file)) return;
     openShareModal(cv, fname);
   };
   try {
