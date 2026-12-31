@@ -1,7 +1,7 @@
-/* 전선관 배관 계산기 v2.2 — 오프라인 service worker
+/* 전선관 배관 계산기 v2.3 — 오프라인 service worker
    · HTML / 내비게이션: network-first (온라인이면 항상 최신, 오프라인이면 캐시로 100% 동작)
    · 아이콘 · 매니페스트: cache-first                                                        */
-const CACHE = 'pipe-calc-v2.2';
+const CACHE = 'pipe-calc-v2.3';
 const INDEX_URL = new URL('./index.html', self.location.href).href;
 const ASSETS = [
   './',

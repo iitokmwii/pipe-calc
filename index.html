@@ -18,6 +18,7 @@
   --green:#177A3E; --green-bg:#E5F3E9; --green-t:#146435;
   --accent:#E2570C;
   --r:14px; --rs:11px;
+  --side:clamp(14px, 2vw, 24px);
 }
 *{box-sizing:border-box}
 html,body{margin:0;padding:0}
@@ -74,7 +75,7 @@ svg{display:block}
 .card-h{display:flex;align-items:baseline;justify-content:space-between;gap:8px;margin-bottom:8px;font-size:calc(16px*var(--fz));font-weight:800;letter-spacing:-.01em}
 .cap{font-size:calc(14px*var(--fz));color:var(--quiet);font-weight:600;letter-spacing:0}
 .empty{padding:22px 4px;text-align:center;color:var(--quiet);font-size:calc(15px*var(--fz));font-weight:600;line-height:1.5}
-.btn{height:48px;border-radius:12px;background:var(--key);color:#fff;font-weight:800;font-size:calc(15px*var(--fz));padding:0 14px;display:inline-flex;align-items:center;justify-content:center;gap:6px;white-space:nowrap;text-decoration:none}
+.btn{height:48px;flex:none;border-radius:12px;background:var(--key);color:#fff;font-weight:800;font-size:calc(15px*var(--fz));padding:0 14px;display:inline-flex;align-items:center;justify-content:center;gap:6px;white-space:nowrap;text-decoration:none}
 .btn.sm{height:44px;padding:0 12px;font-size:calc(15px*var(--fz))}
 .btn.ghost{background:var(--fill);color:var(--text)}
 .chip{height:44px;padding:0 12px;border-radius:999px;background:var(--fill);font-size:calc(14px*var(--fz));font-weight:700;white-space:nowrap;flex:none;display:inline-flex;align-items:center;gap:5px;color:var(--text)}
@@ -113,7 +114,7 @@ svg .lbl.big{font-size:calc(17px*var(--fz));font-weight:800}
 svg .lbl.end{font-size:calc(15px*var(--fz));font-weight:800;stroke-width:3px}
 
 /* ---------- home ---------- */
-#screen-home{display:flex;flex-direction:column;gap:10px;padding:12px 12px calc(10px + env(safe-area-inset-bottom));min-height:calc(100dvh - var(--hdr, 102px));width:100%;max-width:1100px;margin:0 auto}
+#screen-home{display:flex;flex-direction:column;gap:10px;padding:12px var(--side) calc(10px + env(safe-area-inset-bottom));min-height:calc(100dvh - var(--hdr, 102px));width:100%;max-width:min(100%, 1400px);margin:0 auto}
 .home-grid{flex:1;display:flex;flex-direction:column;gap:10px;min-height:0}
 .home-btns{flex:1;display:flex;flex-direction:column;gap:12px;min-height:0}
 .home-btn{flex:1;min-height:140px;border-radius:18px;padding:20px 18px;display:flex;align-items:center;gap:14px;text-align:left;width:100%}
@@ -134,7 +135,7 @@ svg .lbl.end{font-size:calc(15px*var(--fz));font-weight:800;stroke-width:3px}
 .howto{padding-left:18px;font-size:calc(15px*var(--fz));line-height:1.62}
 .howto li{margin-bottom:5px}
 @media (min-width:768px){
-  #screen-home{padding:16px 20px 16px}
+  #screen-home{padding:16px var(--side) 16px}
   .home-grid{flex-direction:row;align-items:stretch;gap:14px}
   .home-btns{flex:1}
   .home-side{display:flex;flex-direction:column;gap:12px;width:340px;flex:none}
@@ -143,7 +144,7 @@ svg .lbl.end{font-size:calc(15px*var(--fz));font-weight:800;stroke-width:3px}
 }
 
 /* ---------- quick calc ---------- */
-#screen-quick{padding:10px 12px calc(92px + env(safe-area-inset-bottom));max-width:1200px;margin:0 auto;width:100%}
+#screen-quick{padding:10px var(--side) calc(92px + env(safe-area-inset-bottom));max-width:min(100%, 1400px);margin:0 auto;width:100%}
 .qtabs{display:grid;grid-template-columns:repeat(4,1fr);gap:4px;background:var(--fill);border-radius:14px;padding:4px;margin-bottom:10px}
 .qtabs button{height:46px;border-radius:10px;font-size:calc(15px*var(--fz));font-weight:800;color:var(--quiet);white-space:nowrap;padding:0 2px}
 .qtabs button.on{background:var(--key);color:#fff}
@@ -159,7 +160,7 @@ svg .lbl.end{font-size:calc(15px*var(--fz));font-weight:800;stroke-width:3px}
 .carrybar{position:fixed;left:0;right:0;bottom:0;z-index:30;background:#fff;border-top:1px solid var(--line);padding:10px 12px calc(10px + env(safe-area-inset-bottom))}
 .carrybar .carry{width:100%;max-width:620px;margin:0 auto;height:56px;border-radius:14px;background:var(--key);color:#fff;font-size:calc(18px*var(--fz));font-weight:800;display:flex;align-items:center;justify-content:center}
 @media (min-width:768px){
-  #screen-quick{padding:14px 18px calc(96px + env(safe-area-inset-bottom))}
+  #screen-quick{padding:14px var(--side) calc(96px + env(safe-area-inset-bottom))}
   .quick-grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:14px;align-items:start}
   .q-diagram{grid-column:1;grid-row:1}
   .q-ruler{grid-column:1;grid-row:2}
@@ -174,7 +175,7 @@ svg .lbl.end{font-size:calc(15px*var(--fz));font-weight:800;stroke-width:3px}
 
 /* ---------- route builder ---------- */
 #screen-route{width:100%}
-.route-layout{display:flex;flex-direction:column;gap:10px;padding:10px 12px calc(var(--bar-h, 132px) + 18px + env(safe-area-inset-bottom));max-width:1280px;margin:0 auto;width:100%}
+.route-layout{display:flex;flex-direction:column;gap:10px;padding:10px var(--side) calc(var(--bar-h, 132px) + 18px + env(safe-area-inset-bottom));max-width:min(100%, 1400px);margin:0 auto;width:100%}
 .r-left,.r-right{display:contents}
 .canvas-card{order:1}.beam-card{order:2}.editor-card{order:3}.diagram-card{order:4}.ruler-card{order:5}.summary-card{order:6}.report-card{order:7}
 .ctools{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:8px;min-width:0}
@@ -197,6 +198,9 @@ svg .lbl.end{font-size:calc(15px*var(--fz));font-weight:800;stroke-width:3px}
 .segs{display:flex;gap:6px;margin-top:8px}
 .segs button{flex:1;height:46px;border-radius:10px;background:var(--fill);font-weight:800;font-size:calc(15px*var(--fz));white-space:nowrap}
 .segs button.on{background:var(--key);color:#fff}
+.psel{display:flex;gap:6px;margin-top:8px}
+.psel button{flex:1;height:46px;border-radius:10px;background:var(--fill);font-weight:800;font-size:calc(15px*var(--fz));white-space:nowrap}
+.psel button.on{background:var(--key);color:#fff}
 .steps{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;margin-top:7px}
 .steps button{height:46px;border-radius:10px;background:var(--fill);font-weight:800;font-size:calc(15px*var(--fz))}
 .derived{font-size:calc(14px*var(--fz));color:var(--quiet);font-weight:600;margin-top:7px;line-height:1.5}
@@ -229,7 +233,7 @@ svg .lbl.end{font-size:calc(15px*var(--fz));font-weight:800;stroke-width:3px}
 .report-memo:focus{outline:none;background:#fff;box-shadow:inset 0 0 0 2px var(--key)}
 .report-btn{width:100%;margin-top:9px;height:54px;font-size:calc(16px*var(--fz));border-radius:13px}
 @media (min-width:768px){
-  .route-layout{display:grid;grid-template-columns:minmax(0,1.12fr) minmax(0,1fr);gap:12px 14px;padding:12px 16px calc(16px + env(safe-area-inset-bottom));align-items:start}
+  .route-layout{display:grid;grid-template-columns:minmax(0,1.12fr) minmax(0,1fr);gap:12px 14px;padding:12px var(--side) calc(16px + env(safe-area-inset-bottom));align-items:start}
   .r-left,.r-right{display:flex;flex-direction:column;gap:12px;min-width:0}
   .r-left{grid-column:1;grid-row:1}
   .r-right{grid-column:2;grid-row:1}
@@ -300,7 +304,7 @@ html.bigfont{--fz:1.18}
 .modal-body{overflow-y:auto;padding:0 14px calc(14px + env(safe-area-inset-bottom));display:flex;flex-direction:column;gap:10px}
 .share-tip{background:var(--blue-bg);color:#123A8C;border-radius:12px;padding:10px 12px;font-size:calc(16px*var(--fz));line-height:1.45}
 .share-tip b{font-weight:800}
-.share-img{width:100%;height:auto;border-radius:12px;border:1px solid var(--line);display:block;background:#fff;-webkit-user-select:none;user-select:none}
+.share-img{width:100%;height:auto;min-height:0;flex:0 1 auto;object-fit:contain;border-radius:12px;border:1px solid var(--line);display:block;background:#fff;-webkit-user-select:none;user-select:none}
 .bk-area{width:100%;min-height:84px;border:0;border-radius:12px;background:#fff;padding:10px 12px;font-size:calc(14px*var(--fz));font-weight:600;line-height:1.45;color:var(--text);resize:vertical;-webkit-user-select:text;user-select:text}
 .bk-area:focus{outline:none;box-shadow:inset 0 0 0 2px var(--key)}
 .btnrow{display:flex;gap:8px;flex-wrap:wrap}
@@ -322,6 +326,55 @@ svg .rtxt.blue{fill:#2563EB;font-weight:800}
 .beam-grid .num{height:48px;font-size:calc(20px*var(--fz));padding:0 10px}
 .beambadge{margin-top:9px;background:var(--green-bg);color:var(--green-t);border-radius:var(--rs);padding:9px 11px;font-size:calc(15px*var(--fz));font-weight:800;line-height:1.42}
 .beampass{margin-top:7px;background:var(--green-bg);color:var(--green-t);border-radius:var(--rs);padding:9px 11px;font-size:calc(15px*var(--fz));font-weight:800;line-height:1.42}
+
+/* ---------- v2.3: 설치 평면 · ¼바퀴 안내 · 관별 마킹 · 이음매 여유 ---------- */
+.planepill{display:inline-flex;align-items:center;justify-content:center;padding:1px 8px;border-radius:999px;font-size:calc(14px*var(--fz));font-weight:800;line-height:1.35;white-space:nowrap;letter-spacing:-.01em;vertical-align:baseline}
+.planepill.ceiling{background:#E7EEFC;color:#123A8C}
+.planepill.wall{background:#E5F3E9;color:#146435}
+.planepill.floor{background:#FCF1DD;color:#8A4A05}
+.qtrbadge{display:flex;align-items:center;gap:7px;background:var(--amber-bg);color:var(--amber-t);border:1.5px solid #E3B566;border-radius:var(--rs);padding:8px 11px;font-size:calc(15px*var(--fz));font-weight:800;margin-top:8px;line-height:1.4}
+.qtrbadge .qic{flex:none;width:22px;height:22px;border-radius:999px;background:var(--amber);color:#fff;display:inline-flex;align-items:center;justify-content:center;font-size:calc(15px*var(--fz));font-weight:800}
+.planeline{display:flex;flex-wrap:wrap;align-items:center;gap:4px 5px;margin-top:7px}
+.planeline .cap{margin:0}
+.planeline .pidx{font-size:calc(14px*var(--fz));color:var(--quiet);font-weight:800}
+.stickmarks{margin-top:10px;border-top:1px solid var(--line);padding-top:8px}
+.sm-title{display:flex;align-items:baseline;justify-content:space-between;gap:8px;font-size:calc(15px*var(--fz));font-weight:800;margin-bottom:2px}
+.sm-title .cap{font-weight:600}
+.stickrow{background:var(--fill);border-radius:var(--rs);padding:7px 10px;margin-top:6px}
+.stickhead{display:flex;align-items:baseline;gap:5px;font-size:calc(15px*var(--fz));font-weight:800}
+.stickhead span{font-size:calc(14px*var(--fz));color:var(--quiet);font-weight:600}
+.sticklist{display:flex;flex-wrap:wrap;gap:4px 6px;margin-top:4px}
+.smk{display:inline-flex;align-items:center;gap:4px;background:#fff;border-radius:999px;padding:4px 9px;font-size:calc(15px*var(--fz));font-weight:800}
+.smk i{font-style:normal;color:var(--accent)}
+.smk b{font-weight:800;white-space:nowrap}
+.smk em{font-style:normal;color:var(--quiet);font-weight:700;font-size:calc(14px*var(--fz))}
+.smk .cum{font-size:calc(14px*var(--fz));color:var(--quiet);font-weight:700;white-space:nowrap}
+.smk.hot{box-shadow:inset 0 0 0 1.5px #E3B566}
+@media (max-width:767px){
+  .calc-sec.ref .dl .row{flex-direction:column;gap:1px}
+  .calc-sec.ref .dl .row b{text-align:left;white-space:normal}
+}
+/* v2.3: 태블릿 가로(≥900px) — 컨테이너 넓게, 세로 리듬 압축, 빨리 계산 하단바는 카드 아래 흐름에 배치 */
+@media (min-width:900px){
+  .card{padding:10px 12px}
+  .card-h{margin-bottom:6px}
+  .qfield{margin-bottom:7px}
+  .qfield .num{height:50px}
+  .presets{margin-bottom:8px}
+  .presets button{height:46px}
+  #screen-quick{padding-top:10px;padding-bottom:calc(10px + env(safe-area-inset-bottom))}
+  #screen-quick .carrybar{position:static;border-top:0;background:transparent;padding:2px var(--side) 6px}
+  #screen-quick .carrybar .carry{max-width:420px;height:50px;border-radius:12px;font-size:calc(16px*var(--fz))}
+  #qDiagram svg{max-height:196px;max-width:520px;margin:0 auto}
+  #qRuler svg{max-height:120px;max-width:520px;margin:0 auto}
+  #routeDiagram svg{max-height:212px;margin:0 auto}
+  #routeRuler svg{max-height:186px;margin:0 auto}
+  .route-layout{padding-top:10px}
+  .psel button{height:44px}
+  .stickmarks{margin-top:8px}
+  .beam-grid{grid-template-columns:repeat(3,minmax(0,1fr));gap:7px}
+  .beam-grid .num{height:44px;font-size:calc(19px*var(--fz))}
+}
 </style>
 <link rel="manifest" href="./manifest.json">
 <link rel="icon" href="./icon.svg" type="image/svg+xml">
@@ -489,13 +542,13 @@ svg .rtxt.blue{fill:#2563EB;font-weight:800}
 <script>
 'use strict';
 /* =========================================================
-   전선관 배관 계산기 v2.2 — 오프라인 · 카메라 없음 · self-contained
-   (v2.2: 천장·벽체·천장에 붙은 보·천장~파이프 이격 실제 배치 · 보 높이/폭/이격/여유에서
-          4점 새들 깊이 H = 보 높이 − 이격 + 여유, 폭 W = 보 폭 자동 계산 · 항상 보이는 [천장 · 보 설정] 카드)
+   전선관 배관 계산기 v2.3 — 오프라인 · 카메라 없음 · self-contained
+   (v2.3: 태블릿 와이드 자동맞춤(최대 1400px·유동 여백·빨리 계산 하단바 겹침 제거·도식 라벨 간격) +
+          관(정척)별 마킹 · 정척 이음매 여유 설정(pbc:spliceMargin) · 설치 평면 [천장][벽][바닥] 태그와 관 ¼바퀴 돌리기 안내)
    ========================================================= */
 
 /* ---------- constants ---------- */
-const APP_VERSION = '2.2';
+const APP_VERSION = '2.3';
 const SPEC_GROUPS = [
   {id:'G', name:'후강(G)', sub:'두꺼운 강관 · 현장 기본', items:['G16','G22','G28','G36']},
   {id:'C', name:'박강(C)', sub:'얇은 강관 · 나사 있음', items:['C19','C25','C31','C39']},
@@ -526,16 +579,23 @@ const QUICK_KEYS = {'90':['L1','L2'], 'off':['H','L1','L2'], 's3':['H','L1','L2'
 const Q_CLAMP = {L1:[0,30000], L2:[0,30000], H:[0,5000], W:[0,10000]};
 
 /* v2.2: 천장 · 보 설정 기본값 (현장 기본 치수, mm) — localStorage 'pbc:beam' 에 따로 저장 */
-const BEAM_DEFAULTS = {pipeOffset:100, beamHeight:300, beamWidth:400, clearance:20};
-const BEAM_CLAMP = {pipeOffset:[0,5000], beamHeight:[0,5000], beamWidth:[10,10000], clearance:[0,2000]};
-const BEAM_SIDE_CLEARANCE = 0;   // 보 양쪽 여유 (기본 0mm) → 실제 꾾을 폭 W = 보 폭 + 양쪽 여유×2
+const BEAM_DEFAULTS = {pipeOffset:100, beamHeight:300, beamWidth:400, clearance:20, sideClearance:0};
+const BEAM_CLAMP = {pipeOffset:[0,5000], beamHeight:[0,5000], beamWidth:[10,10000], clearance:[0,2000], sideClearance:[0,2000]};
+
+/* v2.3: 정척 이음매 여유 — 굽힘 구간 양쪽 여유(mm), 기본 50 · 후강 나사 커플링 100 · localStorage 'pbc:spliceMargin' */
+const SPLICE_MARGIN_DEFAULT = 50;
+const SPLICE_MARGIN_CLAMP = [0, 500];
+/* v2.3: 설치 평면 태그 — 블록마다 'ceiling' | 'wall' | 'floor' (기본 천장) */
+const PLANES = {ceiling:'천장', wall:'벽', floor:'바닥'};
+function sanitizePlane(p){ return (p === 'wall' || p === 'floor') ? p : 'ceiling'; }
+function blockPlane(b){ return sanitizePlane(b && b.plane); }
 
 /* ---------- storage (one key per setting) ---------- */
 const K = {
   spec:'pbc:spec', mode:'pbc:mode', stick:'pbc:stick',
   tu:id => 'pbc:tu:' + id,
   route:'pbc:route', outline:'pbc:outline', memo:'pbc:memo', closure:'pbc:closure', quick:'pbc:quick',
-  font:'pbc:fontSize', a2hs:'pbc:a2hsTip', beam:'pbc:beam'
+  font:'pbc:fontSize', a2hs:'pbc:a2hsTip', beam:'pbc:beam', spliceMargin:'pbc:spliceMargin'
 };
 const store = {
   get(k){ try { return localStorage.getItem(k); } catch(e){ return null; } },
@@ -574,17 +634,17 @@ function loadJSON(key, fallback){
 function sanitizeBlock(b){
   if (!b || typeof b !== 'object') return null;
   const t = b.type;
-  if (t === 'straight') return {id: newId(), type:'straight', len: clamp(b.len, 0, 60000)};
-  if (t === 'bend90') return {id: newId(), type:'bend90', turn: b.turn === 'L' ? 'L' : 'R'};
-  if (t === 'offset') return {id: newId(), type:'offset', H: clamp(b.H, 0, 5000), ang: clampAng(b.ang), side: b.side === 'R' ? 'R' : 'L'};
-  if (t === 'saddle3') return {id: newId(), type:'saddle3', H: clamp(b.H, 0, 5000), ang: clampAng(b.ang), side: b.side === 'R' ? 'R' : 'L'};
-  if (t === 'saddle4') return {id: newId(), type:'saddle4', H: clamp(b.H, 0, 5000), W: clamp(b.W, 0, 10000), ang: clampAng(b.ang), side: b.side === 'R' ? 'R' : 'L', beamLinked: b.beamLinked !== false};
+  if (t === 'straight') return {id: newId(), type:'straight', len: clamp(b.len, 0, 60000), plane: sanitizePlane(b.plane)};
+  if (t === 'bend90') return {id: newId(), type:'bend90', turn: b.turn === 'L' ? 'L' : 'R', plane: sanitizePlane(b.plane)};
+  if (t === 'offset') return {id: newId(), type:'offset', H: clamp(b.H, 0, 5000), ang: clampAng(b.ang), side: b.side === 'R' ? 'R' : 'L', plane: sanitizePlane(b.plane)};
+  if (t === 'saddle3') return {id: newId(), type:'saddle3', H: clamp(b.H, 0, 5000), ang: clampAng(b.ang), side: b.side === 'R' ? 'R' : 'L', plane: sanitizePlane(b.plane)};
+  if (t === 'saddle4') return {id: newId(), type:'saddle4', H: clamp(b.H, 0, 5000), W: clamp(b.W, 0, 10000), ang: clampAng(b.ang), side: b.side === 'R' ? 'R' : 'L', beamLinked: b.beamLinked !== false, plane: sanitizePlane(b.plane)};
   return null;
 }
 const EXAMPLE_BLOCKS = () => [
-  {id:newId(), type:'straight', len:1200},
-  {id:newId(), type:'saddle4', H:beamH(), W:beamW(), ang:45, side:'R', beamLinked:true},   // 아래로(∪) — 천장에 붙은 보 밑으로 빠지는 모양
-  {id:newId(), type:'straight', len:1500}
+  {id:newId(), type:'straight', len:1200, plane:'ceiling'},
+  {id:newId(), type:'saddle4', H:beamH(), W:beamW(), ang:45, side:'R', beamLinked:true, plane:'ceiling'},   // 아래로(∪) — 천장에 붙은 보 밑으로 빠지는 모양
+  {id:newId(), type:'straight', len:1500, plane:'ceiling'}
 ];
 function loadBeam(){
   const base = Object.assign({}, BEAM_DEFAULTS);
@@ -606,7 +666,7 @@ function beamH(b){
 }
 function beamW(b){
   b = b || state.beam;
-  return Math.max(0, Number(b.beamWidth) + 2 * BEAM_SIDE_CLEARANCE);
+  return Math.max(0, Number(b.beamWidth) + 2 * Number(b.sideClearance || 0));
 }
 function syncBeamBlocks(){
   const H = beamH(), W = beamW();
@@ -644,6 +704,10 @@ function loadClosure(){
   return {h:'', v:''};
 }
 
+function loadSpliceMargin(){
+  const v = parseInt(store.get(K.spliceMargin), 10);
+  return (isFinite(v) && v >= SPLICE_MARGIN_CLAMP[0] && v <= SPLICE_MARGIN_CLAMP[1]) ? v : SPLICE_MARGIN_DEFAULT;
+}
 const savedSpec = store.get(K.spec);
 const state = {
   screen: 'home',
@@ -664,7 +728,8 @@ const state = {
   view: null,
   canvasVB: null,
   fontBig: store.get(K.font) === 'big',
-  beam: loadBeam()
+  beam: loadBeam(),
+  spliceMargin: loadSpliceMargin()
 };
 (function initRoute(){
   const r = loadRoute();
@@ -800,11 +865,14 @@ function compile(blocks, ctx, startDir){
       const linked = !!b.beamLinked;
       const bm = linked ? (ctx.beam || state.beam) : null;
       const H = linked ? Math.max(0, bm.beamHeight - bm.pipeOffset + bm.clearance) : Math.max(0, Number(b.H) || 0);
-      const W = linked ? Math.max(0, Number(bm.beamWidth) || 0) : Math.max(0, Number(b.W) || 0);
+      const W = linked ? (Math.max(0, Number(bm.beamWidth) || 0) + 2 * Number(bm.sideClearance || 0)) : Math.max(0, Number(b.W) || 0);
       const ang = clampAng(b.ang);
       const side = b.side === 'R' ? 1 : -1;
       const sv = VDIR[(dir + (side > 0 ? 1 : 3)) % 4];
-      const addBeamRect = function(x0, x1){
+      const addBeamRectC = function(cxAlong){
+        // v2.3: 보 사각형은 실제 보 폭(beamWidth) — 꺾을 폭 W(보 폭 + 옆 여유×2) 안에 가운데 정렬
+        const bw = Math.max(0, Number(bm.beamWidth) || 0);
+        const x0 = cxAlong - bw / 2, x1 = cxAlong + bw / 2;
         const y0 = -bm.pipeOffset, y1 = y0 + bm.beamHeight;
         obstacles.push({kind:'beam', bi, x0, x1, y0, y1, pts:[{x:x0,y:y0},{x:x1,y:y0},{x:x1,y:y1},{x:x0,y:y1}]});
       };
@@ -812,10 +880,7 @@ function compile(blocks, ctx, startDir){
         // 파이프가 보 밑을 그대로 통과 — 꺾임 없이 일자로 지나감
         const n1 = addSeg(p0.x + v[0]*W, p0.y + v[1]*W);
         spans.push({block:b, bi, type:'saddle4', nodes:[s0, n1], segs:[segs.length-1], dir:d0, side, flat:true, W});
-        let x0, x1;
-        if (Math.abs(v[0]) > 0){ x0 = Math.min(p0.x, p0.x + v[0]*W); x1 = Math.max(p0.x, p0.x + v[0]*W); }
-        else { x0 = p0.x - W/2; x1 = p0.x + W/2; }
-        addBeamRect(x0, x1);
+        addBeamRectC(p0.x + v[0]*W/2);
       } else {
         const g = offGeom(H, ang);
         addCorner(ang, 'cl');
@@ -831,12 +896,11 @@ function compile(blocks, ctx, startDir){
         spans.push({block:b, bi, type:'saddle4', nodes:[s0, n1, n2, n3], segs:[segs.length-3, segs.length-2, segs.length-1], dir:d0, side, e:g.e, D:g.D, W, shrink:g.shrink});
         if (linked){
           // v2.2: 보는 천장 줄에 닿아 매달려 있고(윗변 = 천장선), 파이프는 그 밑을 이격만큼 지나는 높이에 있다
-          let x0, x1;
-          if (Math.abs(v[0]) > 0){ x0 = Math.min(B.x, C.x); x1 = Math.max(B.x, C.x); }
-          else { x0 = B.x - W/2; x1 = B.x + W/2; }
-          addBeamRect(x0, x1);
+          addBeamRectC((B.x + C.x) / 2);
         } else {
-          obstacles.push({kind:'saddle4', bi, pts: polyFromLocal(p0, v, sv, [[g.e, 0], [g.e + W, 0], [g.e + W, H], [g.e, H]])});
+          // v2.3: 회색 보 상자를 U 안쪽에 살짝 들여 넣어 파이프와 보이는 틈을 둔다 (그림 전용 — 계산 무관)
+          const gi = Math.max(Math.min(H, W) * 0.14, 8);
+          obstacles.push({kind:'saddle4', bi, pts: polyFromLocal(p0, v, sv, [[g.e + gi, gi], [g.e + W - gi, gi], [g.e + W - gi, H - gi], [g.e + gi, H - gi]])});
         }
       }
     }
@@ -870,7 +934,7 @@ function compile(blocks, ctx, startDir){
       ceilingY, beamBottomY, pipeOffset: bm.pipeOffset, beamHeight: bm.beamHeight, beamWidth: bm.beamWidth,
       clearance: bm.clearance, bx0: px0 - pad, bx1: px1 + pad,
       wallBottomY: Math.max(pyMax, beamBottomY, 0) + depthPad,
-      H: Hf, W: bm.beamWidth
+      H: Hf, W: Math.max(0, Number(bm.beamWidth) || 0) + 2 * Number(bm.sideClearance || 0)
     };
   }
 
@@ -955,17 +1019,63 @@ function spliceList(total, stick){
   for (let p = stick; p < total - 0.5; p += stick) out.push(p);
   return out;
 }
-/* 굽힘 구간 = 굽힘 시작(마크) ~ 굽힘 끝(호 길이), 양쪽 50mm 여유 포함. 그 안에 이음매가 들면 겹침 */
-function spliceOverlaps(an, stick){
+/* 굽힘 구간 = 굽힘 시작(마크) ~ 굽힘 끝(호 길이), 양쪽 state.spliceMargin 여유 포함. 그 안에 이음매가 들면 겹침 */
+function spliceOverlaps(an, stick, margin){
+  const mg = (margin == null) ? state.spliceMargin : margin;
   const sp = spliceList(an.total, stick);
   if (!sp.length) return [];
-  const zones = (an.marks || []).map(m => ({a: m.pos - 50, b: m.pos + (m.arc || 0) + 50}));
+  const zones = (an.marks || []).map(m => ({a: m.pos - mg, b: m.pos + (m.arc || 0) + mg}));
   return sp.filter(p => zones.some(z => p >= z.a && p <= z.b));
 }
 function spliceWarnHTML(an){
   const bad = spliceOverlaps(an, state.stick);
   if (!bad.length) return '';
-  return `<div class="ambernote">정척 이음매(${fmt(bad[0])}mm)가 굽힘 구간과 겹칠 수 있음 — 앞쪽 길이를 조정하세요</div>`;
+  return `<div class="ambernote">정척 이음매(${fmt(bad[0])}mm)가 굽힘 구간 ±${fmt(state.spliceMargin)}mm와 겹칠 수 있음 — 앞쪽 길이를 조정하세요</div>`;
+}
+
+/* v2.3: 관(정척)별 마킹 — 각 마크를 정척 1본 단위로 나눠 그 관의 시작 끝(0)에서 잰 위치로 보여 준다
+   stickIdx = floor(mark / stickLen) + 1 · local = mark − (stickIdx − 1) × stickLen */
+function stickMarkGroups(an, stick){
+  const marks = an.marks || [];
+  const L = Number(stick);
+  if (!(L > 0) || !marks.length) return [];
+  const map = {};
+  marks.forEach((m, i) => {
+    const idx = Math.floor(m.pos / L) + 1;
+    const local = m.pos - (idx - 1) * L;
+    if (!map[idx]) map[idx] = [];
+    map[idx].push({m, i, idx, local});
+  });
+  return Object.keys(map).map(Number).sort((a, b) => a - b).map(k => ({idx:k, from:(k - 1) * L, to:k * L, marks:map[k]}));
+}
+function stickMarksHTML(an){
+  const marks = an.marks || [];
+  if (!marks.length) return '';
+  const stick = state.stick;
+  const groups = stickMarkGroups(an, stick);
+  if (!groups.length) return '';
+  const sticks = materials(an.total, stick).sticks;
+  const one = sticks <= 1;
+  let h = `<div class="stickmarks">`;
+  h += `<div class="sm-title"><span>관(정척)별 마킹</span><span class="cap">정척 ${fmt(stick)}mm · ${fmt(sticks)}본</span></div>`;
+  if (one){
+    const g0 = groups[0];
+    h += `<div class="stickrow"><div class="stickhead"><b>1번 관</b> <span>(${fmt(stick)}mm 1본)</span></div><div class="sticklist">` +
+      g0.marks.map(x => `<span class="mk smk"><i>${x.m.label || circ(x.i + 1)}</i> <b>${fmt(x.local)}mm</b></span>`).join('') +
+      `</div></div>`;
+  } else {
+    groups.forEach(g => {
+      h += `<div class="stickrow"><div class="stickhead"><b>${g.idx}번 관</b> <span>(${fmt(g.from)}~${fmt(g.to)}mm)</span></div><div class="sticklist">` +
+        g.marks.map(x => {
+          const lb = x.m.label || circ(x.i + 1);
+          if (g.idx === 1) return `<span class="mk smk"><i>${lb}</i> <b>${fmt(x.local)}mm</b></span>`;
+          return `<span class="mk smk hot"><i>${lb}</i> <em>${g.idx}번 관 끝에서</em> <b>${fmt(x.local)}mm</b> <span class="cum">(누적 ${fmt(x.m.pos)}mm)</span></span>`;
+        }).join('') + `</div></div>`;
+    });
+  }
+  h += `<div class="cap" style="margin-top:5px">${one ? '한 본 안에서 A끝(0)부터 잰 마크 위치입니다.' : '각 번호 관은 그 관의 시작 끝(1번 관은 A끝, 2번 관은 이음매 쪽 끝)에서 잰 위치입니다. 괄호는 A끝 기준 누적값.'}</div>`;
+  h += `</div>`;
+  return h;
 }
 
 /* field offset multiplier = 1 / sin θ  (e.g. 30° → 2.0, 45° → 1.414, 22.5° → 2.613) */
@@ -1054,7 +1164,7 @@ function blockIssues(blocks){
 function quickBlocks(){
   const t = state.quickTab, v = state.quick[t];
   const blocks = [];
-  const add = b => { b.id = newId(); blocks.push(b); };
+  const add = b => { b.id = newId(); if (!b.plane) b.plane = 'ceiling'; blocks.push(b); };
   if (t === '90'){
     add({type:'straight', len:v.L1}); add({type:'bend90', turn:'R'}); add({type:'straight', len:v.L2});
   } else if (t === 'off'){
@@ -1076,6 +1186,21 @@ function niceStep(vw){
   return 5000;
 }
 
+/* v2.3: 도식 라벨 폭 어림 (viewBox 360 기준 사용자 단위) — 라벨 자리 겹침 판단용 */
+function estLabelUnits(str, fs){
+  fs = fs || 16;
+  let w = 0;
+  for (const ch of String(str || '')){
+    if (ch === ' ') w += fs * 0.30;
+    else if (ch >= '0' && ch <= '9') w += fs * 0.58;
+    else if (ch === '.' || ch === ',' || ch === '·') w += fs * 0.32;
+    else if (ch === '°' || ch === '/' || ch === '×') w += fs * 0.45;
+    else if (ch.charCodeAt(0) < 128) w += fs * 0.55;
+    else w += fs * 1.0;
+  }
+  return w;
+}
+
 /* Bent-shape schematic diagram (result diagram / quick diagram). viewBox 360 wide. */
 function shapeSVG(chain, an, ctx){
   const pts = chain.pts;
@@ -1088,7 +1213,7 @@ function shapeSVG(chain, an, ctx){
     minY = Math.min(minY, fr.ceilingY - (fr.bx1 - fr.bx0) * 0.05);
     maxY = Math.max(maxY, fr.wallBottomY);
   }
-  const W = 360, padX = 44, padT = 40, padB = 48;
+  const W = 360, padX = 44, padT = 40, padB = fr ? 64 : 68;
   const spanX = Math.max(maxX - minX, 1), spanY = Math.max(maxY - minY, 1);
   const availW = W - padX * 2;
   let scale = Math.min(availW / spanX, 138 / spanY, 0.9);
@@ -1133,6 +1258,9 @@ function shapeSVG(chain, an, ctx){
       if (chain.corners[i] > 0.001) s += `<circle cx="${X(pts[i].x).toFixed(1)}" cy="${Y(pts[i].y).toFixed(1)}" r="4.6" fill="#fff" stroke="#111214" stroke-width="2.4"/>`;
     }
   }
+  // v2.3: A끝/B끝 좌표 (라벨 자리 판단에 먼저 필요)
+  const aEnd = pts[0], bEndP = pts[pts.length - 1];
+  const ax0 = X(aEnd.x), ay0 = Y(aEnd.y), bx0e = X(bEndP.x), by0e = Y(bEndP.y);
   // labels per block
   chain.spans.forEach(sp => {
     if (sp.type === 'stub') return;
@@ -1144,18 +1272,48 @@ function shapeSVG(chain, an, ctx){
       const horiz = Math.abs(p1.x - p0.x) >= Math.abs(p1.y - p0.y);
       let tx, ty, anchor;
       if (horiz){ tx = mx; ty = my + (fr ? 22 : -12); anchor = 'middle'; }
-      else { tx = mx + 13; ty = my + 6; anchor = 'start'; }
+      else {
+        const lwV = estLabelUnits(fmt(b.len), 17 * (state.fontBig ? 1.18 : 1));
+        if (mx + 13 + lwV > W - 4){ tx = mx - 13; anchor = 'end'; }
+        else { tx = mx + 13; anchor = 'start'; }
+        ty = my + 6;
+      }
       s += `<text x="${tx.toFixed(1)}" y="${ty.toFixed(1)}" text-anchor="${anchor}" class="lbl big">${fmt(b.len)}</text>`;
     } else {
       let bx0=1e9, by0=1e9, bx1=-1e9, by1=-1e9;
       nd.forEach(i => { const q = pts[i]; bx0=Math.min(bx0,X(q.x)); bx1=Math.max(bx1,X(q.x)); by0=Math.min(by0,Y(q.y)); by1=Math.max(by1,Y(q.y)); });
-      const yEnd = Math.max(Y(pts[nd[0]].y), Y(pts[nd[nd.length - 1]].y));
-      const below = by1 > yEnd + 1;
+      const yStart = Y(pts[nd[0]].y), yEnd = Y(pts[nd[nd.length - 1]].y);
+      const below = by1 > Math.max(yStart, yEnd) + 1;
       const flatBeam = (b.type === 'saddle4' && b.beamLinked && !(b.H > 0.001));
-      let tx = (bx0 + bx1) / 2, ty = below ? (by1 + 22) : (flatBeam ? (by1 + 40) : (by0 - 9)), anchor = 'middle';
-      if (tx < 62){ tx = Math.max(4, bx0); anchor = 'start'; }
-      if (tx > W - 62){ tx = Math.min(W - 4, bx1); anchor = 'end'; }
-      s += `<text x="${tx.toFixed(1)}" y="${Math.max(19, ty).toFixed(1)}" text-anchor="${anchor}" class="lbl">${esc(blockLabelText(b))}</text>`;
+      // v2.3: 도식 라벨이 관 길이 숫자(관 위/아래 줄)·A끝/B끝과 겹치지 않도록 빈 줄에 따로 놓는다
+      const labelTxt = blockLabelText(b);
+      const lw = estLabelUnits(labelTxt, 16 * (state.fontBig ? 1.18 : 1));
+      let tx = (bx0 + bx1) / 2, ty, anchor = 'middle';
+      if (b.type === 'bend90'){
+        ty = by0 - 9;
+      } else if (below){
+        ty = by1 + 32;                                   // v2.3: U 바닥 스트로크·보 상자 아래로 또렷하게
+        if (flatBeam) ty = by1 + 40;
+        else if (fr) ty = Math.max(ty, Y(0) + 66);      // 관 길이(+22) → A끝/B끝(+42) 아래 줄에 새들 치수
+      } else {
+        // 위로 솟은 모양(오프셋·3점 새들): 관 아래 빈 줄(+22)에 놓되 A끝/B끝 글자와 겹치면 위쪽 빈 줄로
+        const lowY = Math.max(yStart, yEnd) + 22;
+        const cx = (bx0 + bx1) / 2;
+        const endRowY = Math.min(ay0 + 18, by0e + 18);
+        const aHit = (cx - lw / 2 < ax0 + 44) && (cx + lw / 2 > ax0 - 2);
+        const bHit = (cx + lw / 2 > bx0e - 46) && (cx - lw / 2 < bx0e + 4);
+        const nearEndRow = Math.abs(lowY - endRowY) < 24;
+        if (nearEndRow && (aHit || bHit)){
+          ty = lowY + 22;       // A끝/B끝 줄(+18) 아래에 한 줄 더 내려서
+        } else {
+          ty = lowY;
+        }
+      }
+      if (anchor === 'middle'){
+        if (tx - lw / 2 < 4){ tx = Math.max(4, bx0); anchor = 'start'; }
+        else if (tx + lw / 2 > W - 4){ tx = Math.min(W - 4, bx1); anchor = 'end'; }
+      }
+      s += `<text x="${tx.toFixed(1)}" y="${Math.max(19, ty).toFixed(1)}" text-anchor="${anchor}" class="lbl">${esc(labelTxt)}</text>`;
     }
   });
   // A / B end markers
@@ -1268,9 +1426,10 @@ function routeCanvasSVG(chain, an){
   const add = p => { minX=Math.min(minX,p.x); minY=Math.min(minY,p.y); maxX=Math.max(maxX,p.x); maxY=Math.max(maxY,p.y); };
   pts.forEach(add); outline.forEach(add);
   if (fr){
-    add({x: fr.bx0, y: fr.ceilingY - (fr.bx1 - fr.bx0) * 0.04});
+    const fw = fr.bx1 - fr.bx0;
+    add({x: fr.bx0, y: fr.ceilingY - fw * 0.140});            // v2.3: 천장 위 라벨 두 줄 여유
     add({x: fr.bx1, y: fr.ceilingY});
-    add({x: fr.bx0, y: fr.wallBottomY});
+    add({x: fr.bx0, y: fr.wallBottomY + fw * 0.090});         // v2.3: 벽 아래 '벽체' 라벨 줄
     add({x: fr.bx1, y: fr.wallBottomY});
   }
   if (minX === 1e9){ minX = -1500; maxX = 1500; minY = -900; maxY = 900; }
@@ -1307,7 +1466,7 @@ function routeCanvasSVG(chain, an){
         s += `<circle cx="${gx}" cy="${gy}" r="${dr.toFixed(2)}" fill="#AEB8C4"/>`;
   }
 
-  // v2.2: 천장·벽체 (파란 점선) — 천장 줄에 보가 붙어 있고, 파이프는 이격만큼 아래로 지난다
+  // v2.2: 천장·벽체 (파란 점선) — 글자는 아래 라벨 배치 단계에서 겹침 없이 놓는다
   if (fr){
     const blue = '#2563EB';
     const fsw = Math.max(vw * 0.0042, 1.5);
@@ -1317,37 +1476,19 @@ function routeCanvasSVG(chain, an){
     s += `<line x1="${fr.bx0}" y1="${cyL}" x2="${fr.bx0}" y2="${wb}" stroke="${blue}" stroke-width="${fsw.toFixed(2)}" stroke-dasharray="${fdash}"/>`;
     s += `<line x1="${fr.bx1}" y1="${cyL}" x2="${fr.bx1}" y2="${wb}" stroke="${blue}" stroke-width="${fsw.toFixed(2)}" stroke-dasharray="${fdash}"/>`;
     s += `<line id="ceilingLine" x1="${fr.bx0}" y1="${cyL}" x2="${fr.bx1}" y2="${cyL}" stroke="${blue}" stroke-width="${fsw.toFixed(2)}" stroke-dasharray="${fdash}"/>`;
-    s += `<text x="${(fr.bx0 + vw*0.004).toFixed(1)}" y="${(cyL - vw*0.014).toFixed(1)}" font-size="${(vw*0.044).toFixed(2)}" font-weight="800" fill="${blue}" style="pointer-events:none">천장</text>`;
-    s += `<text x="${(fr.bx0 + vw*0.010).toFixed(1)}" y="${(wb - vw*0.010).toFixed(1)}" font-size="${(vw*0.038).toFixed(2)}" font-weight="800" fill="${blue}" style="pointer-events:none">벽체</text>`;
-    s += `<text x="${(fr.bx1 - vw*0.010).toFixed(1)}" y="${(wb - vw*0.010).toFixed(1)}" text-anchor="end" font-size="${(vw*0.038).toFixed(2)}" font-weight="800" fill="${blue}" style="pointer-events:none">벽체</text>`;
-    // 이격 콜아웃 (천장선 ↔ 파이프 기준선)
-    const xs = pts.map(p => p.x), xs0 = Math.min.apply(null, xs), xs1 = Math.max.apply(null, xs);
-    const xc = xs0 + (xs1 - xs0) * 0.10;
-    const csw = (vw*0.0035).toFixed(2);
-    s += `<line x1="${xc.toFixed(1)}" y1="${cyL}" x2="${xc.toFixed(1)}" y2="0" stroke="${blue}" stroke-width="${csw}"/>`;
-    s += `<line x1="${(xc - vw*0.008).toFixed(1)}" y1="${cyL}" x2="${(xc + vw*0.008).toFixed(1)}" y2="${cyL}" stroke="${blue}" stroke-width="${csw}"/>`;
-    s += `<line x1="${(xc - vw*0.008).toFixed(1)}" y1="0" x2="${(xc + vw*0.008).toFixed(1)}" y2="0" stroke="${blue}" stroke-width="${csw}"/>`;
-    s += `<text x="${(xc + vw*0.012).toFixed(1)}" y="${(cyL - vw*0.014).toFixed(1)}" font-size="${(vw*0.038).toFixed(2)}" font-weight="800" fill="${blue}" stroke="#FBFCFD" stroke-width="${(vw*0.010).toFixed(2)}" paint-order="stroke" stroke-linejoin="round" style="pointer-events:none">이격 ${fmt0(fr.pipeOffset)}</text>`;
     s += `</g>`;
   }
 
-  // obstacles
+  // obstacles (polygons only here — '보' 글자는 라벨 단계에서)
+  const innerObs = [];
   chain.obstacles.forEach(o => {
     const p = o.pts.map(q => q.x.toFixed(1) + ',' + q.y.toFixed(1)).join(' ');
     s += `<polygon points="${p}" fill="#E6EBF1" stroke="#BCC5D0" stroke-width="${(vw*0.003).toFixed(2)}" stroke-linejoin="round"/>`;
     let qx = 0, qy = 0; o.pts.forEach(q => { qx += q.x; qy += q.y; });
     qx /= o.pts.length; qy /= o.pts.length;
-    if (!(o.kind === 'beam' && fr && fr.H <= 0.0001)){
-      s += `<text x="${qx.toFixed(1)}" y="${qy.toFixed(1)}" text-anchor="middle" dominant-baseline="central" font-size="${(vw*0.036).toFixed(2)}" font-weight="700" fill="#7A818B" style="pointer-events:none">보</text>`;
-    }
-    if (o.kind === 'beam' && fr){
-      const bx = (o.x0 + o.x1) / 2;
-      s += `<text x="${bx.toFixed(1)}" y="${(fr.ceilingY - vw*0.014).toFixed(1)}" text-anchor="middle" font-size="${(vw*0.040).toFixed(2)}" font-weight="800" fill="#111214" stroke="#FBFCFD" stroke-width="${(vw*0.009).toFixed(2)}" paint-order="stroke" stroke-linejoin="round" style="pointer-events:none">보 ${fmt0(fr.beamHeight)}×${fmt0(fr.beamWidth)}</text>`;
-      if (fr.H > 0.0001){
-        s += `<text x="${(o.x1 + vw*0.010).toFixed(1)}" y="${(o.y1 + vw*0.042).toFixed(1)}" font-size="${(vw*0.034).toFixed(2)}" font-weight="800" fill="#177A3E" stroke="#FBFCFD" stroke-width="${(vw*0.008).toFixed(2)}" paint-order="stroke" stroke-linejoin="round" style="pointer-events:none">보 밑 여유 ${fmt0(fr.clearance)}</text>`;
-      }
-    }
+    if (!(o.kind === 'beam' && fr && fr.H <= 0.0001)) innerObs.push({x:qx, y:qy});
   });
+  const beamObs = chain.obstacles.find(o => o.kind === 'beam') || null;
 
   // pipe blocks
   const sw = vw * 0.017;
@@ -1359,6 +1500,7 @@ function routeCanvasSVG(chain, an){
     nodeList[sp.bi] = sp.nodes.slice();
   });
   const pe = state.outlineMode ? 'none' : 'auto';
+  const straightLbls = [];
   s += '<g id="pipeLayer">';
   state.route.forEach((b, bi) => {
     const nd = nodeList[bi]; if (!nd) return;
@@ -1380,26 +1522,144 @@ function routeCanvasSVG(chain, an){
       s += `<circle class="hit" data-block="${b.id}" cx="${q.x}" cy="${q.y}" r="${(vw*0.065).toFixed(2)}" fill="transparent" style="pointer-events:${pe};cursor:pointer"/>`;
       s += `<circle cx="${q.x}" cy="${q.y}" r="${(sw*0.9).toFixed(2)}" fill="${sel ? '#E2570C' : '#111214'}"/>`;
     }
-    // straight length labels
+    // straight length labels collected → placed after all shapes (no overlap)
     if (b.type === 'straight' && nd.length >= 2){
       const p0 = pts[nd[0]], p1 = pts[nd[1]];
-      const mx = (p0.x + p1.x) / 2, my = (p0.y + p1.y) / 2;
-      const horiz = Math.abs(p1.x - p0.x) >= Math.abs(p1.y - p0.y);
-      const off = vw * 0.040;
-      const tx = horiz ? mx : mx + off, ty = horiz ? my + off * 1.25 : my + off * 0.25;
-      s += `<text x="${tx.toFixed(1)}" y="${ty.toFixed(1)}" text-anchor="${horiz ? 'middle' : 'start'}" font-size="${(vw*0.046).toFixed(2)}" font-weight="800" fill="#111214" stroke="#FBFCFD" stroke-width="${(vw*0.011).toFixed(2)}" paint-order="stroke" stroke-linejoin="round" style="pointer-events:none">${fmt(b.len)}</text>`;
+      straightLbls.push({len: b.len, mx: (p0.x + p1.x) / 2, my: (p0.y + p1.y) / 2, horiz: Math.abs(p1.x - p0.x) >= Math.abs(p1.y - p0.y)});
     }
   });
   s += '</g>';
 
-  // A / B end dots
+  // ===== v2.3: 겹침 없는 라벨 배치 (예약 상자 occ 로 충돌 검사) =====
+  const CFS = vw * 0.046, CEFS = vw * 0.042, SFS = vw * 0.040, OFS = vw * 0.036, WFS = vw * 0.036, CLFS = vw * 0.034, BFS = vw * 0.034;
+  const occ = [];
+  const padT = vw * 0.010;
+  const estW = (t, fs) => estLabelUnits(t, fs) * 1.18;
+  const boxAt = (t, fs, x, y, anchor) => { const w = estW(t, fs); const x0 = anchor === 'middle' ? x - w / 2 : anchor === 'end' ? x - w : x; return {x0, y0: y - fs * 0.88, x1: x0 + w, y1: y + fs * 0.26}; };
+  const blockersOf = (b, pad) => occ.filter(o => b.x0 < o.x1 + pad && b.x1 > o.x0 - pad && b.y0 < o.y1 + pad && b.y1 > o.y0 - pad);
+  const putLbl = (txt, fs, x, y, anchor, color, opts) => {
+    opts = opts || {};
+    occ.push(boxAt(txt, fs, x, y, anchor));
+    s += `<text x="${x.toFixed(1)}" y="${y.toFixed(1)}" text-anchor="${anchor}" font-size="${fs.toFixed(2)}" font-weight="${opts.weight || 800}" fill="${color || '#111214'}"` +
+      (opts.halo === false ? '' : ` stroke="#FBFCFD" stroke-width="${(vw*0.010).toFixed(2)}" paint-order="stroke" stroke-linejoin="round"`) +
+      ` style="pointer-events:none">${esc(txt)}</text>`;
+  };
+
+  // 1) 천장 (천장선 왼쪽 위)
+  if (fr) putLbl('천장', CEFS, fr.bx0 + vw * 0.006, fr.ceilingY - vw * 0.012, 'start', '#2563EB');
+
+  // 2) 보 상자 안 '보' 글자
+  innerObs.forEach(q => putLbl('보', BFS, q.x, q.y + BFS * 0.34, 'middle', '#7A818B', {weight: 700, halo: false}));
+
+  // 3) 일자 구간 길이 — 관 옆 빈 줄 (충돌하면 한 줄씩 내림 / 세로 구간은 가장자리에서 안쪽으로)
+  straightLbls.forEach(L => {
+    const txt = fmt(L.len);
+    if (L.horiz){
+      let y = L.my + vw * 0.050;
+      let b = boxAt(txt, CFS, L.mx, y, 'middle');
+      let g = 0;
+      while (blockersOf(b, padT).length && g++ < 4){ y += CFS * 1.2; b = boxAt(txt, CFS, L.mx, y, 'middle'); }
+      putLbl(txt, CFS, L.mx, y, 'middle', '#111214');
+    } else {
+      const w = estW(txt, CFS);
+      let side = (L.mx + vw * 0.012 + w > vx + vw * 0.985) ? -1 : 1;
+      let x = L.mx + side * vw * 0.012, y = L.my + CFS * 0.30;
+      let anchor = side > 0 ? 'start' : 'end';
+      if (blockersOf(boxAt(txt, CFS, x, y, anchor), padT).length){
+        side = -side; x = L.mx + side * vw * 0.012; anchor = side > 0 ? 'start' : 'end';
+      }
+      putLbl(txt, CFS, x, y, anchor, '#111214');
+    }
+  });
+
+  // 4) 천장~파이프 이격 — 왼쪽 천장 틈에 화살표(양끝 화살촉) + 라벨 (겹치면 옆·위 줄로)
+  if (fr){
+    const xs = pts.map(q => q.x), xs0 = Math.min.apply(null, xs), xs1 = Math.max.apply(null, xs);
+    const xc = xs0 + (xs1 - xs0) * 0.10;
+    const csw = (vw * 0.0035).toFixed(2);
+    const cyL = fr.ceilingY;
+    const ah = vw * 0.012, aw = vw * 0.0070;
+    s += `<g id="offsetCallout">`;
+    s += `<line x1="${xc.toFixed(1)}" y1="${cyL}" x2="${xc.toFixed(1)}" y2="0" stroke="#2563EB" stroke-width="${csw}"/>`;
+    s += `<polygon points="${xc.toFixed(1)},${cyL.toFixed(1)} ${(xc - aw).toFixed(1)},${(cyL + ah).toFixed(1)} ${(xc + aw).toFixed(1)},${(cyL + ah).toFixed(1)}" fill="#2563EB"/>`;
+    s += `<polygon points="${xc.toFixed(1)},0 ${(xc - aw).toFixed(1)},${(-ah).toFixed(1)} ${(xc + aw).toFixed(1)},${(-ah).toFixed(1)}" fill="#2563EB"/>`;
+    s += `</g>`;
+    const offTxt = `이격 ${fmt0(fr.pipeOffset)}`;
+    const ow = estW(offTxt, OFS);
+    const rowY = cyL - vw * 0.012;
+    let ox = xc + vw * 0.012, oy = rowY, placed = false;
+    for (let row = 0; row < 3 && !placed; row++){
+      let cx0 = ox;
+      for (let k = 0; k < 20; k++){
+        const b = boxAt(offTxt, OFS, cx0, oy, 'start');
+        if (b.x1 > vx + vw * 0.985) break;
+        const bl = blockersOf(b, padT);
+        if (!bl.length){ ox = cx0; placed = true; break; }
+        cx0 = Math.max.apply(null, bl.map(o => o.x1)) + padT * 1.4;
+      }
+      if (!placed){ oy -= OFS * 1.6; ox = xc + vw * 0.012; }
+    }
+    if (!placed){ ox = Math.min(vx + vw * 0.98 - ow, Math.max(fr.bx0 + vw * 0.01, xc)); oy = rowY; }
+    putLbl(offTxt, OFS, ox, oy, 'start', '#2563EB');
+  }
+
+  // 5) 보 크기(천장 위, 자리 없으면 위 줄로) · 보 밑 여유(새들 바닥 아래 중앙)
+  if (fr && beamObs){
+    const bcx = (beamObs.x0 + beamObs.x1) / 2;
+    const specTxt = `보 ${fmt0(fr.beamHeight)}×${fmt0(fr.beamWidth)}`;
+    let sy = fr.ceilingY - vw * 0.012;
+    let b = boxAt(specTxt, SFS, bcx, sy, 'middle');
+    let g = 0;
+    while (blockersOf(b, padT * 2).length && g++ < 2){ sy -= SFS * 1.85; b = boxAt(specTxt, SFS, bcx, sy, 'middle'); }
+    putLbl(specTxt, SFS, bcx, sy, 'middle', '#111214');
+    if (fr.H > 0.0001){
+      const clTxt = `보 밑 여유 ${fmt0(fr.clearance)}`;
+      let cyl = fr.H + CLFS * 1.25;
+      let b2 = boxAt(clTxt, CLFS, bcx, cyl, 'middle');
+      let g2 = 0;
+      while (blockersOf(b2, padT).length && g2++ < 3 && (cyl + CLFS * 0.6) < (vy + vh * 0.95)){ cyl += CLFS * 1.25; b2 = boxAt(clTxt, CLFS, bcx, cyl, 'middle'); }
+      putLbl(clTxt, CLFS, bcx, cyl, 'middle', '#177A3E');
+    }
+  }
+
+  // 6) A/B 끝 — 점 바로 아래, 벽체 글자보다 위
   if (state.route.length){
     const a = pts[0], be = pts[pts.length - 1];
     s += `<circle cx="${a.x}" cy="${a.y}" r="${(vw*0.012).toFixed(2)}" fill="#C9281C" stroke="#fff" stroke-width="${(vw*0.004).toFixed(2)}"/>`;
     s += `<circle cx="${be.x}" cy="${be.y}" r="${(vw*0.012).toFixed(2)}" fill="#1D4ED8" stroke="#fff" stroke-width="${(vw*0.004).toFixed(2)}"/>`;
-    s += `<text x="${a.x}" y="${(a.y + vw*0.052).toFixed(1)}" text-anchor="middle" font-size="${(vw*0.046).toFixed(2)}" font-weight="800" fill="#C9281C" stroke="#FBFCFD" stroke-width="${(vw*0.010).toFixed(2)}" paint-order="stroke" style="pointer-events:none">A</text>`;
-    s += `<text x="${be.x}" y="${(be.y + vw*0.052).toFixed(1)}" text-anchor="middle" font-size="${(vw*0.046).toFixed(2)}" font-weight="800" fill="#1D4ED8" stroke="#FBFCFD" stroke-width="${(vw*0.010).toFixed(2)}" paint-order="stroke" style="pointer-events:none">B</text>`;
+    putLbl('A', CFS, a.x, a.y + vw * 0.050, 'middle', '#C9281C');
+    putLbl('B', CFS, be.x, be.y + vw * 0.050, 'middle', '#1D4ED8');
   }
+
+  // 7) 벽체 — 벽 선 아래(바깥)에
+  if (fr){
+    const wy = fr.wallBottomY + vw * 0.056;
+    putLbl('벽체', WFS, fr.bx0 + vw * 0.006, wy, 'start', '#2563EB');
+    putLbl('벽체', WFS, fr.bx1 - vw * 0.006, wy, 'end', '#2563EB');
+  }
+
+  // 8) v2.3: 평면이 바뀌는 지점에 관 ¼바퀴 돌리기 배지 (겹치면 위로 띄움)
+  state.route.forEach((b, bi) => {
+    if (bi === 0) return;
+    const from = blockPlane(state.route[bi - 1]), to = blockPlane(b);
+    if (from === to) return;
+    const ndP = nodeList[bi - 1]; if (!ndP || !ndP.length) return;
+    const q = pts[ndP[ndP.length - 1]];
+    const fs = vw * 0.038;
+    const label = `↻ ¼바퀴 ${PLANES[from]}→${PLANES[to]}`;
+    const bww = estW(label, fs) + vw * 0.030, bh = fs * 2.05;
+    const bx = Math.max(vx + vw * 0.01, Math.min(vx + vw * 0.99 - bww, q.x - bww / 2));
+    const tcx = bx + bww / 2;
+    let by = q.y - bh - vw * 0.020;
+    const bb = {x0:bx, y0:by, x1:bx + bww, y1:by + bh};
+    let gg = 0;
+    while (blockersOf(bb, padT).length && gg++ < 4 && (by - bh) > vy + vw * 0.02){ by -= bh + vw * 0.012; bb.y0 = by; bb.y1 = by + bh; }
+    occ.push(bb);
+    s += `<g class="turnmark" style="pointer-events:none">` +
+      `<rect x="${bx.toFixed(1)}" y="${by.toFixed(1)}" width="${bww.toFixed(1)}" height="${bh.toFixed(1)}" rx="${(fs * 0.62).toFixed(1)}" fill="#FCF1DD" stroke="#E3B566" stroke-width="${(vw * 0.0035).toFixed(2)}"/>` +
+      `<text x="${tcx.toFixed(1)}" y="${(by + bh * 0.70).toFixed(1)}" text-anchor="middle" font-size="${fs.toFixed(2)}" font-weight="800" fill="#8A4A05">${label}</text></g>`;
+  });
+
   svg.setAttribute('viewBox', `${vx.toFixed(2)} ${vy.toFixed(2)} ${vw.toFixed(2)} ${vh.toFixed(2)}`);
   svg.style.aspectRatio = vw + ' / ' + vh;
   svg.innerHTML = s;
@@ -1643,7 +1903,7 @@ function renderQuickResults(){
     shapeSVG(chain, an, ctx) +
     `<div class="legend"><span class="lg-a">A끝</span><span class="lg-b">B끝</span></div>`;
   $('#qRuler').innerHTML = `<div class="card-h"><span>${fit ? '절단 참고 줄자' : '곧은 관 마킹 줄자'}</span><span class="cap">A끝 빨강 → B끝 파랑</span></div>` +
-    rulerSVG(an) + marksHTML(an);
+    rulerSVG(an) + marksHTML(an) + stickMarksHTML(an);
 }
 
 /* =========================================================
@@ -1661,9 +1921,9 @@ function beamBadgeHTML(){
   const bm = state.beam;
   const H = beamH(), W = beamW();
   const raw = bm.beamHeight - bm.pipeOffset + bm.clearance;
-  const calc = `${bm.beamHeight} − ${bm.pipeOffset} + ${bm.clearance}`;
-  let h = `<div class="beambadge">자동 꺾임 깊이 H = ${fmt0(H)}mm (${calc}${raw < 0 ? ' → 최소 0' : ''})</div>`;
-  h += `<div class="cap" style="margin-top:5px">실제 꺾을 폭 W = ${fmt0(W)}mm (보 폭 ${fmt0(bm.beamWidth)} + 양쪽 여유 ${BEAM_SIDE_CLEARANCE}×2)</div>`;
+  const calcH = `${bm.beamHeight} − ${bm.pipeOffset} + ${bm.clearance}${raw < 0 ? ' → 최소 0' : ''}`;
+  let h = `<div class="beambadge">자동 꺾임 깊이 H = ${fmt0(H)}mm · 폭 W = ${fmt0(W)}mm</div>`;
+  h += `<div class="cap" style="margin-top:5px">H = 보 높이 ${fmt0(bm.beamHeight)} − 이격 ${fmt0(bm.pipeOffset)} + 밑 여유 ${fmt0(bm.clearance)} (${calcH}) · W = 보 폭 ${fmt0(bm.beamWidth)} + 옆 여유 ${fmt0(bm.sideClearance || 0)}×2</div>`;
   if (bm.beamHeight <= bm.pipeOffset) h += `<div class="beampass">파이프가 보 밑을 그대로 통과(꺾임 불필요)</div>`;
   return h;
 }
@@ -1675,10 +1935,11 @@ function beamCardHTML(){
       ${f('pipeOffset', '천장~파이프 이격 (mm)')}
       ${f('beamHeight', '보 높이 (천장→보 밑, mm)')}
       ${f('beamWidth', '보 폭 (가로, mm)')}
-      ${f('clearance', '보 밑 여유 (mm)')}
+      ${f('clearance', '보~파이프 밑 여유 (mm)')}
+      ${f('sideClearance', '보~파이프 옆 여유 (좌·우 각 mm)')}
     </div>
     <div id="beamBadge">${beamBadgeHTML()}</div>
-    <div class="cap" style="margin-top:6px">천장 줄에 맞붙은 보 밑으로 파이프가 지나가도록 4점 새들의 깊이·폭을 자동 계산합니다. 이 값은 이 기기에 저장됩니다.</div>`;
+    <div class="cap" style="margin-top:6px">천장 줄에 맞붙은 보 밑으로 파이프가 지나가도록 4점 새들의 깊이·폭을 자동 계산합니다 (옆 여유는 보 양쪽으로 각각 더해집니다). 이 값은 이 기기에 저장됩니다.</div>`;
 }
 function updateBeamBadge(){
   const el = $('#beamBadge');
@@ -1690,6 +1951,31 @@ function refreshBeamCard(){
   if (ae && bc.contains(ae) && ae.tagName === 'INPUT'){ updateBeamBadge(); return; }
   bc.innerHTML = beamCardHTML();
 }
+/* v2.3: 설치 평면 — 구간 헤더의 평면 알약 · 편집기의 [천장][벽][바닥] 선택 · 평면이 바뀌면 관 ¼바퀴(90°) 돌리기 안내 */
+function planePillHTML(p){ p = sanitizePlane(p); return `<span class="planepill ${p}">${PLANES[p]}</span>`; }
+function transitionInto(blocks, i){
+  if (i <= 0 || i >= blocks.length) return null;
+  const from = blockPlane(blocks[i - 1]), to = blockPlane(blocks[i]);
+  if (from === to) return null;
+  return {from, to, i};
+}
+function quarterTurnHTML(from, to, extra){
+  return `<div class="qtrbadge"><span class="qic">↻</span><span>관 ¼바퀴(90°) 돌리기 ↻ (${PLANES[from]} → ${PLANES[to]})${extra ? esc(extra) : ''}</span></div>`;
+}
+function planeSelectorHTML(b){
+  const cur = blockPlane(b);
+  return `<div class="label" style="margin-top:9px">설치 평면</div>
+    <div class="psel">
+      ${['ceiling', 'wall', 'floor'].map(p => `<button class="${cur === p ? 'on' : ''}" data-act="setPlane" data-val="${p}">${PLANES[p]}</button>`).join('')}
+    </div>`;
+}
+function editorHeadHTML(b, idx, title){
+  const tr = transitionInto(state.route, idx - 1);
+  let h = `<div class="ed-head"><b>구간 ${idx} · ${title} ${planePillHTML(b.plane)}</b><button class="btn ghost sm" data-act="delBlock">삭제</button></div>`;
+  h += planeSelectorHTML(b);
+  if (tr) h += quarterTurnHTML(tr.from, tr.to);
+  return h;
+}
 function editorHTML(){
   const b = selectedBlock();
   if (!b){
@@ -1698,7 +1984,7 @@ function editorHTML(){
   const idx = state.route.indexOf(b) + 1;
   const del = `<button class="btn ghost sm" data-act="delBlock">삭제</button>`;
   if (b.type === 'straight'){
-    return `<div class="ed-head"><b>구간 ${idx} · 일자</b>${del}</div>
+    return editorHeadHTML(b, idx, '일자') + `
       <label class="label" for="ed-len">길이 (mm)</label>
       <input id="ed-len" class="num" data-field="len" type="text" inputmode="numeric" pattern="[0-9]*" autocomplete="off" value="${b.len}">
       <div class="steps">
@@ -1709,7 +1995,7 @@ function editorHTML(){
       </div>`;
   }
   if (b.type === 'bend90'){
-    return `<div class="ed-head"><b>구간 ${idx} · 90° 굽힘</b>${del}</div>
+    return editorHeadHTML(b, idx, '90° 굽힘') + `
       <div class="label">꺾는 방향 (진행 방향 기준)</div>
       <div class="segs">
         <button class="${b.turn === 'L' ? 'on' : ''}" data-act="setTurn" data-val="L">↺ 좌회전</button>
@@ -1735,12 +2021,12 @@ function editorHTML(){
   } else if (state.mode !== 'bend'){
     derived += ` · 엘보 ${isS4 ? 4 : isS3 ? 3 : 2}개 (참고용)`;
   }
-  let h = `<div class="ed-head"><b>구간 ${idx} · ${title}</b>${del}</div>`;
+  let h = editorHeadHTML(b, idx, title);
   if (s4Linked){
     const bm = state.beam;
     h += `<div class="sec-t" style="margin-top:2px">천장·보 설정에서 자동 계산</div>`;
     h += `<div class="qf2"><div class="cell"><span>자동 꺾임 깊이 H</span><b>${fmt0(b.H)}mm</b></div><div class="cell"><span>실제 꺾을 폭 W</span><b>${fmt0(b.W)}mm</b></div></div>`;
-    h += `<div class="cap" style="margin-top:5px">천장~파이프 이격 ${fmt0(bm.pipeOffset)} · 보 높이 ${fmt0(bm.beamHeight)} · 보 폭 ${fmt0(bm.beamWidth)} · 보 밑 여유 ${fmt0(bm.clearance)} → H = max(0, ${bm.beamHeight} − ${bm.pipeOffset} + ${bm.clearance}) = ${fmt0(b.H)}mm · W = ${fmt0(b.W)}mm</div>`;
+    h += `<div class="cap" style="margin-top:5px">천장~파이프 이격 ${fmt0(bm.pipeOffset)} · 보 높이 ${fmt0(bm.beamHeight)} · 보 폭 ${fmt0(bm.beamWidth)} · 보~파이프 밑 여유 ${fmt0(bm.clearance)} · 옆 여유 ${fmt0(bm.sideClearance || 0)} → H = max(0, ${bm.beamHeight} − ${bm.pipeOffset} + ${bm.clearance}) = ${fmt0(b.H)}mm · W = ${fmt0(b.W)}mm</div>`;
     h += s4Flat ? `<div class="beampass">파이프가 보 밑을 그대로 통과(꺾임 불필요)</div>` : `<div class="cap" style="margin-top:3px">깊이·폭은 위 [천장 · 보 설정] 카드에서 바꾸면 바로 반영됩니다.</div>`;
   } else {
     if (isS4) h += `<div class="sec-t" style="margin-top:2px">장애물(보) 크기</div>`;
@@ -1806,7 +2092,14 @@ function summaryHTML(chain, an){
   h += tightMarginHTML(mat);
   if (state.route.some(b => b && b.type === 'saddle4' && b.beamLinked)){
     const bm = state.beam;
-    h += `<div class="cap" style="margin-top:6px">천장~파이프 이격 ${fmt0(bm.pipeOffset)}mm · 보 ${fmt0(bm.beamHeight)}×${fmt0(bm.beamWidth)}mm(천장에 붙음) · 보 밑 여유 ${fmt0(bm.clearance)}mm → 자동 꺾임 H ${fmt0(beamH())}mm · W ${fmt0(beamW())}mm${bm.beamHeight <= bm.pipeOffset ? ' · 파이프가 보 밑을 그대로 통과(꺾임 불필요)' : ''}</div>`;
+    h += `<div class="cap" style="margin-top:6px">천장~파이프 이격 ${fmt0(bm.pipeOffset)}mm · 보 ${fmt0(bm.beamHeight)}×${fmt0(bm.beamWidth)}mm(천장에 붙음) · 보~파이프 밑 여유 ${fmt0(bm.clearance)}mm · 옆 여유 ${fmt0(bm.sideClearance || 0)}mm → 자동 꺾임 H ${fmt0(beamH())}mm · W ${fmt0(beamW())}mm${bm.beamHeight <= bm.pipeOffset ? ' · 파이프가 보 밑을 그대로 통과(꺾임 불필요)' : ''}</div>`;
+  }
+  if (state.route.length){
+    h += `<div class="planeline"><span class="cap">설치 평면</span>` + state.route.map((b, i) => `<span class="pidx">${i + 1}</span>${planePillHTML(b.plane)}`).join('<span class="pidx">→</span>') + `</div>`;
+    state.route.forEach((b, i) => {
+      const tr = transitionInto(state.route, i);
+      if (tr) h += quarterTurnHTML(tr.from, tr.to, ` · 구간 ${i}→${i + 1}`);
+    });
   }
   h += `<div class="cap" style="margin-top:6px">커플링은 정척 이음매 기준(박스 커넥터·부싱 제외) · 공제값 ${fmt0(ctx.tu)}mm ${isRefTU(state.spec) ? '(참고값)' : '(내 실측값)'} · 굽힘 반경 R ${fmt1(Math.max(ctx.tu - SPECS[state.spec].od / 2, 1))}mm</div>`;
   h += issuesHTML(allIssues);
@@ -1839,7 +2132,7 @@ function renderRoute(){
   state.view = {ctx, chain, an};
   routeCanvasSVG(chain, an);
   $('#routeDiagram').innerHTML = shapeSVG(chain, an, ctx);
-  $('#routeRuler').innerHTML = rulerSVG(an) + marksHTML(an);
+  $('#routeRuler').innerHTML = rulerSVG(an) + marksHTML(an) + stickMarksHTML(an);
   $('#rulerTitle').textContent = state.mode === 'bend' ? '곧은 관 마킹 줄자' : '절단 줄자';
   refreshBeamCard();
   updateCard($('#editorCard'), editorHTML());
@@ -1898,6 +2191,19 @@ function renderSheet(){
       <div class="cap">기본 3,660mm (KS C 8401 정척 ±5mm) · 미국 10ft = 3,048mm</div>
     </div>
     <div class="box">
+      <div class="box-t">정척 이음매 여유 (mm)</div>
+      <div class="segs">
+        <button class="${state.spliceMargin === 50 ? 'on' : ''}" data-act="setSpliceMargin" data-val="50">50mm (일반)</button>
+        <button class="${state.spliceMargin === 100 ? 'on' : ''}" data-act="setSpliceMargin" data-val="100">100mm (후강 나사)</button>
+      </div>
+      <div class="tu-row">
+        <input id="spliceMarginInput" class="num sm" type="text" inputmode="numeric" pattern="[0-9]*" autocomplete="off" value="${state.spliceMargin}" aria-label="정척 이음매 여유 mm">
+        <span class="unit">mm</span>
+        <button class="btn sm" data-act="saveSpliceMargin">저장</button>
+      </div>
+      <div class="cap">굽힘 구간 양쪽으로 이 여유 안에 정척 이음매(${fmt(state.stick)}mm 배수)가 들어오면 겹침 경고를 띄웁니다. 기본 50mm · 후강 나사 커플링은 100mm 권장.</div>
+    </div>
+    <div class="box">
       <div class="box-t">글자 크기</div>
       <div class="segs">
         <button class="${state.fontBig ? '' : 'on'}" data-act="fontSet" data-val="normal">보통</button>
@@ -1954,6 +2260,20 @@ function saveStickFromInput(){
   renderSheet(); refreshBehind();
   toast(`정척 길이 ${fmt0(v)}mm 저장`);
 }
+function saveSpliceMargin(v){
+  v = Number(v);
+  if (!isFinite(v) || v < SPLICE_MARGIN_CLAMP[0] || v > SPLICE_MARGIN_CLAMP[1]){ toast('이음매 여유는 0~500mm 사이로 입력하세요'); return; }
+  v = Math.round(v);
+  state.spliceMargin = v; store.set(K.spliceMargin, String(v));
+  renderSheet(); refreshBehind();
+  toast(`정척 이음매 여유 ${fmt(v)}mm 저장`);
+}
+function saveSpliceMarginFromInput(){
+  const el = $('#spliceMarginInput'); if (!el) return;
+  const v = parseDigits(el.value);
+  if (!(v >= SPLICE_MARGIN_CLAMP[0] && v <= SPLICE_MARGIN_CLAMP[1])){ toast('이음매 여유는 0~500mm 사이로 입력하세요'); return; }
+  saveSpliceMargin(v);
+}
 
 /* =========================================================
    REPORT PNG (canvas 1080px)
@@ -2007,13 +2327,20 @@ function makeReportCanvas(){
   g.textAlign = 'left';
   y += 46;
   g.fillStyle = '#565D67'; g.font = font(23, 600);
-  g.fillText(`${state.mode === 'bend' ? '현장 밴딩' : '부속(엘보) 조립'} · ${sp.label} (외경 ${sp.od.toFixed(1)}mm) · ${isRefTU(state.spec) ? '참고값' : '내 실측값'} 공제값 ${fmt0(ctx.tu)}mm · 정척 ${fmt(state.stick)}mm`, M, y);
+  g.fillText(`${state.mode === 'bend' ? '현장 밴딩' : '부속(엘보) 조립'} · ${sp.label} (외경 ${sp.od.toFixed(1)}mm) · ${isRefTU(state.spec) ? '참고값' : '내 실측값'} 공제값 ${fmt0(ctx.tu)}mm · 정척 ${fmt(state.stick)}mm · 이음매 여유 ±${fmt(state.spliceMargin)}mm`, M, y);
   y += 42;
   g.fillStyle = '#111214'; g.font = font(24, 700);
-  y = wrapCanvasText(g, state.route.map(blockDesc).join('  →  ') || '(구간 없음)', M, y, W - 2*M, 34);
+  y = wrapCanvasText(g, state.route.map(b => blockDesc(b) + ' [' + PLANES[blockPlane(b)] + ']').join('  →  ') || '(구간 없음)', M, y, W - 2*M, 34);
+  // v2.3: 평면이 바뀌는 구간 → 관 ¼바퀴(90°) 돌리기 안내
+  state.route.forEach((b, i) => {
+    const tr = transitionInto(state.route, i);
+    if (!tr) return;
+    g.fillStyle = '#8A4A05'; g.font = font(24, 800);
+    y = wrapCanvasText(g, `↻ 관 ¼바퀴(90°) 돌리기 — 구간 ${i}→${i + 1} (${PLANES[tr.from]} → ${PLANES[tr.to]})`, M, y + 6, W - 2*M, 32);
+  });
   if (fr){
     g.fillStyle = '#2563EB'; g.font = font(24, 700);
-    y = wrapCanvasText(g, `천장~파이프 이격 ${fmt0(fr.pipeOffset)}mm · 보 ${fmt0(fr.beamHeight)}×${fmt0(fr.beamWidth)}mm(천장에 붙음) · 보 밑 여유 ${fmt0(fr.clearance)}mm → 자동 꺾임 H ${fmt0(fr.H)}mm · W ${fmt0(fr.W)}mm`, M, y + 8, W - 2*M, 32);
+    y = wrapCanvasText(g, `천장~파이프 이격 ${fmt0(fr.pipeOffset)}mm · 보 ${fmt0(fr.beamHeight)}×${fmt0(fr.beamWidth)}mm(천장에 붙음) · 보~파이프 밑 여유 ${fmt0(fr.clearance)}mm · 옆 여유 ${fmt0(state.beam.sideClearance || 0)}mm → 자동 꺾임 H ${fmt0(fr.H)}mm · W ${fmt0(fr.W)}mm`, M, y + 8, W - 2*M, 32);
   }
   if (state.mode === 'fit'){
     y += 40;
@@ -2097,7 +2424,13 @@ function makeReportCanvas(){
       const mx = (PX(p0.x) + PX(p1.x)) / 2, my = (PY(p0.y) + PY(p1.y)) / 2;
       const horiz = Math.abs(p1.x - p0.x) >= Math.abs(p1.y - p0.y);
       if (horiz) halo(fmt(b.len), mx, my + (fr ? 48 : -16), 'center', 30, 800);
-      else halo(fmt(b.len), mx + 18, my + 10, 'start', 30, 800);
+      else {
+        const lblV = fmt(b.len);
+        g.font = font(30, 800);
+        const twV = g.measureText(lblV).width;
+        if (mx + 18 + twV > W - M) halo(lblV, mx - 18, my + 10, 'end', 30, 800);
+        else halo(lblV, mx + 18, my + 10, 'start', 30, 800);
+      }
     } else {
       let bx0=1e9, by0=1e9, bx1=-1e9, by1=-1e9;
       nd.forEach(i => { bx0=Math.min(bx0,PX(pts[i].x)); bx1=Math.max(bx1,PX(pts[i].x)); by0=Math.min(by0,PY(pts[i].y)); by1=Math.max(by1,PY(pts[i].y)); });
@@ -2201,6 +2534,27 @@ function makeReportCanvas(){
     y = ry + 2;
   }
 
+  // v2.3: 관(정척)별 마킹 — 각 정척 1본의 시작 끝(0)에서 잰 마크 위치
+  const sGroups = stickMarkGroups(an, state.stick);
+  if (sGroups.length){
+    g.textAlign = 'left'; g.fillStyle = '#111214'; g.font = font(26, 800);
+    g.fillText('관(정척)별 마킹 — 1본씩 밴딩할 때 마크 위치', M, y + 24);
+    y += 58;
+    const sMat = materials(an.total, state.stick);
+    sGroups.forEach(gr => {
+      const head = sMat.sticks <= 1 ? `1번 관 (${fmt(state.stick)}mm 1본)` : `${gr.idx}번 관 (${fmt(gr.from)}~${fmt(gr.to)}mm)`;
+      const parts = gr.marks.map(x => {
+        const lb = x.m.label || circ(x.i + 1);
+        if (gr.idx === 1 || sMat.sticks <= 1) return `${lb} ${fmt(x.local)}mm`;
+        return `${lb} ${gr.idx}번 관 끝에서 ${fmt(x.local)}mm (누적 ${fmt(x.m.pos)}mm)`;
+      });
+      g.font = font(25, 800); g.fillStyle = '#111214';
+      y = wrapCanvasText(g, `${head}: ${parts.join(' · ')}`, M, y, W - 2*M, 36);
+      y += 6;
+    });
+    y += 14;
+  }
+
   // summary
   const mat = materials(an.total, state.stick);
   const angSt = angleState(an.angleSum);
@@ -2241,7 +2595,7 @@ function makeReportCanvas(){
 
   // issues
   const issues = blockIssues(state.route).concat(an.issues);
-  spliceOverlaps(an, state.stick).slice(0, 1).forEach(p => issues.push(`정척 이음매(${fmt(p)}mm)가 굽힘 구간과 겹칠 수 있음 — 앞쪽 길이를 조정하세요`));
+  spliceOverlaps(an, state.stick).slice(0, 1).forEach(p => issues.push(`정척 이음매(${fmt(p)}mm)가 굽힘 구간 ±${fmt(state.spliceMargin)}mm와 겹칠 수 있음 — 앞쪽 길이를 조정하세요`));
   issues.slice(0, 4).forEach(t => { g.fillStyle = '#A31D13'; g.font = font(24, 700); y = wrapCanvasText(g, '! ' + t, M, y + 6, W - 2*M, 32); });
   if (issues.length) y += 8;
 
@@ -2282,16 +2636,16 @@ function undoRoute(){
 function addStraightRaw(len){
   const last = lastBlock();
   if (last && last.type === 'straight'){ last.len = clamp((Number(last.len) || 0) + len, 0, 60000); return last; }
-  const b = {id:newId(), type:'straight', len};
+  const b = {id:newId(), type:'straight', len, plane:'ceiling'};
   state.route.push(b);
   return b;
 }
 function makeBlock(type){
-  if (type === 'bend90') return {id:newId(), type:'bend90', turn:'R'};
-  if (type === 'offset') return {id:newId(), type:'offset', H:200, ang:30, side:'L'};
-  if (type === 'saddle3') return {id:newId(), type:'saddle3', H:100, ang:22.5, side:'L'};
-  if (type === 'saddle4') return {id:newId(), type:'saddle4', H:beamH(), W:beamW(), ang:45, side:'L', beamLinked:true};
-  return {id:newId(), type:'straight', len:1000};
+  if (type === 'bend90') return {id:newId(), type:'bend90', turn:'R', plane:'ceiling'};
+  if (type === 'offset') return {id:newId(), type:'offset', H:200, ang:30, side:'L', plane:'ceiling'};
+  if (type === 'saddle3') return {id:newId(), type:'saddle3', H:100, ang:22.5, side:'L', plane:'ceiling'};
+  if (type === 'saddle4') return {id:newId(), type:'saddle4', H:beamH(), W:beamW(), ang:45, side:'L', beamLinked:true, plane:'ceiling'};
+  return {id:newId(), type:'straight', len:1000, plane:'ceiling'};
 }
 function appendBlock(type){
   const r = state.route, last = lastBlock();
@@ -2321,7 +2675,7 @@ function tapDir(D){
   const r = state.route;
   if (!r.length){
     pushUndo(); state.startDir = D;
-    const b = {id:newId(), type:'straight', len:1000};
+    const b = {id:newId(), type:'straight', len:1000, plane:'ceiling'};
     r.push(b); state.selected = b.id; state.editUndoPushed = false;
     commitRoute(); return;
   }
@@ -2349,7 +2703,7 @@ function tapDir(D){
   if (diff === 1 || diff === 3){
     pushUndo();
     if (endsWithCorner(last)) addStraightRaw(500);
-    r.push({id:newId(), type:'bend90', turn: diff === 1 ? 'R' : 'L'});
+    r.push({id:newId(), type:'bend90', turn: diff === 1 ? 'R' : 'L', plane:'ceiling'});
     const b = addStraightRaw(1000); state.selected = b.id; state.editUndoPushed = false;
     commitRoute(); return;
   }
@@ -2427,6 +2781,14 @@ function bindEvents(){
     if (act === 'saveTU'){ saveTUFromInput(); return; }
     if (act === 'resetTU'){ store.del(K.tu(state.spec)); renderSheet(); refreshBehind(); toast('참고값으로 되돌렸어요'); return; }
     if (act === 'saveStick'){ saveStickFromInput(); return; }
+    if (act === 'saveSpliceMargin'){ saveSpliceMarginFromInput(); return; }
+    if (act === 'setSpliceMargin'){ saveSpliceMargin(parseInt(el.dataset.val, 10)); return; }
+    if (act === 'setPlane'){
+      const b = selectedBlock(); if (!b) return;
+      const p = sanitizePlane(el.dataset.val);
+      if (blockPlane(b) === p) return;
+      pushUndo(); b.plane = p; state.editUndoPushed = false; commitRoute(); return;
+    }
     if (act === 'toggleFont'){ state.fontBig = !state.fontBig; store.set(K.font, state.fontBig ? 'big' : 'normal'); applyFont(); return; }
     if (act === 'fontSet'){ state.fontBig = el.dataset.val === 'big'; store.set(K.font, state.fontBig ? 'big' : 'normal'); applyFont(); renderSheet(); return; }
     if (act === 'dismissA2hs'){ store.set(K.a2hs, '1'); updateA2hsTip(); return; }
@@ -2568,7 +2930,7 @@ function bindEvents(){
       scheduleReportCache();
       return;
     }
-    if (el.id === 'tuInput' || el.id === 'stickInput'){ sanitizeDigits(el); return; }
+    if (el.id === 'tuInput' || el.id === 'stickInput' || el.id === 'spliceMarginInput'){ sanitizeDigits(el); return; }
   });
 
   document.addEventListener('focusin', function(e){
@@ -2620,7 +2982,7 @@ let reportCache = null;          // {key, file, canvas, fname, blob}
 let reportCacheTimer = null;
 function reportKey(){
   let tu = null; try { tu = getTU(state.spec); } catch(err){}
-  return JSON.stringify([snapshot(), state.memo || '', state.spec, state.mode, state.stick, tu]);
+  return JSON.stringify([snapshot(), state.memo || '', state.spec, state.mode, state.stick, tu, state.spliceMargin]);
 }
 function scheduleReportCache(){
   clearTimeout(reportCacheTimer);
@@ -2717,7 +3079,7 @@ function makeAndShareReport(){
 function backupPayload(){
   const tu = {};
   Object.keys(SPECS).forEach(id => { const o = tuOverride(id); if (o != null) tu[id] = o; });
-  return { app: '전선관 배관 계산기', v: APP_VERSION, spec: state.spec, mode: state.mode, stick: state.stick, tu };
+  return { app: '전선관 배관 계산기', v: APP_VERSION, spec: state.spec, mode: state.mode, stick: state.stick, spliceMargin: state.spliceMargin, tu };
 }
 function backupText(){ return 'PIPCALC-BACKUP ' + JSON.stringify(backupPayload()); }
 function showBackupArea(txt){
@@ -2769,11 +3131,15 @@ function restoreExec(){
   if (isFinite(Number(d.stick)) && Number(d.stick) >= 500 && Number(d.stick) <= 30000){
     state.stick = Math.round(Number(d.stick)); store.set(K.stick, String(state.stick)); stickOk = true;
   }
+  let marginOk = false;
+  if (d.spliceMargin != null && isFinite(Number(d.spliceMargin)) && Number(d.spliceMargin) >= SPLICE_MARGIN_CLAMP[0] && Number(d.spliceMargin) <= SPLICE_MARGIN_CLAMP[1]){
+    state.spliceMargin = Math.round(Number(d.spliceMargin)); store.set(K.spliceMargin, String(state.spliceMargin)); marginOk = true;
+  }
   if (d.spec && SPECS[d.spec]){ state.spec = d.spec; store.set(K.spec, d.spec); }
   if (d.mode === 'fit' || d.mode === 'bend'){ state.mode = d.mode; store.set(K.mode, state.mode); }
-  if (!n && !stickOk){ toast('복원할 공제값·정척이 없어요'); return; }
+  if (!n && !stickOk && !marginOk){ toast('복원할 공제값·정척·이음매 여유가 없어요'); return; }
   renderSheet(); refreshBehind();
-  toast('설정을 복원했어요 (공제값 ' + n + '개' + (stickOk ? ' · 정척' : '') + ')');
+  toast('설정을 복원했어요 (공제값 ' + n + '개' + (stickOk ? ' · 정척' : '') + (marginOk ? ' · 이음매 여유' : '') + ')');
 }
 
 /* ---------- init ---------- */
