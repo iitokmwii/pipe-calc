@@ -2284,16 +2284,21 @@ function showBackupArea(txt){
 }
 function backupCopy(){
   const txt = backupText();
+  // 항상 편집 가능한 텍스트 상자에 그대로 보여 줍니다 (앱 화면에서는 클립보드가 막힐 수 있어 길게 눌러 복사).
+  const ta = $('#backupArea');
+  if (ta){ ta.hidden = false; ta.value = txt; try { ta.select(); } catch(e){} }
   let tried = false;
   try {
     if (navigator.clipboard && navigator.clipboard.writeText){
       tried = true;
       navigator.clipboard.writeText(txt).then(function(){
-        toast('설정을 클립보드에 복사했어요 — 메모·나에게 보내기로 보관하세요');
-      }).catch(function(){ showBackupArea(txt); });
+        toast('설정을 클립보드에 복사했어요 — 아래 글자를 길게 눌러 복사해도 됩니다');
+      }).catch(function(){
+        toast('아래 상자에 백업 텍스트가 나왔어요 — 길게 눌러 전체 복사하세요');
+      });
     }
   } catch(e){ tried = false; }
-  if (!tried) showBackupArea(txt);
+  if (!tried) toast('아래 상자에 백업 텍스트가 나왔어요 — 길게 눌러 전체 복사하세요');
 }
 function restoreOpen(){
   const ta = $('#backupArea'), b = $('#restoreExec');
