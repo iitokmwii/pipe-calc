@@ -873,18 +873,18 @@ svg .zlbl.hot{animation:dimflash .5s ease-in-out 4}
 <script>
 'use strict';
 /* =========================================================
-   전선관 배관 계산기 v3.0 — 오프라인 · 카메라 없음 · self-contained
-   (v3.0: 하크 UX Top 3 전면 반영 —
-          🪜 따라 꺾기: 손에 든 관 기준 '관 돌리기' 배지(관 그대로 / ↻ ¼바퀴 / ⟲ 반바퀴 180° 주황 강조) ·
-          꺾기 방향에 앞 굽힘 같은 쪽·반대쪽 + 천장/벽/바닥 면 병기 · 90° 관 끝=벤더 갈고리 그림 ·
-          별표 기호 제거 → 벤더 화살표 ▲ · 지금 관 끝에서 ○○mm · 3점 새들 가운데는 두 배 각도 ·
-          첫 화면: 모양 버튼 주 버튼화 + 다음 관 방향(흰 바탕 테두리) + 진행 가이드 1줄 + 따라 꺾기 시작 고정 + 모드 배지 ·
-          ⋯ 더 보기 접이식(벽·바닥 띄움·A끝 앞에·뒤집기·3D 벽 거리) · 천장·보 설정 단일 기준 문구 ·
-          배관 모양 확대 · 3D A/B 큰 글자 원)
+   전선관 배관 계산기 v3.1 — 오프라인 · 카메라 없음 · self-contained
+   (v3.1: 하크 최종 검수 마감 3가지 —
+          🪜 따라 꺾기 도식: 꺾기 전 관은 어느 단계든 항상 수평(0°) · ▲ 벤더 화살표는 빨간 선 바로 밑에 고정 ·
+          꺾는 방향(주황 점선+화살표)만 각도·위/아래로 · '꺾은 후' 글자 자동 오프셋(겹침 0) ·
+          관 돌리기: 첫 굽힘은 평면과 무관하게 '관 그대로(첫 굽힘)' · 새 정척 관 첫 굽힘 리셋('새 관 · 첫 굽힘') ·
+          평면 전환 ¼바퀴는 방향 명시(↻ 오른쪽(시계방향) / ↺ 왼쪽(반시계방향)) ·
+          문구: '보 높이 300 · 폭 400' · '왼쪽 벽' / '오른쪽 벽' · 90° 굽힘 갈고리 문구(짧은 쪽은 갈고리 쪽, 긴 쪽은 바닥에 두고 손잡이를 당김) ·
+          v3.0 기능 전부 보존)
    ========================================================= */
 
 /* ---------- constants ---------- */
-const APP_VERSION = '3.0';
+const APP_VERSION = '3.1';
 const SPEC_GROUPS = [
   {id:'G', name:'후강(G)', sub:'두꺼운 강관 · 현장 기본', items:['G16','G22','G28','G36']},
   {id:'C', name:'박강(C)', sub:'얇은 강관 · 나사 있음', items:['C19','C25','C31','C39']},
@@ -2216,14 +2216,14 @@ function shapeSVG(chain, an, ctx){
   // 장애물 안 '보' 글자도 예약 상자로 (다른 라벨이 덮지 않게)
   obsTexts.forEach(t => occ.push(mkBox('보', 14 * fsz, t.x, t.y, 'middle')));
   // 1) 천장 (천장선 왼쪽 위)
-  if (fr) emit('천장', 16 * fsz, X(fr.bx0) + 2, Y(fr.ceilingY) - 6, 'start', 'rtxt blue');
+  if (fr) emit('천장', 19 * fsz, X(fr.bx0) + 2, Y(fr.ceilingY) - 6, 'start', 'rtxt blue');
   // 2) 보 크기 — 보마다 제 크기 (v2.5: 보가 둘 다 천장 선에 붙어도 겹치지 않게 위·아래 줄 + 좌우 밀기로 자리를 찾는다)
   if (fr){
     chain.obstacles.filter(o => o.kind === 'beam').forEach(o => {
       const bxc = (X(o.x0) + X(o.x1)) / 2;
-      const txt = `보 ${fmt0(o.beamHeight)}×${fmt0(o.beamWidth)}`;
+      const txt = `보 높이 ${fmt0(o.beamHeight)} · 폭 ${fmt0(o.beamWidth)}`;
       const fy = Y(o.y0);
-      const fs = 16 * fsz, minY = fs * 0.9 + 2;
+      const fs = 19 * fsz, minY = fs * 0.9 + 2;
       const candYs = [];
       for (let k = 0; k < 7; k++){ candYs.push(fy - 6 - k * 20); }
       for (let k = 1; k < 5; k++){ candYs.push(fy + 22 + k * 20); }
@@ -2249,13 +2249,13 @@ function shapeSVG(chain, an, ctx){
   body += `<circle cx="${ax.toFixed(1)}" cy="${ay.toFixed(1)}" r="6" fill="#C9281C" stroke="#fff" stroke-width="2"/>`;
   body += `<circle cx="${bx.toFixed(1)}" cy="${by.toFixed(1)}" r="6" fill="#1D4ED8" stroke="#fff" stroke-width="2"/>`;
   if (fr){
-    tryPlace('A끝', 15 * fsz, ax + 4, [ay + 42, ay + 60, ay + 24], 'middle', 'lbl end', ' fill="#C9281C"');
-    tryPlace('B끝', 15 * fsz, bx - 4, [by + 42, by + 60, by + 24], 'middle', 'lbl end', ' fill="#1D4ED8"');
+    tryPlace('A끝', 19 * fsz, ax - 6, [ay + 42, ay + 60, ay + 24], 'middle', 'lbl end', ' fill="#C9281C"');
+    tryPlace('B끝', 19 * fsz, bx + 6, [by + 42, by + 60, by + 24], 'middle', 'lbl end', ' fill="#1D4ED8"');
   } else {
     const aAnchor = ax < 50 ? 'start' : 'end';
     const bAnchor = bx > W - 50 ? 'end' : 'start';
-    tryPlace('A끝', 15 * fsz, aAnchor === 'end' ? ax - 10 : ax + 10, [ay + 18, ay + 36, ay], aAnchor, 'lbl end', ' fill="#C9281C"');
-    tryPlace('B끝', 15 * fsz, bAnchor === 'end' ? bx - 10 : bx + 10, [by + 18, by + 36, by], bAnchor, 'lbl end', ' fill="#1D4ED8"');
+    tryPlace('A끝', 19 * fsz, aAnchor === 'end' ? ax - 10 : ax + 10, [ay + 18, ay + 36, ay], aAnchor, 'lbl end', ' fill="#C9281C"');
+    tryPlace('B끝', 19 * fsz, bAnchor === 'end' ? bx - 10 : bx + 10, [by + 18, by + 36, by], bAnchor, 'lbl end', ' fill="#1D4ED8"');
   }
 
   // 4) 일자 구간 길이 — 관 옆 빈 줄, 겹치면 다른 줄로
@@ -2270,10 +2270,10 @@ function shapeSVG(chain, an, ctx){
       const pref = my + (fr ? 24 : -12);
       const ysL = [pref];
       for (let k = 1; k <= 10; k++){ ysL.push(pref + k * stS); ysL.push(pref - k * stS); }
-      tryPlace(fmt(b.len), 17 * fsz, mx, ysL, 'middle', 'lbl big');
+      tryPlace(fmt(b.len), 19 * fsz, mx, ysL, 'middle', 'lbl big');
     } else {
       const txt = fmt(b.len);
-      const w = tW(txt, 17 * fsz);
+      const w = tW(txt, 19 * fsz);
       const rightX = mx + 13, leftX = mx - 13;
       const rightOk = (rightX + w <= W - 4);
       const order = rightOk ? [['start', rightX], ['end', leftX], ['start', rightX + w + 10], ['end', leftX - w - 10]]
@@ -2283,13 +2283,13 @@ function shapeSVG(chain, an, ctx){
       for (let k = 1; k <= 8; k++){ dyL.push(6 - k * stS); dyL.push(6 + k * stS); }
       for (const pair of order){
         for (const dy of dyL){
-          const f = inside(txt, 17 * fsz, pair[1], pair[0]);
-          const bx2 = mkBox(txt, 17 * fsz, f.x, my + dy, f.anchor);
-          if (!hit(bx2, 2)){ emit(txt, 17 * fsz, f.x, my + dy, f.anchor, 'lbl big'); done = true; break; }
+          const f = inside(txt, 19 * fsz, pair[1], pair[0]);
+          const bx2 = mkBox(txt, 19 * fsz, f.x, my + dy, f.anchor);
+          if (!hit(bx2, 2)){ emit(txt, 19 * fsz, f.x, my + dy, f.anchor, 'lbl big'); done = true; break; }
         }
         if (done) break;
       }
-      if (!done){ const f = inside(txt, 17 * fsz, rightX, 'start'); emit(txt, 17 * fsz, f.x, my + 6, f.anchor, 'lbl big'); }
+      if (!done){ const f = inside(txt, 19 * fsz, rightX, 'start'); emit(txt, 19 * fsz, f.x, my + 6, f.anchor, 'lbl big'); }
     }
   });
 
@@ -2303,13 +2303,13 @@ function shapeSVG(chain, an, ctx){
     const below = by1 > Math.max(yStart, yEnd) + 1;
     const labelTxt = blockLabelText(b);
     const cx = (bx0 + bx1) / 2;
-    const st = 22 * fsz;
+    const st = 24 * fsz;
     const rowsOf = (start, n, dir) => { const a = []; for (let k = 0; k < n; k++) a.push(start + dir * k * st); return a; };
     let ys;
     if (b.type === 'bend90') ys = [...rowsOf(by0 - 11, 10, -1), ...rowsOf(by0 + 26, 14, 1)];
     else if (below) ys = [...rowsOf(by1 + 30, 16, 1), ...rowsOf(by0 - 12, 10, -1)];
     else ys = [...rowsOf(by0 - 12, 10, -1), ...rowsOf(by1 + 26, 16, 1), ...rowsOf(by0 - 12 - 10 * st, 4, -1)];
-    tryPlace(labelTxt, 16 * fsz, cx, ys, 'middle', 'lbl');
+    tryPlace(labelTxt, 19 * fsz, cx, ys, 'middle', 'lbl');
   });
 
   const Hf = Math.max(H0, Math.ceil(maxTy + 10));
@@ -2684,7 +2684,7 @@ function routeCanvasSVG(chain, an){
     const fw = fr.bx1 - fr.bx0;
     add({x: fr.bx0, y: fr.ceilingY - fw * 0.195});            // v2.3: 천장 위 라벨 두 줄 여유 · v2.6: 보 라벨 여러 줄
     add({x: fr.bx1, y: fr.ceilingY});
-    add({x: fr.bx0, y: fr.wallBottomY + fw * 0.090});         // v2.3: 벽 아래 '벽체' 라벨 줄
+    add({x: fr.bx0, y: fr.wallBottomY + fw * 0.090});         // v2.3: 벽 아래 벽 이름 라벨 줄(v3.1: 왼쪽 벽 / 오른쪽 벽)
     add({x: fr.bx1, y: fr.wallBottomY});
   }
   if (minX === 1e9){ minX = -1500; maxX = 1500; minY = -900; maxY = 900; }
@@ -2824,15 +2824,16 @@ function routeCanvasSVG(chain, an){
     }
     if (!placedO && innerObs.length === 1) putLbl(oTxt, fsO, o.x, o.y + fsO * 0.34, 'middle', '#7A818B', {weight: 700, halo: false});
   });
-  // 6) v2.4: 벽체(벽 선 아래 바깥) → A/B 끝 순서로 먼저 자리를 잡고, 나머지 라벨이 이 상자를 피해 간다
+  // 6) v2.4: 벽 라벨(벽 선 아래 바깥) → A/B 끝 순서로 먼저 자리를 잡고, 나머지 라벨이 이 상자를 피해 간다
+  //    v3.1: '벽체' 대신 어느 쪽 벽인지 분명하게 — 왼쪽 벽 / 오른쪽 벽
   if (fr){
     const wy = fr.wallBottomY + vw * 0.056;
-    putLbl('벽체', WFS, fr.bx0 + vw * 0.006, wy, 'start', '#2563EB');
+    putLbl('왼쪽 벽', WFS, fr.bx0 + vw * 0.006, wy, 'start', '#2563EB');
     let wy2 = wy;
-    let bR = boxAt('벽체', WFS, fr.bx1 - vw * 0.006, wy2, 'end');
+    let bR = boxAt('오른쪽 벽', WFS, fr.bx1 - vw * 0.006, wy2, 'end');
     let gR = 0;
-    while (blockersOf(bR, padT).length && gR++ < 5){ wy2 -= WFS * 1.45; bR = boxAt('벽체', WFS, fr.bx1 - vw * 0.006, wy2, 'end'); }
-    putLbl('벽체', WFS, fr.bx1 - vw * 0.006, wy2, 'end', '#2563EB');
+    while (blockersOf(bR, padT).length && gR++ < 5){ wy2 -= WFS * 1.45; bR = boxAt('오른쪽 벽', WFS, fr.bx1 - vw * 0.006, wy2, 'end'); }
+    putLbl('오른쪽 벽', WFS, fr.bx1 - vw * 0.006, wy2, 'end', '#2563EB');
   }
   if (rblocks.length){
     const a = pts[0], be = pts[pts.length - 1];
@@ -2947,7 +2948,7 @@ function routeCanvasSVG(chain, an){
   if (fr){
     chain.obstacles.filter(o => o.kind === 'beam').forEach(o => {
       const bcx = (o.x0 + o.x1) / 2;
-      const specTxt = `보 ${fmt0(o.beamHeight)}×${fmt0(o.beamWidth)}`;
+      const specTxt = `보 높이 ${fmt0(o.beamHeight)} · 폭 ${fmt0(o.beamWidth)}`;
       const wS = estW(specTxt, SFS);
       let sx = bcx;
       if (sx - wS / 2 < vx + vw * 0.01) sx = vx + vw * 0.01 + wS / 2;
@@ -2983,7 +2984,7 @@ function routeCanvasSVG(chain, an){
     const ndP = nodeList[bi - 1]; if (!ndP || !ndP.length) return;
     const q = pts[ndP[ndP.length - 1]];
     const fs = vw * 0.038;
-    const label = `↻ ¼바퀴 ${PLANES[from]}→${PLANES[to]}`;
+    const label = `${guideQuarterDir(from, to) === 'ccw' ? '↺' : '↻'} ¼바퀴 ${PLANES[from]}→${PLANES[to]}`;
     const bww = estW(label, fs) + vw * 0.030, bh = fs * 2.05;
     const bx = Math.max(vx + vw * 0.01, Math.min(vx + vw * 0.99 - bww, q.x - bww / 2));
     const tcx = bx + bww / 2;
@@ -3431,7 +3432,7 @@ function blockZoomRowData(chain, an, ctx, bi){
     if (b.virtual && b.beamRef){
       const bm = beamById(b.beamRef);
       if (bm){
-        R(bm.kind === 'column' ? '기둥 폭' : '보 크기', bm.kind === 'column' ? `${fmt0(bm.width)} mm` : `${fmt0(bm.width)} × ${fmt0(bm.depth)} mm`, 'blue');
+        R(bm.kind === 'column' ? '기둥 폭' : '보 크기', bm.kind === 'column' ? `${fmt0(bm.width)} mm` : `높이 ${fmt0(bm.depth)} · 폭 ${fmt0(bm.width)} mm`, 'blue');
         R('깊이 H', `${fmt(b.H)} mm`);
         R('폭 W', `${fmt(b.W)} mm`);
         R('각도', `${b.ang}°`);
@@ -3447,7 +3448,7 @@ function blockZoomRowData(chain, an, ctx, bi){
       }
     } else if (b.beamLinked){
       const p = s4Beam(b);
-      R('보 크기', `${fmt0(p.beamHeight)} × ${fmt0(p.beamWidth)} mm`, 'blue');
+      R('보 크기', `높이 ${fmt0(p.beamHeight)} · 폭 ${fmt0(p.beamWidth)} mm`, 'blue');
       if (!(p.H > 0.0001)){
         R('꺾임 없음', `깊이 0 mm · 통과 폭 ${fmt(p.W)} mm`, 'accent');
       } else {
@@ -3462,7 +3463,7 @@ function blockZoomRowData(chain, an, ctx, bi){
       R('깊이 H', `${fmt(b.H)} mm`);
       R('폭 W', `${fmt(b.W)} mm`);
       R('각도', `${b.ang}°`);
-      R('장애물(보) 크기', `${fmt0(b.H)} × ${fmt0(b.W)} mm`, 'sm');
+      R('장애물(보) 크기', `H ${fmt0(b.H)} · W ${fmt0(b.W)} mm`, 'sm');
     }
   }
   if (blockPlane(b) !== 'ceiling'){
@@ -4097,7 +4098,9 @@ function transitionInto(blocks, i){
   return {from, to, i};
 }
 function quarterTurnHTML(from, to, extra){
-  return `<div class="qtrbadge"><span class="qic">↻</span><span>관 ¼바퀴(90°) 돌리기 ↻ (${PLANES[from]} → ${PLANES[to]})${extra ? esc(extra) : ''}</span></div>`;
+  /* v3.1: ¼바퀴 방향 명시 — 앞 평면 → 다음 평면 기준 (천장→벽→바닥 = ↻ 오른쪽(시계방향), 되돌아오면 ↺ 왼쪽(반시계방향)) */
+  const cw = guideQuarterDir(from, to) !== 'ccw';
+  return `<div class="qtrbadge"><span class="qic">${cw ? '↻' : '↺'}</span><span>관 ¼바퀴(90°) 돌리기 — ${cw ? '오른쪽(시계방향)' : '왼쪽(반시계방향)'} (${PLANES[from]} → ${PLANES[to]})${extra ? esc(extra) : ''}</span></div>`;
 }
 function planeSelectorHTML(b){
   const cur = blockPlane(b);
@@ -4288,11 +4291,11 @@ function beamSummaryHTML(){
   const items = state.route.map((b, i) => ({b, i})).filter(x => x.b && x.b.type === 'saddle4' && x.b.beamLinked);
   if (!items.length) return '';
   const g = state.beam, gH = beamH(), gW = beamW();
-  let h = `<div class="cap" style="margin-top:6px">천장~파이프 이격 ${fmt0(g.pipeOffset)}mm · 보 기본 ${fmt0(g.beamHeight)}×${fmt0(g.beamWidth)}mm(천장에 붙음) · 밑 여유 ${fmt0(g.clearance)}mm · 옆 띄움 ${fmt0(g.sideClearance || 0)}mm → 기본 H ${fmt0(gH)}mm · W ${fmt0(gW)}mm${!(gH > 0.0001) ? ' · 파이프가 보 밑을 그대로 통과(꺾임 불필요)' : ''}</div>`;
+  let h = `<div class="cap" style="margin-top:6px">천장~파이프 이격 ${fmt0(g.pipeOffset)}mm · 보 기본 높이 ${fmt0(g.beamHeight)} · 폭 ${fmt0(g.beamWidth)}mm(천장에 붙음) · 밑 여유 ${fmt0(g.clearance)}mm · 옆 띄움 ${fmt0(g.sideClearance || 0)}mm → 기본 H ${fmt0(gH)}mm · W ${fmt0(gW)}mm${!(gH > 0.0001) ? ' · 파이프가 보 밑을 그대로 통과(꺾임 불필요)' : ''}</div>`;
   items.forEach(x => {
     if (!x.b.beamCustom) return;
     const p = s4Beam(x.b);
-    h += `<div class="cap" style="margin-top:3px">구간 ${x.i + 1} 개별 보 ${fmt0(p.beamHeight)}×${fmt0(p.beamWidth)}mm(밑 여유 ${fmt0(p.clearance)} · 옆 띄움 ${fmt0(p.sideClearance)}) → H ${fmt0(p.H)}mm · W ${fmt0(p.W)}mm${!(p.H > 0.0001) ? ' · 파이프가 보 밑을 그대로 통과(꺾임 불필요)' : ''}</div>`;
+    h += `<div class="cap" style="margin-top:3px">구간 ${x.i + 1} 개별 보 높이 ${fmt0(p.beamHeight)} · 폭 ${fmt0(p.beamWidth)}mm(밑 여유 ${fmt0(p.clearance)} · 옆 띄움 ${fmt0(p.sideClearance)}) → H ${fmt0(p.H)}mm · W ${fmt0(p.W)}mm${!(p.H > 0.0001) ? ' · 파이프가 보 밑을 그대로 통과(꺾임 불필요)' : ''}</div>`;
   });
   return h;
 }
@@ -4301,11 +4304,11 @@ function beamHeaderLines(){
   const items = state.route.map((b, i) => ({b, i})).filter(x => x.b && x.b.type === 'saddle4' && x.b.beamLinked);
   if (!items.length) return [];
   const g = state.beam, gH = beamH(), gW = beamW();
-  const out = [`천장~파이프 이격 ${fmt0(g.pipeOffset)}mm · 보 기본 ${fmt0(g.beamHeight)}×${fmt0(g.beamWidth)}mm(천장에 붙음) · 보~파이프 밑 여유 ${fmt0(g.clearance)}mm · 옆 띄움 ${fmt0(g.sideClearance || 0)}mm → 자동 꺾임 H ${fmt0(gH)}mm · W ${fmt0(gW)}mm${!(gH > 0.0001) ? ' · 파이프가 보 밑을 그대로 통과(꺾임 불필요)' : ''}`];
+  const out = [`천장~파이프 이격 ${fmt0(g.pipeOffset)}mm · 보 기본 높이 ${fmt0(g.beamHeight)} · 폭 ${fmt0(g.beamWidth)}mm(천장에 붙음) · 보~파이프 밑 여유 ${fmt0(g.clearance)}mm · 옆 띄움 ${fmt0(g.sideClearance || 0)}mm → 자동 꺾임 H ${fmt0(gH)}mm · W ${fmt0(gW)}mm${!(gH > 0.0001) ? ' · 파이프가 보 밑을 그대로 통과(꺾임 불필요)' : ''}`];
   items.forEach(x => {
     if (!x.b.beamCustom) return;
     const p = s4Beam(x.b);
-    out.push(`구간 ${x.i + 1} 개별 보 ${fmt0(p.beamHeight)}×${fmt0(p.beamWidth)}mm(밑 여유 ${fmt0(p.clearance)} · 옆 띄움 ${fmt0(p.sideClearance)}) → H ${fmt0(p.H)}mm · W ${fmt0(p.W)}mm${!(p.H > 0.0001) ? ' · 파이프가 보 밑을 그대로 통과(꺾임 불필요)' : ''}`);
+    out.push(`구간 ${x.i + 1} 개별 보 높이 ${fmt0(p.beamHeight)} · 폭 ${fmt0(p.beamWidth)}mm(밑 여유 ${fmt0(p.clearance)} · 옆 띄움 ${fmt0(p.sideClearance)}) → H ${fmt0(p.H)}mm · W ${fmt0(p.W)}mm${!(p.H > 0.0001) ? ' · 파이프가 보 밑을 그대로 통과(꺾임 불필요)' : ''}`);
   });
   return out;
 }
@@ -4641,7 +4644,7 @@ function makeReportCanvas(){
     const tr = transitionInto(state.route, i);
     if (!tr) return;
     g.fillStyle = '#8A4A05'; g.font = font(24, 800);
-    y = wrapCanvasText(g, `↻ 관 ¼바퀴(90°) 돌리기 — 구간 ${i}→${i + 1} (${PLANES[tr.from]} → ${PLANES[tr.to]})`, M, y + 6, W - 2*M, 32);
+    y = wrapCanvasText(g, `${guideQuarterDir(tr.from, tr.to) === 'ccw' ? '↺ 왼쪽(반시계방향)' : '↻ 오른쪽(시계방향)'} 관 ¼바퀴(90°) 돌리기 — 구간 ${i}→${i + 1} (${PLANES[tr.from]} → ${PLANES[tr.to]})`, M, y + 6, W - 2*M, 32);
   });
   if (fr){
     g.fillStyle = '#2563EB'; g.font = font(24, 700);
@@ -4786,15 +4789,15 @@ function makeReportCanvas(){
   pts.forEach((p, i) => i ? g.lineTo(PX(p.x), PY(p.y)) : g.moveTo(PX(p.x), PY(p.y)));
   g.strokeStyle = '#111214'; g.lineWidth = 16; g.lineJoin = 'round'; g.lineCap = 'round'; g.stroke();
 
-  // 벽체 라벨 — v2.4: 벽 선 아래(바깥)로 내려 파이프 끝·B점과 겹치지 않게 (흰 테두리)
+  // 벽 라벨 — v2.4: 벽 선 아래(바깥)로 내려 파이프 끝·B점과 겹치지 않게 (흰 테두리) · v3.1: 왼쪽 벽 / 오른쪽 벽
   if (fr){
     const fbL = PY(fr.wallBottomY), fx0L = PX(fr.bx0), fx1L = PX(fr.bx1);
-    placeHalo('벽체', 22, 800, '#2563EB', fx0L + 8, [fbL + 30, fbL + 64, fbL - 30], 'left');
-    placeHalo('벽체', 22, 800, '#2563EB', fx1L - 8, [fbL + 30, fbL + 64, fbL - 30], 'right');
+    placeHalo('왼쪽 벽', 22, 800, '#2563EB', fx0L + 8, [fbL + 30, fbL + 64, fbL - 30], 'left');
+    placeHalo('오른쪽 벽', 22, 800, '#2563EB', fx1L - 8, [fbL + 30, fbL + 64, fbL - 30], 'right');
   }
   // 보 크기 라벨 — 보마다 제 크기 (v2.5: 둘 다 천장 선에 붙어도 겹치지 않게 위 줄 + 좌우 밀기로 자리를 찾는다)
   beamLblObs.forEach(o => {
-    const txt = `보 ${fmt0(o.beamHeight)}×${fmt0(o.beamWidth)}`;
+    const txt = `보 높이 ${fmt0(o.beamHeight)} · 폭 ${fmt0(o.beamWidth)}`;
     const cx = (PX(o.x0) + PX(o.x1)) / 2;
     const cy0 = PY(o.y0) - 10;
     g.font = font(26, 800);
@@ -5922,12 +5925,21 @@ function guideBlockName(b){
   return routeBlockTitle(b);
 }
 /* v3.0: 회전 방향 — 앞 굽힘과 비교해 관을 어떻게 돌려 끼우는지
-   · none(첫 굽힘) / same(관 그대로) / half(⟲ 반바퀴 180° — 앞 굽힘 반대쪽) / quarter(↻ ¼바퀴 90° — 평면 전환) */
+   · none(첫 굽힘) / same(관 그대로) / half(⟲ 반바퀴 180° — 앞 굽힘 반대쪽) / quarter(¼바퀴 90° — 평면 전환)
+   v3.1: 첫 굽힘은 설치 평면과 무관하게 '관 그대로(첫 굽힘)' · 새 정척 관의 첫 굽힘도 앞 관과 비교하지 않고 리셋 */
 function guideRotKind(quarter, i, sign, prevSign){
   if (quarter) return 'quarter';
   if (i === 0) return 'none';
   return (sign !== prevSign) ? 'half' : 'same';
 }
+/* v3.1: 평면 전환 ¼바퀴 방향 — '앞 평면 → 다음 평면' 전환 기준으로 일관되게
+   천장(0) → 벽(1) → 바닥(2): 벽 쪽으로 갈수록 ↻ 오른쪽(시계방향) · 되돌아오면(바닥→벽→천장) ↺ 왼쪽(반시계방향) */
+function guideQuarterDir(from, to){
+  const rank = {ceiling: 0, wall: 1, floor: 2};
+  const a = rank[sanitizePlane(from)], b = rank[sanitizePlane(to)];
+  return (b >= a) ? 'cw' : 'ccw';
+}
+function guideQuarterWord(dir){ return dir === 'ccw' ? '↺ 왼쪽(반시계방향)' : '↻ 오른쪽(시계방향)'; }
 /* 현재 경로 → 단계 목록 (줄자 마크 순서 = A끝부터 실제 작업 순서) */
 function guideStepsFor(src){
   const ctx = src.ctx, blocks = src.blocks || [], chain = src.chain, an = src.an, plan = src.plan || null;
@@ -5951,7 +5963,7 @@ function guideStepsFor(src){
   });
   const startDir = (src.startDir == null) ? state.startDir : src.startDir;
   const out = [];
-  let prevPlane = null, prevSign = 0;
+  let prevPlane = null, prevSign = 0, prevStick = 0;
   marks.forEach((m, i) => {
     const ns = nodeSpan[m.node];
     const block = ns ? ns.block : null;
@@ -5965,11 +5977,17 @@ function guideStepsFor(src){
     const T = fit ? 0 : (Number(g.T) || 0);
     const R = Number(g.R) || 0;
     const st = stickOf[i] || null;
+    const stickIdx = st ? st.idx : 1;
     const isS3 = !!(block && block.type === 'saddle3');
     const qFrom = prevPlane || 'ceiling';
-    const quarter = (prevPlane ? prevPlane !== plane : plane !== 'ceiling');
-    const rot = guideRotKind(quarter, i, sign, prevSign);
-    const dirRel = (i === 0) ? 'first' : (sign === prevSign ? 'same' : 'opp');
+    /* v3.1: ① 첫 굽힘(전체 1번째)은 평면이 벽·바닥이어도 비교할 앞 굽힘이 없으니 '관 그대로(첫 굽힘)' — ¼바퀴 금지
+             ② 새 정척 관(2번째 관)의 첫 굽힘도 앞 관과 비교하지 않고 리셋 — '새 관 · 첫 굽힘 (관 그대로)'
+             ③ ¼바퀴는 앞 평면 → 다음 평면 전환 기준으로 방향(↻ 오른쪽(시계방향) / ↺ 왼쪽(반시계방향))을 함께 계산 */
+    const newStick = (i > 0 && prevStick > 0 && stickIdx > prevStick);
+    const quarter = (!newStick && prevPlane) ? (prevPlane !== plane) : false;
+    const rot = newStick ? 'none' : guideRotKind(quarter, i, sign, prevSign);
+    const dirRel = (i === 0 || newStick) ? 'first' : (sign === prevSign ? 'same' : 'opp');
+    const quarterDir = quarter ? guideQuarterDir(qFrom, plane) : '';
     out.push({
       i: i + 1, total: marks.length, mi: i,
       node: m.node,
@@ -5977,15 +5995,15 @@ function guideStepsFor(src){
       pos: m.pos, ang: ang, kind: m.kind || 'cl', arc: m.arc || 0,
       blockType: block ? block.type : '', blockName: guideBlockName(block), blockNo: (bi < 0 ? 0 : bi + 1),
       baseAng: block && Number(block.ang) ? Number(block.ang) : null,
-      plane: plane, prevPlane: qFrom, quarter: quarter, quarterFrom: qFrom, rot: rot, dirRel: dirRel, sign: sign,
+      plane: plane, prevPlane: qFrom, quarter: quarter, quarterFrom: qFrom, quarterDir: quarterDir, rot: rot, dirRel: dirRel, sign: sign,
       word: word, u: uv.u, v: uv.v, T: T, R: R,
-      stickIdx: st ? st.idx : 1, stickLocal: st ? st.local : m.pos,
+      stickIdx: stickIdx, stickLocal: st ? st.local : m.pos, newStick: newStick,
       beamNote: (notes && notes[i]) ? notes[i].text : '',
       obsCenter: (isS3 && m.obsCenter != null) ? m.obsCenter : null,
       isS3C: !!(isS3 && m.role === 's3C'),
       fit: fit
     });
-    prevPlane = plane; prevSign = sign;
+    prevPlane = plane; prevSign = sign; prevStick = stickIdx;
   });
   return out;
 }
@@ -6026,9 +6044,20 @@ function renderGuide(){
   if (prev) prev.disabled = (G.idx === 0);
   if (next) next.textContent = (G.idx === n - 1) ? '완료 · 줄자로 돌아가기' : '다음 →';
 }
-/* v3.0: 관 돌리기 그림 — 관 끝 단면에 갈고리(▲)가 어느 쪽에 걸리는지 + 회전 화살표 */
-function guideRotIconSVG(kind){
+/* v3.0: 관 돌리기 그림 — 관 끝 단면에 갈고리(▲)가 어느 쪽에 걸리는지 + 회전 화살표
+   v3.1: ¼바퀴는 방향(ccw)에 따라 화살표를 반대쪽(↺)으로 그린다 */
+function guideRotIconSVG(kind, ccw){
   let s = `<svg class="groti" viewBox="0 0 64 48" role="img" aria-hidden="true">`;
+  if (kind === 'quarter' && ccw){
+    s += `<circle cx="32" cy="24" r="14" fill="#fff" stroke="#475569" stroke-width="3"/>`;
+    s += `<circle cx="32" cy="24" r="4.5" fill="#EEF1F4" stroke="#94A3B8" stroke-width="1.5"/>`;
+    s += `<circle cx="32" cy="10" r="4" fill="#B9C2CC"/>`;
+    s += `<circle cx="18" cy="24" r="4.6" fill="#E2570C" stroke="#fff" stroke-width="1.5"/>`;
+    s += `<path d="M18 6 A 20 20 0 0 0 8 26" fill="none" stroke="#E2570C" stroke-width="3.6" stroke-linecap="round"/>`;
+    s += `<polygon points="8,26 13,18 4,16" fill="#E2570C"/>`;
+    s += `</svg>`;
+    return s;
+  }
   s += `<circle cx="26" cy="24" r="14" fill="#fff" stroke="#475569" stroke-width="3"/>`;
   s += `<circle cx="26" cy="24" r="4.5" fill="#EEF1F4" stroke="#94A3B8" stroke-width="1.5"/>`;
   if (kind === 'half'){
@@ -6051,10 +6080,16 @@ function guideRotIconSVG(kind){
 function guideRotHTML(st){
   const k = st.rot || 'none';
   if (k === 'quarter'){
-    return `<div class="grot quarter">${guideRotIconSVG('quarter')}<div class="grot-t"><b>↻ 관 ¼바퀴(90°) 돌리기</b><span>${esc(guidePlaneShort(st.quarterFrom))} → ${esc(guidePlaneShort(st.plane))} 평면</span></div></div>`;
+    /* v3.1: ¼바퀴(90°) 돌리기 방향을 명확히 — ↻ 오른쪽(시계방향) / ↺ 왼쪽(반시계방향) */
+    const ccw = st.quarterDir === 'ccw';
+    return `<div class="grot quarter">${guideRotIconSVG('quarter', ccw)}<div class="grot-t"><b>${ccw ? '↺ 왼쪽(반시계방향)' : '↻ 오른쪽(시계방향)'} ¼바퀴(90°)</b><span>관 돌리기 — ${esc(guidePlaneShort(st.quarterFrom))} → ${esc(guidePlaneShort(st.plane))} 평면</span></div></div>`;
   }
   if (k === 'half'){
     return `<div class="grot half">${guideRotIconSVG('half')}<div class="grot-t"><b>⟲ 관 반바퀴(180°) 돌리기</b><span>앞 굽힘 반대쪽 — 관을 뒤집어 끼우세요</span></div></div>`;
+  }
+  /* v3.1: 새 정척 관의 첫 굽힘 — 앞 관과 비교하지 않고 리셋 */
+  if (st.newStick && st.dirRel === 'first' && (st.stickIdx || 1) > 1){
+    return `<div class="grot same">${guideRotIconSVG('same')}<div class="grot-t"><b>새 관 · 첫 굽힘 (관 그대로)</b><span>앞 관과 비교하지 않고 새 파이프를 끼운 방향 그대로</span></div></div>`;
   }
   const sub = (st.dirRel === 'first') ? '첫 굽힘 — 끼운 방향 그대로' : '앞 굽힘과 같은 쪽';
   return `<div class="grot same">${guideRotIconSVG('same')}<div class="grot-t"><b>관 그대로</b><span>${sub}</span></div></div>`;
@@ -6072,7 +6107,7 @@ function guideHookSVG(){
 }
 function guideHookHTML(st){
   if (!(st.kind === 'stub90' || st.blockType === 'bend90')) return '';
-  return `<div class="ghook">${guideHookSVG()}<div class="ghook-t"><b>관 끝(짧은 쪽) = 벤더 갈고리(후크) 쪽</b><span>짧은 끝을 갈고리 안에 걸고, 긴 쪽을 당겨 90°로 굽혀요</span></div></div>`;
+  return `<div class="ghook">${guideHookSVG()}<div class="ghook-t"><b>관 끝(짧은 쪽) = 벤더 갈고리(후크) 쪽</b><span>짧은 쪽은 벤더 갈고리 쪽을 향하게 두고, 긴 쪽을 바닥에 둔 채 손잡이를 당겨 90°로 굽혀요</span></div></div>`;
 }
 function guideRowHTML(no, head, mainHtml, sub){
   return `<div class="grow g${no}"><span class="gn">${no}</span><div class="gc"><b class="gh">${esc(head)}</b>` +
@@ -6126,7 +6161,41 @@ function guideStepHTML(st, G){
     guideHookHTML(st) +
     `<div class="gtip">${esc(tip)}</div>`;
 }
-/* 단계별 SVG 도식 — 위: 전체 배관 미니맵(지금 꺾는 곳 빨간 점) · 아래: 꺾기 전(회색 관 + 빨간 선 + ▲) → 꺾은 후(주황 점선 화살표) */
+/* v3.1: 도식 글자 폭 추정 · 상자/선 겹침 판정 (꺾은 후 라벨 자동 오프셋용) */
+function guideTextW(txt, fs){
+  let w = 0;
+  for (const ch of String(txt || '')){
+    if (ch === ' ') w += fs * 0.34;
+    else if (ch === '·' || ch === ',' || ch === '.') w += fs * 0.36;
+    else if (ch === '°') w += fs * 0.48;
+    else if (/[0-9]/.test(ch)) w += fs * 0.64;
+    else if (/[A-Za-z]/.test(ch)) w += fs * 0.68;
+    else if (/[↑↓→←↗↘↺↻▲]/.test(ch)) w += fs * 0.88;
+    else w += fs * 1.02;
+  }
+  return w;
+}
+function guideRectHit(a, b, pad){
+  pad = pad || 0;
+  return (a.x0 < b.x1 + pad) && (b.x0 < a.x1 + pad) && (a.y0 < b.y1 + pad) && (b.y0 < a.y1 + pad);
+}
+function guideSegHitRect(p0, p1, rect, halfW, n){
+  n = n || 20;
+  for (let i = 0; i <= n; i++){
+    const t = i / n, x = p0.x + (p1.x - p0.x) * t, y = p0.y + (p1.y - p0.y) * t;
+    if (x > rect.x0 - halfW && x < rect.x1 + halfW && y > rect.y0 - halfW && y < rect.y1 + halfW) return true;
+  }
+  return false;
+}
+/* v3.1: 꺾는 방향 위/아래 — 단계 문구의 방향 낱말(위로/아래로)을 따르고,
+   '오른쪽으로/왼쪽으로' 로 적히는 굽힘은 손에 든 관 기준 회전 방향(반시계 = 위)으로 정한다 */
+function guideBendUp(st){
+  if (st.word === '위로') return true;
+  if (st.word === '아래로') return false;
+  return (st.sign || 0) < 0;
+}
+/* 단계별 SVG 도식 — 위: 전체 배관 미니맵(지금 꺾는 곳 빨간 점) · 아래: 꺾기 전(항상 수평인 회색 관 + 빨간 선 + 빨간 선 바로 밑 ▲)
+   → 꺾은 후(주황 점선 화살표 — 각도·위/아래로만 바뀜) · '꺾은 후' 글자는 겹치지 않는 자리로 자동 오프셋 (v3.1) */
 function guideStepSVG(st, G){
   const W = 340, H = 236;
   const pts = (G.chain && G.chain.pts) || [];
@@ -6149,46 +6218,77 @@ function guideStepSVG(st, G){
     });
     s += `<text x="${W - 12}" y="${bh + 11}" text-anchor="end" font-size="11" font-weight="700" fill="#6B7280">전체 중 지금 위치 ●</text>`;
   }
-  /* ---- 꺾기 전 → 꺾은 후 ---- */
-  const C = {x: W / 2, y: 140};
-  const u = st.u, v = st.v;
-  const n1 = {x: -u.y, y: u.x};
-  const awayU = ((n1.x * v.x + n1.y * v.y) > 0.001) ? {x: -n1.x, y: -n1.y} : n1;
-  const L1 = 62, L2 = 52;
-  const A0 = {x: C.x - u.x * L1, y: C.y - u.y * L1};
-  const B1 = {x: C.x + v.x * L2, y: C.y + v.y * L2};
-  const dMark = st.fit ? 0 : clamp(16 + (Number(st.T) || 0) * 0.30, 20, 46);
-  const Pm = {x: C.x - u.x * dMark, y: C.y - u.y * dMark};
+  /* ---- 꺾기 전(항상 수평 0°) → 꺾은 후(주황 점선 + 화살표) ---- */
+  const PIPE_Y = 152, CX = 170;
+  const C = {x: CX, y: PIPE_Y};
+  const up = guideBendUp(st);
+  const sgn = up ? -1 : 1;                                   // 화면 y: 위 = −
+  const ang = Math.max(0, Math.min(180, Number(st.ang) || 0));
+  const rad = ang * Math.PI / 180;
+  const dv = {x: Math.cos(rad), y: sgn * Math.sin(rad)};
+  const L2 = 48;
+  const tip = {x: C.x + dv.x * L2, y: C.y + dv.y * L2};
+  const dMark = clamp(18 + (Number(st.T) || 0) * 0.30, 22, 46);
+  const Pm = {x: C.x - dMark, y: PIPE_Y};
   const hw = 19;
-  /* 꺾기 전 직진 방향(연한 점선) + 꺾기 전 관(굵은 회색) */
-  s += `<line x1="${C.x.toFixed(1)}" y1="${C.y.toFixed(1)}" x2="${(C.x + u.x * 30).toFixed(1)}" y2="${(C.y + u.y * 30).toFixed(1)}" stroke="#B8C0C9" stroke-width="6" stroke-linecap="round" stroke-dasharray="2 9"/>`;
-  s += `<line x1="${A0.x.toFixed(1)}" y1="${A0.y.toFixed(1)}" x2="${C.x.toFixed(1)}" y2="${C.y.toFixed(1)}" stroke="#475569" stroke-width="11" stroke-linecap="round"/>`;
-  /* 꺾은 후: 주황 점선 + 화살촉 */
-  s += `<line x1="${C.x.toFixed(1)}" y1="${C.y.toFixed(1)}" x2="${B1.x.toFixed(1)}" y2="${B1.y.toFixed(1)}" stroke="#E2570C" stroke-width="8" stroke-linecap="round" stroke-dasharray="9 7"/>`;
-  const nv = {x: -v.y, y: v.x};
-  const baseP = {x: B1.x - v.x * 15, y: B1.y - v.y * 15};
-  s += `<polygon points="${B1.x.toFixed(1)},${B1.y.toFixed(1)} ${(baseP.x + nv.x * 8.5).toFixed(1)},${(baseP.y + nv.y * 8.5).toFixed(1)} ${(baseP.x - nv.x * 8.5).toFixed(1)},${(baseP.y - nv.y * 8.5).toFixed(1)}" fill="#E2570C"/>`;
-  /* 굽힘 각도 호 (u → v) — 관 바깥 빈 곳에 */
+  /* 꺾기 전 직진 방향(연한 점선) — 수평 기준선 */
+  s += `<line data-k="straightRef" x1="${C.x}" y1="${PIPE_Y}" x2="${(C.x + 34).toFixed(1)}" y2="${PIPE_Y}" stroke="#B8C0C9" stroke-width="6" stroke-linecap="round" stroke-dasharray="2 9"/>`;
+  /* 꺾기 전 관 — 어느 단계든 항상 수평 */
+  s += `<line data-k="bendBefore" x1="36" y1="${PIPE_Y}" x2="${C.x}" y2="${PIPE_Y}" stroke="#475569" stroke-width="11" stroke-linecap="round"/>`;
+  /* 꺾은 후: 주황 점선 + 화살촉 — 각도와 위/아래로만 바뀐다 */
+  s += `<line data-k="bendAfter" x1="${C.x}" y1="${PIPE_Y}" x2="${tip.x.toFixed(1)}" y2="${tip.y.toFixed(1)}" stroke="#E2570C" stroke-width="8" stroke-linecap="round" stroke-dasharray="9 7"/>`;
+  const nv = {x: -dv.y, y: dv.x};
+  const baseP = {x: tip.x - dv.x * 15, y: tip.y - dv.y * 15};
+  s += `<polygon data-k="arrowHead" points="${tip.x.toFixed(1)},${tip.y.toFixed(1)} ${(baseP.x + nv.x * 8.5).toFixed(1)},${(baseP.y + nv.y * 8.5).toFixed(1)} ${(baseP.x - nv.x * 8.5).toFixed(1)},${(baseP.y - nv.y * 8.5).toFixed(1)}" fill="#E2570C"/>`;
+  /* 굽힘 각도 호 — 수평 기준선(0°)에서 꺾은 방향까지 */
   {
     const r0 = 24;
-    const cross = u.x * v.y - u.y * v.x;
-    const sweep = cross > 0 ? 1 : 0;
-    const s0 = {x: C.x + u.x * r0, y: C.y + u.y * r0}, s1 = {x: C.x + v.x * r0, y: C.y + v.y * r0};
-    const large = st.ang > 180 ? 1 : 0;
-    s += `<path d="M ${s0.x.toFixed(1)} ${s0.y.toFixed(1)} A ${r0} ${r0} 0 ${large} ${sweep} ${s1.x.toFixed(1)} ${s1.y.toFixed(1)}" fill="none" stroke="#E2570C" stroke-width="2.4" stroke-linecap="round"/>`;
+    const s0 = {x: C.x + r0, y: PIPE_Y}, s1 = {x: C.x + dv.x * r0, y: C.y + dv.y * r0};
+    s += `<path data-k="arc" d="M ${s0.x.toFixed(1)} ${s0.y.toFixed(1)} A ${r0} ${r0} 0 0 ${up ? 0 : 1} ${s1.x.toFixed(1)} ${s1.y.toFixed(1)}" fill="none" stroke="#E2570C" stroke-width="2.4" stroke-linecap="round"/>`;
   }
-  /* 빨간 선 (이번에 그을 선) */
-  s += `<line x1="${(Pm.x - n1.x * hw).toFixed(1)}" y1="${(Pm.y - n1.y * hw).toFixed(1)}" x2="${(Pm.x + n1.x * hw).toFixed(1)}" y2="${(Pm.y + n1.y * hw).toFixed(1)}" stroke="#C9281C" stroke-width="5.5" stroke-linecap="round"/>`;
-  /* ▲ 벤더 화살표 자리 — 빨간 선 바깥쪽 */
-  const ps = {x: Pm.x + awayU.x * (hw + 17), y: Pm.y + awayU.y * (hw + 17)};
-  s += `<text x="${ps.x.toFixed(1)}" y="${(ps.y + 8).toFixed(1)}" text-anchor="middle" font-size="23" font-weight="800" fill="#E2570C">▲</text>`;
-  /* '꺾기 전' — 꺾기 전 관의 시작 끝 바깥(▲·빨간 선과 떨어진 자리) */
-  const lp1 = {x: A0.x + awayU.x * 15, y: A0.y + awayU.y * 15 + 4};
-  const anc1 = (u.x > 0.2) ? 'end' : (u.x < -0.2 ? 'start' : 'middle');
-  s += `<text x="${lp1.x.toFixed(1)}" y="${lp1.y.toFixed(1)}" text-anchor="${anc1}" font-size="13" font-weight="800" fill="#475569">꺾기 전</text>`;
-  /* '꺾은 후 ↓ 45°' — 화살촉 끝 바로 밖 */
-  const lp2 = {x: B1.x + v.x * 21, y: B1.y + v.y * 21 + 5};
-  s += `<text x="${lp2.x.toFixed(1)}" y="${lp2.y.toFixed(1)}" text-anchor="middle" font-size="13" font-weight="800" fill="#E2570C">꺾은 후 ${GUIDE_ARROW[st.word] || ''} ${guideAngTxt(st.ang)}°</text>`;
+  /* 빨간 선 — 수평 관 위에 수직으로 (관 끝에서 dMark mm 앞) */
+  s += `<line data-k="redMark" x1="${Pm.x.toFixed(1)}" y1="${(Pm.y - hw).toFixed(1)}" x2="${Pm.x.toFixed(1)}" y2="${(Pm.y + hw).toFixed(1)}" stroke="#C9281C" stroke-width="5.5" stroke-linecap="round"/>`;
+  /* ▲ 벤더 화살표 — 빨간 선 바로 밑에 딱 붙여 항상 같은 자리 */
+  const arrY = Pm.y + hw + 3 + 17;
+  s += `<text data-k="benderArrow" x="${Pm.x.toFixed(1)}" y="${arrY.toFixed(1)}" text-anchor="middle" font-size="23" font-weight="800" fill="#E2570C">▲</text>`;
+  /* '꺾기 전' — 수평 관 왼쪽 위 (항상 같은 자리) */
+  const fs1 = 13, txtBefore = '꺾기 전';
+  s += `<text data-k="lblBefore" x="36" y="${PIPE_Y - 14}" text-anchor="start" font-size="${fs1}" font-weight="800" fill="#475569">${txtBefore}</text>`;
+  /* '꺾은 후 ↑ 45°' — 주황 점선·화살표·다른 글자와 겹치지 않는 자리로 자동 오프셋 */
+  const fs2 = 13, afterTxt = `꺾은 후 ${up ? '↑' : '↓'} ${guideAngTxt(st.ang)}°`;
+  const tw2 = guideTextW(afterTxt, fs2), tw1 = guideTextW(txtBefore, fs1);
+  const obsRects = [
+    {x0: 0, y0: 0, x1: W, y1: 56},                                    // 미니맵 자리
+    {x0: 30, y0: PIPE_Y - 7, x1: C.x + 6, y1: PIPE_Y + 7},            // 꺾기 전 관
+    {x0: C.x - 2, y0: PIPE_Y - 5, x1: C.x + 36, y1: PIPE_Y + 5},      // 직진 기준 점선
+    {x0: Pm.x - 4, y0: Pm.y - hw - 3, x1: Pm.x + 4, y1: Pm.y + hw + 3},   // 빨간 선
+    {x0: Pm.x - 11, y0: Pm.y + hw + 1, x1: Pm.x + 11, y1: Pm.y + hw + 22},   // ▲
+    {x0: 36, y0: PIPE_Y - 14 - 11, x1: 36 + tw1, y1: PIPE_Y - 14 + 4}     // '꺾기 전' 글자
+  ];
+  const perp = {x: -dv.y, y: dv.x};
+  const cands = [];
+  for (const d of [20, 26, 34]) cands.push({cx: tip.x + dv.x * d, by: tip.y + dv.y * d + 4.5});
+  for (const d of [10, 18]) for (const pd of [22, 30, 40]) cands.push({cx: tip.x + dv.x * d + perp.x * pd, by: tip.y + dv.y * d + perp.y * pd + 4.5});
+  for (const d of [10, 18]) for (const pd of [22, 30, 40, 50]) cands.push({cx: tip.x + dv.x * d - perp.x * pd, by: tip.y + dv.y * d - perp.y * pd + 4.5});
+  for (const d of [0.35, 0.55]) for (const pd of [24, 32, 42]) cands.push({cx: C.x + dv.x * L2 * d + perp.x * pd, by: C.y + dv.y * L2 * d + perp.y * pd + 4.5});
+  for (const d of [0.35, 0.55]) for (const pd of [24, 32, 42]) cands.push({cx: C.x + dv.x * L2 * d - perp.x * pd, by: C.y + dv.y * L2 * d - perp.y * pd + 4.5});
+  const arcPts = [];
+  for (let k = 0; k <= 8; k++){ const a = rad * k / 8; arcPts.push({x: C.x + Math.cos(a) * 24, y: C.y + sgn * Math.sin(a) * 24}); }
+  let best = null;
+  cands.forEach((cd, ci) => {
+    const r = {x0: cd.cx - tw2 / 2, y0: cd.by - fs2 * 0.95, x1: cd.cx + tw2 / 2, y1: cd.by + fs2 * 0.28};
+    let pen = ci * 0.5;
+    if (r.x0 < 6) pen += (6 - r.x0) * 4;
+    if (r.x1 > W - 6) pen += (r.x1 - (W - 6)) * 4;
+    if (r.y0 < 58) pen += (58 - r.y0) * 4;
+    if (r.y1 > H - 4) pen += (r.y1 - (H - 4)) * 4;
+    obsRects.forEach(o => { if (guideRectHit(r, o, 2)) pen += 1000; });
+    if (guideSegHitRect(C, tip, r, 7, 20)) pen += 1000;          // 주황 점선
+    if (guideSegHitRect(baseP, tip, r, 11, 8)) pen += 1000;      // 화살촉
+    for (let k = 0; k < 8; k++){ if (guideSegHitRect(arcPts[k], arcPts[k + 1], r, 3, 4)) pen += 500; }
+    if (!best || pen < best.pen) best = {pen: pen, cd: cd};
+  });
+  s += `<text data-k="lblAfter" x="${best.cd.cx.toFixed(1)}" y="${best.cd.by.toFixed(1)}" text-anchor="middle" font-size="${fs2}" font-weight="800" fill="#E2570C">${afterTxt}</text>`;
   s += `</svg>`;
   return s;
 }
