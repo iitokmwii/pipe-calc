@@ -375,6 +375,34 @@ svg .rtxt.blue{fill:#2563EB;font-weight:800}
   .beam-grid{grid-template-columns:repeat(3,minmax(0,1fr));gap:7px}
   .beam-grid .num{height:44px;font-size:calc(19px*var(--fz))}
 }
+/* ---------- v2.4: 선택 확대 토글 · 확대 도식 · 구간별 보 설정 · 부속 각도 안내 ---------- */
+.dtoggle{display:inline-flex;background:var(--fill);border-radius:999px;padding:2px;flex:none}
+.dtoggle button{height:40px;padding:0 10px;border-radius:999px;font-size:calc(14px*var(--fz));font-weight:800;color:var(--quiet);white-space:nowrap}
+.dtoggle button.on{background:var(--key);color:#fff}
+.diagram-card .card-h{flex-wrap:wrap;row-gap:6px}
+svg .zlbl{font-size:calc(21px*var(--fz));font-weight:800;fill:#111214;paint-order:stroke;stroke:#fff;stroke-width:4px;stroke-linejoin:round}
+svg .zlbl.sm{font-size:calc(18px*var(--fz));font-weight:800;fill:#565D67;paint-order:stroke;stroke:#fff;stroke-width:3.5px;stroke-linejoin:round}
+svg .zlbl.blue{fill:#2563EB}
+svg .zlbl.green{fill:#146435}
+svg .zlbl.accent{fill:#B93F06}
+svg .zbig{font-size:calc(30px*var(--fz));font-weight:800;fill:#111214;paint-order:stroke;stroke:#fff;stroke-width:4.5px;stroke-linejoin:round}
+svg .zmark{font-size:calc(20px*var(--fz));font-weight:800;fill:#B93F06;paint-order:stroke;stroke:#fff;stroke-width:3.5px;stroke-linejoin:round}
+.zhead{display:flex;align-items:center;gap:6px;flex-wrap:wrap;margin-bottom:2px}
+.s4beam{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.s4beam label{display:block;min-width:0}
+.s4beam .label{font-size:calc(14px*var(--fz));line-height:1.3;margin-bottom:3px}
+.s4beam .num{height:48px;font-size:calc(20px*var(--fz));padding:0 10px}
+.s4src{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-top:7px;flex-wrap:wrap}
+.s4tag{display:inline-flex;align-items:center;padding:3px 9px;border-radius:999px;font-size:calc(14px*var(--fz));font-weight:800;background:var(--fill);color:var(--quiet)}
+.s4tag.custom{background:var(--amber-bg);color:var(--amber-t)}
+.stdnote{font-size:calc(14px*var(--fz));color:var(--quiet);font-weight:600;margin:2px 0 8px;line-height:1.45}
+.presets button .stdtag{display:block;font-size:calc(14px*var(--fz));font-weight:800;line-height:1.05;margin-top:1px;color:var(--green-t)}
+.presets button.on .stdtag{color:#B7F0C8}
+.presets.withtag button{height:60px}
+@media (min-width:900px){
+  .s4beam{grid-template-columns:repeat(4,minmax(0,1fr));gap:7px}
+  .s4beam .num{height:44px;font-size:calc(19px*var(--fz))}
+}
 </style>
 <link rel="manifest" href="./manifest.json">
 <link rel="icon" href="./icon.svg" type="image/svg+xml">
@@ -472,9 +500,14 @@ svg .rtxt.blue{fill:#2563EB;font-weight:800}
           <div class="hint" id="canvasHint"></div>
         </div>
         <div class="card diagram-card">
-          <div class="card-h"><span>배관 모양 · A끝 → B끝</span><span class="cap">그림 비율 아님</span></div>
+          <div class="card-h"><span id="diagramTitle">배관 모양 · A끝 → B끝</span>
+            <div class="dtoggle" role="tablist" aria-label="배관 모양 보기">
+              <button id="diagFull" data-act="diagMode" data-val="full" role="tab">전체 보기</button>
+              <button id="diagSel" data-act="diagMode" data-val="sel" role="tab">선택 확대</button>
+            </div>
+          </div>
           <div id="routeDiagram"></div>
-          <div class="legend"><span class="lg-a">A끝</span><span class="lg-b">B끝</span><span>● 굽힘 시작 마크 ① ② ③ (A끝 기준 누적 mm)</span></div>
+          <div class="legend"><span class="lg-a">A끝</span><span class="lg-b">B끝</span><span id="diagramLegendTxt">● 굽힘 시작 마크 ① ② ③ (A끝 기준 누적 mm)</span></div>
         </div>
         <div class="card ruler-card">
           <div class="card-h"><span id="rulerTitle">곧은 관 마킹 줄자</span><span class="cap">A끝 빨강 → B끝 파랑</span></div>
@@ -542,13 +575,13 @@ svg .rtxt.blue{fill:#2563EB;font-weight:800}
 <script>
 'use strict';
 /* =========================================================
-   전선관 배관 계산기 v2.3 — 오프라인 · 카메라 없음 · self-contained
-   (v2.3: 태블릿 와이드 자동맞춤(최대 1400px·유동 여백·빨리 계산 하단바 겹침 제거·도식 라벨 간격) +
-          관(정척)별 마킹 · 정척 이음매 여유 설정(pbc:spliceMargin) · 설치 평면 [천장][벽][바닥] 태그와 관 ¼바퀴 돌리기 안내)
+   전선관 배관 계산기 v2.4 — 오프라인 · 카메라 없음 · self-contained
+   (v2.4: 180° 겹침 굽힘 Math.tan(π/2) 폭발 근본 차단 · 4점 새들 구간별 개별 보 설정 · 선택 구간 확대 보기 ·
+          배관 모양/절단 줄자 라벨 겹침 0 · 작업지시서 메모 강조 · 꺾임 불필요 조건 수정 · 부속(엘보) 각도 안내)
    ========================================================= */
 
 /* ---------- constants ---------- */
-const APP_VERSION = '2.3';
+const APP_VERSION = '2.4';
 const SPEC_GROUPS = [
   {id:'G', name:'후강(G)', sub:'두꺼운 강관 · 현장 기본', items:['G16','G22','G28','G36']},
   {id:'C', name:'박강(C)', sub:'얇은 강관 · 나사 있음', items:['C19','C25','C31','C39']},
@@ -638,8 +671,27 @@ function sanitizeBlock(b){
   if (t === 'bend90') return {id: newId(), type:'bend90', turn: b.turn === 'L' ? 'L' : 'R', plane: sanitizePlane(b.plane)};
   if (t === 'offset') return {id: newId(), type:'offset', H: clamp(b.H, 0, 5000), ang: clampAng(b.ang), side: b.side === 'R' ? 'R' : 'L', plane: sanitizePlane(b.plane)};
   if (t === 'saddle3') return {id: newId(), type:'saddle3', H: clamp(b.H, 0, 5000), ang: clampAng(b.ang), side: b.side === 'R' ? 'R' : 'L', plane: sanitizePlane(b.plane)};
-  if (t === 'saddle4') return {id: newId(), type:'saddle4', H: clamp(b.H, 0, 5000), W: clamp(b.W, 0, 10000), ang: clampAng(b.ang), side: b.side === 'R' ? 'R' : 'L', beamLinked: b.beamLinked !== false, plane: sanitizePlane(b.plane)};
+  if (t === 'saddle4'){
+    const o = {id: newId(), type:'saddle4', H: clamp(b.H, 0, 5000), W: clamp(b.W, 0, 10000), ang: clampAng(b.ang), side: b.side === 'R' ? 'R' : 'L', beamLinked: b.beamLinked !== false, plane: sanitizePlane(b.plane)};
+    if (o.beamLinked && b.beamCustom){ const c = sanitizeBeamCustom(b.beamCustom); if (c) o.beamCustom = c; }
+    return o;
+  }
   return null;
+}
+/* v2.4 (P0): 굽힘 블록(90°·오프셋·3점/4점 새들)이 일자 없이 바로 붙으면 같은 점에 굽힘이 합쳐져(예: 90°+90°=180°)
+   계산이 성립하지 않는다. 저장된 경로를 불러올 때 사이에 일자 500mm를 넣어 떼어 놓는다. */
+function cornerBlock(b){ return !!b && (b.type === 'bend90' || b.type === 'offset' || b.type === 'saddle3' || b.type === 'saddle4'); }
+function separateAdjacentCorners(blocks){
+  const out = []; let inserted = 0;
+  (blocks || []).forEach(b => {
+    const prev = out[out.length - 1];
+    if (prev && cornerBlock(prev) && cornerBlock(b)){
+      out.push({id: newId(), type:'straight', len: 500, plane: sanitizePlane(prev.plane)});
+      inserted++;
+    }
+    out.push(b);
+  });
+  return {blocks: out, inserted};
 }
 const EXAMPLE_BLOCKS = () => [
   {id:newId(), type:'straight', len:1200, plane:'ceiling'},
@@ -668,15 +720,49 @@ function beamW(b){
   b = b || state.beam;
   return Math.max(0, Number(b.beamWidth) + 2 * Number(b.sideClearance || 0));
 }
+/* v2.4: 4점 새들 한 구간의 보 설정 — 기본값(천장 · 보 설정) 또는 그 구간만의 개별값(beamCustom).
+   천장~파이프 이격(pipeOffset)은 평면 공통값으로 항상 기본값을 쓴다. */
+function s4Beam(b, ctx){
+  const g = (ctx && ctx.beam) || state.beam;
+  const c = (b && b.beamLinked && b.beamCustom && typeof b.beamCustom === 'object') ? b.beamCustom : null;
+  const beamHeight = Number(c ? c.beamHeight : g.beamHeight) || 0;
+  const beamWidth = Number(c ? c.beamWidth : g.beamWidth) || 0;
+  const clearance = Number(c ? c.clearance : g.clearance) || 0;
+  const sideClearance = Number(c ? c.sideClearance : g.sideClearance) || 0;
+  const pipeOffset = Number(g.pipeOffset) || 0;
+  return {beamHeight, beamWidth, clearance, sideClearance, pipeOffset, custom: !!c,
+          H: Math.max(0, beamHeight - pipeOffset + clearance), W: Math.max(0, beamWidth + 2 * sideClearance)};
+}
+function sanitizeBeamCustom(c){
+  if (!c || typeof c !== 'object') return null;
+  const out = {};
+  let any = false;
+  ['beamHeight', 'beamWidth', 'clearance', 'sideClearance'].forEach(k => {
+    const v = Number(c[k]);
+    if (c[k] != null && c[k] !== '' && isFinite(v)){ out[k] = clamp(Math.round(v), BEAM_CLAMP[k][0], BEAM_CLAMP[k][1]); any = true; }
+  });
+  return any ? out : null;
+}
 function syncBeamBlocks(){
-  const H = beamH(), W = beamW();
-  state.route.forEach(b => { if (b && b.type === 'saddle4' && b.beamLinked){ b.H = H; b.W = W; } });
+  state.route.forEach(b => { if (b && b.type === 'saddle4' && b.beamLinked){ const p = s4Beam(b); b.H = p.H; b.W = p.W; } });
+}
+/* v2.4: 4점 새들 기본값 연동 해제 / 복원 */
+function detachS4(b){
+  if (!b || b.type !== 'saddle4' || !b.beamLinked) return;
+  const g = state.beam;
+  b.beamCustom = {beamHeight: g.beamHeight, beamWidth: g.beamWidth, clearance: g.clearance, sideClearance: g.sideClearance || 0};
+  syncBeamBlocks();
+}
+function relinkS4(b){
+  if (!b || b.type !== 'saddle4') return;
+  delete b.beamCustom;
+  syncBeamBlocks();
 }
 
 function loadRoute(){
   const saved = loadJSON(K.route, null);
-  if (Array.isArray(saved)) return {startDir:0, blocks: saved.map(sanitizeBlock).filter(Boolean)};
-  if (saved && Array.isArray(saved.blocks)) return {startDir: clamp(saved.startDir, 0, 3), blocks: saved.blocks.map(sanitizeBlock).filter(Boolean)};
+  if (Array.isArray(saved)) { const r = separateAdjacentCorners(saved.map(sanitizeBlock).filter(Boolean)); return {startDir:0, blocks: r.blocks, inserted: r.inserted}; }
+  if (saved && Array.isArray(saved.blocks)) { const r = separateAdjacentCorners(saved.blocks.map(sanitizeBlock).filter(Boolean)); return {startDir: clamp(saved.startDir, 0, 3), blocks: r.blocks, inserted: r.inserted}; }
   return null; // first open
 }
 function loadQuick(){
@@ -729,11 +815,13 @@ const state = {
   canvasVB: null,
   fontBig: store.get(K.font) === 'big',
   beam: loadBeam(),
-  spliceMargin: loadSpliceMargin()
+  spliceMargin: loadSpliceMargin(),
+  diagZoom: true,          // v2.4: 배관 모양 카드 [선택 확대] 기본 (선택 해제 시 자동 전체 보기)
+  routeRepaired: 0         // v2.4: 붙어 있던 굽힘을 떼어 놓았으면 알림
 };
 (function initRoute(){
   const r = loadRoute();
-  if (r){ state.route = r.blocks; state.startDir = r.startDir; }
+  if (r){ state.route = r.blocks; state.startDir = r.startDir; state.routeRepaired = r.inserted || 0; }
   else { state.route = EXAMPLE_BLOCKS(); state.startDir = 0; }   // pre-loaded example, NOT written to storage on load
   state.outline = loadOutline();
   syncBeamBlocks();
@@ -760,22 +848,31 @@ function ctxNow(){
    BD = bend deduction (cut allowance) = 2T − A
    In 부속(엘보) mode: T=A=BD=0 (no bending allowance; elbows connect straight cuts)          */
 function bendGeom(angleDeg, ctx, kind){
-  if (ctx.mode === 'fit' || !(angleDeg > 0)) return {T:0, A:0, BD:0, R:0, r: ctx.od/2, centerline:false};
   const r = ctx.od / 2;
-  const R = Math.max(ctx.tu - r, 1);
-  const th = angleDeg * Math.PI / 180;
-  const isStub90 = (kind === 'stub90' && Math.abs(angleDeg - 90) < 0.01);
+  if (ctx.mode === 'fit' || !(angleDeg > 0)) return {T:0, A:0, BD:0, R:0, r: r, centerline:false, invalid:false};
+  /* v2.4 (P0): θ ≥ 180°(같은 위치에 굽힘 두 개가 겹침 등)는 tan(θ/2)=tan(90°)=1.63e16 폭발 — 만들 수 없는 굽힘이므로 0으로 두고 invalid 표시 */
+  const deg = Number(angleDeg);
+  if (!isFinite(deg) || deg >= 180) return {T:0, A:0, BD:0, R:0, r: r, centerline:false, invalid:true};
+  const tu = Number(ctx.tu);
+  const R = Math.max((isFinite(tu) ? tu : 100) - r, 1);
+  const th = deg * Math.PI / 180;
+  const isStub90 = (kind === 'stub90' && Math.abs(deg - 90) < 0.01);
   const T = isStub90 ? (R + r) : R * Math.tan(th / 2);
   const A = R * th;
-  return {T, A, BD: 2*T - A, R, r, centerline: !isStub90};
+  const BD = 2*T - A;
+  if (!(isFinite(T) && isFinite(A) && isFinite(BD))) return {T:0, A:0, BD:0, R:R, r: r, centerline:false, invalid:true};
+  return {T, A, BD, R, r, centerline: !isStub90, invalid:false};
 }
-/* Offset/Saddle helpers (pure geometry, same in both modes) */
+/* Offset/Saddle helpers (pure geometry, same in both modes) — v2.4: 0°/180° 가드 포함해 sin·tan 항상 유한 */
 function offGeom(H, ang){
+  H = Number(H); if (!isFinite(H) || H < 0) H = 0;
+  ang = Number(ang); if (!isFinite(ang)) ang = 30;
+  ang = Math.max(5, Math.min(90, ang));   // 0° → 1/sin(0)=∞, 180° → tan(90°)=∞ 차단
   const th = ang * Math.PI / 180;
   const e = H / Math.tan(th);       // horizontal run of one diagonal
   const D = H / Math.sin(th);       // diagonal length
   const shrink = H * Math.tan(th / 2);   // D − e (per diagonal)
-  return {e, D, shrink};
+  return {e: isFinite(e) ? e : 0, D: isFinite(D) ? D : 0, shrink: isFinite(shrink) ? shrink : 0};
 }
 
 const VDIR = [[1,0],[0,1],[-1,0],[0,-1]]; // 0:E 1:S 2:W 3:N  (y down on screen)
@@ -862,22 +959,29 @@ function compile(blocks, ctx, startDir){
     }
     else if (b.type === 'saddle4'){
       // v2.2: 길 만들기의 4점 새들(beamLinked)은 천장·보 설정에서 깊이/폭을 자동 계산
+      // v2.4: 그 구간만의 개별 보 설정(beamCustom)이 있으면 그 값을 쓴다
       const linked = !!b.beamLinked;
-      const bm = linked ? (ctx.beam || state.beam) : null;
-      const H = linked ? Math.max(0, bm.beamHeight - bm.pipeOffset + bm.clearance) : Math.max(0, Number(b.H) || 0);
-      const W = linked ? (Math.max(0, Number(bm.beamWidth) || 0) + 2 * Number(bm.sideClearance || 0)) : Math.max(0, Number(b.W) || 0);
+      const bp = linked ? s4Beam(b, ctx) : null;
+      const bm = linked ? bp : null;
+      const H = linked ? bp.H : Math.max(0, Number(b.H) || 0);
+      const W = linked ? bp.W : Math.max(0, Number(b.W) || 0);
       const ang = clampAng(b.ang);
       const side = b.side === 'R' ? 1 : -1;
       const sv = VDIR[(dir + (side > 0 ? 1 : 3)) % 4];
       const addBeamRectC = function(cxAlong){
         // v2.3: 보 사각형은 실제 보 폭(beamWidth) — 꺾을 폭 W(보 폭 + 옆 여유×2) 안에 가운데 정렬
+        // v2.4: 보는 그 구간 파이프 기준선(p0.y)에서 이격만큼 위 천장에 달려 있다 (90° 꺾인 다음 구간도 제 자리에)
         const bw = Math.max(0, Number(bm.beamWidth) || 0);
         const x0 = cxAlong - bw / 2, x1 = cxAlong + bw / 2;
-        const y0 = -bm.pipeOffset, y1 = y0 + bm.beamHeight;
-        obstacles.push({kind:'beam', bi, x0, x1, y0, y1, pts:[{x:x0,y:y0},{x:x1,y:y0},{x:x1,y:y1},{x:x0,y:y1}]});
+        const y0 = p0.y - bm.pipeOffset, y1 = y0 + bm.beamHeight;
+        const dipDir = (sv[1] !== 0) ? sv[1] : 1;
+        const dipBottomY = (sv[1] !== 0) ? (p0.y + sv[1] * H) : p0.y;
+        obstacles.push({kind:'beam', bi, x0, x1, y0, y1, pts:[{x:x0,y:y0},{x:x1,y:y0},{x:x1,y:y1},{x:x0,y:y1}],
+          beamHeight: bm.beamHeight, beamWidth: bm.beamWidth, clearance: bm.clearance, sideClearance: bm.sideClearance,
+          pipeOffset: bm.pipeOffset, H: bm.H, W: bm.W, custom: !!bm.custom, baseY: p0.y, dipDir, dipBottomY});
       };
       if (linked && !(H > 0.0001)){
-        // 파이프가 보 밑을 그대로 통과 — 꺾임 없이 일자로 지나감
+        // v2.4: 실제 꺾임 깊이 H <= 0일 때만 — 파이프가 보 밑을 그대로 통과(꺾임 없이 일자로 지나감)
         const n1 = addSeg(p0.x + v[0]*W, p0.y + v[1]*W);
         spans.push({block:b, bi, type:'saddle4', nodes:[s0, n1], segs:[segs.length-1], dir:d0, side, flat:true, W});
         addBeamRectC(p0.x + v[0]*W/2);
@@ -920,15 +1024,16 @@ function compile(blocks, ctx, startDir){
 
   /* v2.2: 천장·벽체 프레임 — 보가 있을 때만 (천장선 = 파이프 기준선에서 이격만큼 위) */
   let frame = null;
-  if (obstacles.some(o => o.kind === 'beam')){
+  const beamObsAll = obstacles.filter(o => o.kind === 'beam');
+  if (beamObsAll.length){
     const bm = ctx.beam || state.beam;
     const ceilingY = -bm.pipeOffset;
-    const beamBottomY = ceilingY + bm.beamHeight;
+    const beamBottomY = beamObsAll.reduce((m, o) => Math.max(m, o.y1), ceilingY);
     let px0 = 1e9, px1 = -1e9, pyMax = -1e9;
     pts.forEach(p => { px0 = Math.min(px0, p.x); px1 = Math.max(px1, p.x); pyMax = Math.max(pyMax, p.y); });
     const spanX = Math.max(px1 - px0, 1);
     const pad = Math.max(spanX * 0.05, 150);
-    const Hf = Math.max(0, bm.beamHeight - bm.pipeOffset + bm.clearance);
+    const Hf = beamObsAll.reduce((m, o) => Math.max(m, o.H), 0);
     const depthPad = (Hf > 0.0001) ? Math.max(spanX * 0.05, 150) : Math.max(spanX * 0.115, 300);
     frame = {
       ceilingY, beamBottomY, pipeOffset: bm.pipeOffset, beamHeight: bm.beamHeight, beamWidth: bm.beamWidth,
@@ -975,6 +1080,9 @@ function analyze(chain, ctx){
     dev += straight;
   }
   if (conflicts.length) issues.unshift('굽힘 두 개가 같은 위치에 붙어 있어요 — 사이에 일자 구간을 넣어 주세요');
+  // v2.4 (P0): 한 점에 굽힘이 합쳐 180° 이상이 되면(또는 3점 새들 가운데 180°) 계산할 수 없는 굽힘.
+  //            bendGeom이 0으로 돌려 폭발은 막았고, 여기서 이유를 알린다.
+  else if (G.some(g => g && g.invalid)) issues.unshift('굽힘 각도가 180° 이상으로 겹칩니다 — 각도를 줄이거나 일자 구간을 넣어 주세요');
   // v2.1: 3점 새들 → 세 마크(② 왼쪽·① 가운데·③ 오른쪽) 모두 '벤더 화살표 = 굽힘 시작' 기준 그대로.
   //       장애물 중심은 가운데 굽힘 호의 중점으로 따로 계산한 참고값 (굽힘 마크 아님).
   const byNode = {};
@@ -993,7 +1101,30 @@ function analyze(chain, ctx){
   // dedupe issues
   const uniq = [];
   issues.forEach(t => { if (uniq.indexOf(t) < 0) uniq.push(t); });
-  return markRoles({total: dev, marks, bends, issues: uniq, angleSum, bdSum, arcSum, refs});
+  return assertFiniteAnalysis(markRoles({total: dev, marks, bends, issues: uniq, angleSum, bdSum, arcSum, refs}));
+}
+/* v2.4 (P0) 방어 assert: 계산 결과 어디에도 NaN · Infinity · 비정상 거대값(> 1e6mm)이 없어야 한다.
+   혹시라도 들어오면 그 자리에서 0으로 막고 안내 문구를 붙인다 (화면에 1e18 같은 값이 뜨지 않게). */
+const GEOM_SAFE_MM = 1e6;
+function assertFiniteAnalysis(an){
+  if (!an) return an;
+  const lim = GEOM_SAFE_MM;
+  const badMark = m => !isFinite(m.pos) || Math.abs(m.pos) > lim;
+  const bad = !isFinite(an.total) || Math.abs(an.total) > lim || !isFinite(an.bdSum) || Math.abs(an.bdSum) > lim
+    || !isFinite(an.angleSum) || an.marks.some(badMark) || (an.refs || []).some(r => !isFinite(r.pos) || Math.abs(r.pos) > lim);
+  if (!bad) return an;
+  an.overflow = true;
+  if (!isFinite(an.total) || Math.abs(an.total) > lim) an.total = 0;
+  if (!isFinite(an.bdSum) || Math.abs(an.bdSum) > lim) an.bdSum = 0;
+  if (!isFinite(an.angleSum)) an.angleSum = 0;
+  an.marks.forEach(m => {
+    if (!isFinite(m.pos) || Math.abs(m.pos) > lim) m.pos = 0;
+    if (!isFinite(m.arc)) m.arc = 0;
+    if (m.obsCenter != null && (!isFinite(m.obsCenter) || Math.abs(m.obsCenter) > lim)) m.obsCenter = 0;
+  });
+  (an.refs || []).forEach(r => { if (!isFinite(r.pos) || Math.abs(r.pos) > lim) r.pos = 0; });
+  an.issues = (an.issues || []).concat(['계산값이 정상 범위를 벗어났습니다 — 구간을 확인하세요']);
+  return an;
 }
 
 function angleState(sum){ if (sum >= 270 - 0.001) return 'r'; if (sum >= 180 - 0.001) return 'a'; return 'g'; }
@@ -1079,7 +1210,12 @@ function stickMarksHTML(an){
 }
 
 /* field offset multiplier = 1 / sin θ  (e.g. 30° → 2.0, 45° → 1.414, 22.5° → 2.613) */
-function fieldMult(ang){ return 1 / Math.sin(ang * Math.PI / 180); }
+function fieldMult(ang){
+  const a = Number(ang);
+  if (!isFinite(a) || a <= 0 || a >= 180) return 1;
+  const s = Math.sin(a * Math.PI / 180);
+  return (s > 1e-9) ? 1 / s : 1;
+}
 function fmtMult(m){
   if (Math.abs(m - Math.round(m)) < 1e-9) return m.toFixed(1);
   return String(Math.round(m * 1000) / 1000);
@@ -1132,12 +1268,17 @@ function curDir(){ return dirAfter(state.route, state.startDir); }
 function endsWithCorner(b){ return !!b && (b.type === 'bend90' || b.type === 'offset' || b.type === 'saddle3' || b.type === 'saddle4'); }
 
 /* block description / labels */
+/* v2.4: 4점 새들 실제 깊이/폭 — 기본값 연동이면 그 구간의 보 설정(기본값 또는 개별값)에서 계산 */
+function s4HW(b){
+  if (b && b.type === 'saddle4' && b.beamLinked){ const p = s4Beam(b); return {H: p.H, W: p.W}; }
+  return {H: b ? (Number(b.H) || 0) : 0, W: b ? (Number(b.W) || 0) : 0};
+}
 function blockLabelText(b){
   if (!b) return '';
   if (b.type === 'bend90') return '90°';
   if (b.type === 'offset') return `깊이 ${fmt(b.H)} · ${b.ang}°`;
   if (b.type === 'saddle3') return `깊이 ${fmt(b.H)} · ${b.ang}°/${b.ang*2}°/${b.ang}°`;
-  if (b.type === 'saddle4') return (b.beamLinked && !(b.H > 0.001)) ? `꺾임 없음 · 폭 ${fmt(b.W)}` : `깊이 ${fmt(b.H)} · 폭 ${fmt(b.W)} · ${b.ang}°`;
+  if (b.type === 'saddle4'){ const hw = s4HW(b); return (b.beamLinked && !(hw.H > 0.001)) ? `꺾임 없음 · 폭 ${fmt(hw.W)}` : `깊이 ${fmt(hw.H)} · 폭 ${fmt(hw.W)} · ${b.ang}°`; }
   return '';
 }
 function blockDesc(b){
@@ -1145,7 +1286,7 @@ function blockDesc(b){
   if (b.type === 'bend90') return `90° ${b.turn === 'L' ? '좌' : '우'}`;
   if (b.type === 'offset') return `오프셋(깊이 ${fmt(b.H)}·${b.ang}°·${b.side === 'L' ? '좌' : '우'})`;
   if (b.type === 'saddle3') return `3점 새들(깊이 ${fmt(b.H)}·${b.ang}°/${b.ang*2}°/${b.ang}°)`;
-  if (b.type === 'saddle4') return (b.beamLinked && !(b.H > 0.001)) ? `4점 새들(파이프 그대로 통과·폭 ${fmt(b.W)})` : `4점 새들(깊이 ${fmt(b.H)}·폭 ${fmt(b.W)}·${b.ang}°)`;
+  if (b.type === 'saddle4'){ const hw = s4HW(b); return (b.beamLinked && !(hw.H > 0.001)) ? `4점 새들(파이프 그대로 통과·폭 ${fmt(hw.W)})` : `4점 새들(깊이 ${fmt(hw.H)}·폭 ${fmt(hw.W)}·${b.ang}°)`; }
   return b.type;
 }
 function blockIssues(blocks){
@@ -1153,9 +1294,11 @@ function blockIssues(blocks){
   for (const b of blocks){
     if (b.type === 'straight' && !(b.len > 0)) out.push('일자 구간 길이를 입력하세요');
     const autoS4 = (b.type === 'saddle4' && b.beamLinked);
+    const hw = b.type === 'saddle4' ? s4HW(b) : null;
     if ((b.type === 'offset' || b.type === 'saddle3' || b.type === 'saddle4') && !(b.H > 0) && !autoS4) out.push('깊이(mm)를 입력하세요');
-    if (b.type === 'saddle4' && !(b.W > 0)) out.push('4점 새들 폭(mm)을 입력하세요');
+    if (b.type === 'saddle4' && !(hw.W > 0)) out.push('4점 새들 폭(mm)을 입력하세요');
     if ((b.type === 'offset' || b.type === 'saddle3' || b.type === 'saddle4') && !(b.ang > 0 && b.ang <= 90)) out.push('각도는 5~90° 사이여야 합니다');
+    if (b.type === 'saddle3' && 2 * b.ang >= 180) out.push('3점 새들 가운데 굽힘 각도가 180° 이상입니다 — 각도를 줄이세요');
   }
   return out;
 }
@@ -1201,7 +1344,8 @@ function estLabelUnits(str, fs){
   return w;
 }
 
-/* Bent-shape schematic diagram (result diagram / quick diagram). viewBox 360 wide. */
+/* Bent-shape schematic diagram (result diagram / quick diagram). viewBox 360 wide.
+   v2.4: 모든 라벨을 충돌 검사(occ)로 배치 — 4점 새들 2개가 붙어도 라벨 겹침 0. 보 크기는 보마다 제 크기로. */
 function shapeSVG(chain, an, ctx){
   const pts = chain.pts;
   if (!pts || pts.length < 2) return '<div class="empty">경로가 없습니다 — 아래 버튼으로 구간을 놓으세요</div>';
@@ -1210,132 +1354,184 @@ function shapeSVG(chain, an, ctx){
   pts.forEach(p => { minX=Math.min(minX,p.x); minY=Math.min(minY,p.y); maxX=Math.max(maxX,p.x); maxY=Math.max(maxY,p.y); });
   if (fr){
     minX = Math.min(minX, fr.bx0); maxX = Math.max(maxX, fr.bx1);
-    minY = Math.min(minY, fr.ceilingY - (fr.bx1 - fr.bx0) * 0.05);
+    minY = Math.min(minY, fr.ceilingY - (fr.bx1 - fr.bx0) * 0.08);
     maxY = Math.max(maxY, fr.wallBottomY);
   }
-  const W = 360, padX = 44, padT = 40, padB = fr ? 64 : 68;
+  const W = 360, padX = 44, padT = fr ? 64 : 42, padB = fr ? 70 : 72;
   const spanX = Math.max(maxX - minX, 1), spanY = Math.max(maxY - minY, 1);
   const availW = W - padX * 2;
-  let scale = Math.min(availW / spanX, 138 / spanY, 0.9);
+  let scale = Math.min(availW / spanX, 190 / spanY, 0.9);
   if (!(scale > 0)) scale = 0.1;
   const usedW = spanX * scale, usedH = spanY * scale;
   const offX = padX + (availW - usedW) / 2;
-  const H = Math.max(70, Math.ceil(usedH + padT + padB));
+  const H0 = Math.max(70, Math.ceil(usedH + padT + padB));
   const X = x => offX + (x - minX) * scale;
   const Y = y => padT + (y - minY) * scale;
-  let s = `<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="배관 모양 도식">`;
+  const fsz = state.fontBig ? 1.18 : 1;
+  let body = '';
 
   // v2.2: 천장(파란 점선) + 좌우 벽체 — 천장 줄에서 보가 내려오고 파이프는 이격만큼 아래로 지난다
   if (fr){
     const fx0 = X(fr.bx0), fx1 = X(fr.bx1), fy = Y(fr.ceilingY), fb = Y(fr.wallBottomY);
     const fw = 1.7, fdash = '5 3.5';
-    s += `<g class="building-frame">`;
-    s += `<line x1="${fx0.toFixed(1)}" y1="${fy.toFixed(1)}" x2="${fx0.toFixed(1)}" y2="${fb.toFixed(1)}" stroke="#2563EB" stroke-width="${fw}" stroke-dasharray="${fdash}"/>`;
-    s += `<line x1="${fx1.toFixed(1)}" y1="${fy.toFixed(1)}" x2="${fx1.toFixed(1)}" y2="${fb.toFixed(1)}" stroke="#2563EB" stroke-width="${fw}" stroke-dasharray="${fdash}"/>`;
-    s += `<line x1="${fx0.toFixed(1)}" y1="${fy.toFixed(1)}" x2="${fx1.toFixed(1)}" y2="${fy.toFixed(1)}" stroke="#2563EB" stroke-width="${fw}" stroke-dasharray="${fdash}"/>`;
-    s += `<text x="${(fx0 + 2).toFixed(1)}" y="${(fy - 5).toFixed(1)}" class="rtxt blue">천장</text>`;
-    s += `</g>`;
+    body += `<g class="building-frame">`;
+    body += `<line x1="${fx0.toFixed(1)}" y1="${fy.toFixed(1)}" x2="${fx0.toFixed(1)}" y2="${fb.toFixed(1)}" stroke="#2563EB" stroke-width="${fw}" stroke-dasharray="${fdash}"/>`;
+    body += `<line x1="${fx1.toFixed(1)}" y1="${fy.toFixed(1)}" x2="${fx1.toFixed(1)}" y2="${fb.toFixed(1)}" stroke="#2563EB" stroke-width="${fw}" stroke-dasharray="${fdash}"/>`;
+    body += `<line x1="${fx0.toFixed(1)}" y1="${fy.toFixed(1)}" x2="${fx1.toFixed(1)}" y2="${fy.toFixed(1)}" stroke="#2563EB" stroke-width="${fw}" stroke-dasharray="${fdash}"/>`;
+    body += `</g>`;
   }
 
-  // obstacles (beam / pipe being crossed)
+  // obstacles (beam / pipe being crossed) — v2.4: 보 라벨은 여기서 그리지 않고 아래 라벨 단계에서 보마다 겹침 없이
+  const obsTexts = [];
   chain.obstacles.forEach(o => {
     const p = o.pts.map(q => X(q.x).toFixed(1) + ',' + Y(q.y).toFixed(1)).join(' ');
-    s += `<polygon points="${p}" fill="#E6EBF1" stroke="#BCC5D0" stroke-width="1.4" stroke-linejoin="round"/>`;
+    body += `<polygon points="${p}" fill="#E6EBF1" stroke="#BCC5D0" stroke-width="1.4" stroke-linejoin="round"/>`;
     let qx = 0, qy = 0; o.pts.forEach(q => { qx += X(q.x); qy += Y(q.y); });
     qx /= o.pts.length; qy /= o.pts.length;
-    s += `<text x="${qx.toFixed(1)}" y="${(qy + 5).toFixed(1)}" text-anchor="middle" class="obslbl">보</text>`;
-    if (o.kind === 'beam' && fr){
-      const bx = (X(o.x0) + X(o.x1)) / 2;
-      s += `<text x="${bx.toFixed(1)}" y="${(Y(fr.ceilingY) - 5).toFixed(1)}" text-anchor="middle" class="rtxt blue">보 ${fmt0(fr.beamHeight)}×${fmt0(fr.beamWidth)}</text>`;
-    }
+    body += `<text x="${qx.toFixed(1)}" y="${(qy + 5).toFixed(1)}" text-anchor="middle" class="obslbl">보</text>`;
+    obsTexts.push({x: qx, y: qy + 5});
   });
   // pipe
   const pl = pts.map(p => X(p.x).toFixed(1) + ',' + Y(p.y).toFixed(1)).join(' ');
-  s += `<polyline points="${pl}" fill="none" stroke="#111214" stroke-width="6.5" stroke-linejoin="round" stroke-linecap="round"/>`;
+  body += `<polyline points="${pl}" fill="none" stroke="#111214" stroke-width="6.5" stroke-linejoin="round" stroke-linecap="round"/>`;
   // elbow markers in fit mode
   if (ctx.mode === 'fit'){
     for (let i = 1; i < pts.length - 1; i++){
-      if (chain.corners[i] > 0.001) s += `<circle cx="${X(pts[i].x).toFixed(1)}" cy="${Y(pts[i].y).toFixed(1)}" r="4.6" fill="#fff" stroke="#111214" stroke-width="2.4"/>`;
+      if (chain.corners[i] > 0.001) body += `<circle cx="${X(pts[i].x).toFixed(1)}" cy="${Y(pts[i].y).toFixed(1)}" r="4.6" fill="#fff" stroke="#111214" stroke-width="2.4"/>`;
     }
   }
-  // v2.3: A끝/B끝 좌표 (라벨 자리 판단에 먼저 필요)
-  const aEnd = pts[0], bEndP = pts[pts.length - 1];
-  const ax0 = X(aEnd.x), ay0 = Y(aEnd.y), bx0e = X(bEndP.x), by0e = Y(bEndP.y);
-  // labels per block
-  chain.spans.forEach(sp => {
-    if (sp.type === 'stub') return;
-    const b = sp.block;
-    const nd = sp.nodes;
-    if (sp.type === 'straight'){
-      const p0 = pts[nd[0]], p1 = pts[nd[1]];
-      const mx = (X(p0.x) + X(p1.x)) / 2, my = (Y(p0.y) + Y(p1.y)) / 2;
-      const horiz = Math.abs(p1.x - p0.x) >= Math.abs(p1.y - p0.y);
-      let tx, ty, anchor;
-      if (horiz){ tx = mx; ty = my + (fr ? 22 : -12); anchor = 'middle'; }
-      else {
-        const lwV = estLabelUnits(fmt(b.len), 17 * (state.fontBig ? 1.18 : 1));
-        if (mx + 13 + lwV > W - 4){ tx = mx - 13; anchor = 'end'; }
-        else { tx = mx + 13; anchor = 'start'; }
-        ty = my + 6;
-      }
-      s += `<text x="${tx.toFixed(1)}" y="${ty.toFixed(1)}" text-anchor="${anchor}" class="lbl big">${fmt(b.len)}</text>`;
-    } else {
-      let bx0=1e9, by0=1e9, bx1=-1e9, by1=-1e9;
-      nd.forEach(i => { const q = pts[i]; bx0=Math.min(bx0,X(q.x)); bx1=Math.max(bx1,X(q.x)); by0=Math.min(by0,Y(q.y)); by1=Math.max(by1,Y(q.y)); });
-      const yStart = Y(pts[nd[0]].y), yEnd = Y(pts[nd[nd.length - 1]].y);
-      const below = by1 > Math.max(yStart, yEnd) + 1;
-      const flatBeam = (b.type === 'saddle4' && b.beamLinked && !(b.H > 0.001));
-      // v2.3: 도식 라벨이 관 길이 숫자(관 위/아래 줄)·A끝/B끝과 겹치지 않도록 빈 줄에 따로 놓는다
-      const labelTxt = blockLabelText(b);
-      const lw = estLabelUnits(labelTxt, 16 * (state.fontBig ? 1.18 : 1));
-      let tx = (bx0 + bx1) / 2, ty, anchor = 'middle';
-      if (b.type === 'bend90'){
-        ty = by0 - 9;
-      } else if (below){
-        ty = by1 + 32;                                   // v2.3: U 바닥 스트로크·보 상자 아래로 또렷하게
-        if (flatBeam) ty = by1 + 40;
-        else if (fr) ty = Math.max(ty, Y(0) + 66);      // 관 길이(+22) → A끝/B끝(+42) 아래 줄에 새들 치수
-      } else {
-        // 위로 솟은 모양(오프셋·3점 새들): 관 아래 빈 줄(+22)에 놓되 A끝/B끝 글자와 겹치면 위쪽 빈 줄로
-        const lowY = Math.max(yStart, yEnd) + 22;
-        const cx = (bx0 + bx1) / 2;
-        const endRowY = Math.min(ay0 + 18, by0e + 18);
-        const aHit = (cx - lw / 2 < ax0 + 44) && (cx + lw / 2 > ax0 - 2);
-        const bHit = (cx + lw / 2 > bx0e - 46) && (cx - lw / 2 < bx0e + 4);
-        const nearEndRow = Math.abs(lowY - endRowY) < 24;
-        if (nearEndRow && (aHit || bHit)){
-          ty = lowY + 22;       // A끝/B끝 줄(+18) 아래에 한 줄 더 내려서
-        } else {
-          ty = lowY;
-        }
-      }
-      if (anchor === 'middle'){
-        if (tx - lw / 2 < 4){ tx = Math.max(4, bx0); anchor = 'start'; }
-        else if (tx + lw / 2 > W - 4){ tx = Math.min(W - 4, bx1); anchor = 'end'; }
-      }
-      s += `<text x="${tx.toFixed(1)}" y="${Math.max(19, ty).toFixed(1)}" text-anchor="${anchor}" class="lbl">${esc(labelTxt)}</text>`;
+
+  // ===== v2.4: 겹침 없는 라벨 배치 (예약 상자 occ) =====
+  // v2.4: 관이 화면을 가로·세로로 꺾여 내려가도(길 찾기 경로) 도식이 너무 납작해지지 않게 도식 영역 최소 높이 확보
+  const drawHmin = 110;
+  const occ = [];
+  const tW = (t, fs) => estLabelUnits(t, fs) * 1.12;   // v2.4: 실제 글꼴 폭이 어림값보다 조금 커도 겹치지 않게 12% 여유
+  const mkBox = (t, fs, x, y, anchor) => {
+    const w = tW(t, fs);
+    const bx0 = anchor === 'middle' ? x - w / 2 : anchor === 'end' ? x - w : x;
+    return {x0: bx0, y0: y - fs * 0.86, x1: bx0 + w, y1: y + fs * 0.26};
+  };
+  const hit = (bx, pad) => occ.some(o => bx.x0 < o.x1 + pad && bx.x1 > o.x0 - pad && bx.y0 < o.y1 + pad && bx.y1 > o.y0 - pad);
+  const inside = (t, fs, x, anchor) => {
+    const w = tW(t, fs);
+    if (anchor === 'middle'){
+      if (x - w / 2 < 3){ x = Math.max(3, Math.min(x - w / 2, W - 3 - w)); anchor = 'start'; }
+      else if (x + w / 2 > W - 3){ x = Math.min(W - 3, Math.max(x + w / 2, 3 + w)); anchor = 'end'; }
+    } else if (anchor === 'start'){ x = Math.max(3, Math.min(x, W - 3 - w)); }
+    else { x = Math.max(3 + w, Math.min(x, W - 3)); }
+    return {x, anchor};
+  };
+  let maxTy = 0;
+  const emit = (txt, fs, x, y, anchor, cls, extra) => {
+    occ.push(mkBox(txt, fs, x, y, anchor));
+    maxTy = Math.max(maxTy, y + fs * 0.3);
+    body += `<text x="${x.toFixed(1)}" y="${Math.max(15, y).toFixed(1)}" text-anchor="${anchor}" class="${cls}"${extra || ''}>${esc(txt)}</text>`;
+  };
+  const tryPlace = (txt, fs, cx, ys, anchorPref, cls, extra) => {
+    let pick = null;
+    const minY = fs * 0.9 + 2;   // v2.4: 화면 위로 밀려나 emit이 15로 잘라 겹치는 자리는 버린다
+    for (const y of ys){
+      if (y < minY) continue;
+      const f = inside(txt, fs, cx, anchorPref || 'middle');
+      const bx = mkBox(txt, fs, f.x, y, f.anchor);
+      if (!hit(bx, 2)){ pick = {x: f.x, y, anchor: f.anchor}; break; }
     }
-  });
-  // A / B end markers
+    if (!pick){
+      const okYs = ys.filter(y => y >= minY);
+      const y = okYs.length ? okYs[okYs.length - 1] : minY;
+      const f = inside(txt, fs, cx, anchorPref || 'middle'); pick = {x: f.x, y, anchor: f.anchor};
+    }
+    emit(txt, fs, pick.x, pick.y, pick.anchor, cls, extra);
+    return pick;
+  };
+
+  // 장애물 안 '보' 글자도 예약 상자로 (다른 라벨이 덮지 않게)
+  obsTexts.forEach(t => occ.push(mkBox('보', 14 * fsz, t.x, t.y, 'middle')));
+  // 1) 천장 (천장선 왼쪽 위)
+  if (fr) emit('천장', 16 * fsz, X(fr.bx0) + 2, Y(fr.ceilingY) - 6, 'start', 'rtxt blue');
+  // 2) 보 크기 — 보마다 제 크기 (겹치면 위 줄로)
+  if (fr){
+    chain.obstacles.filter(o => o.kind === 'beam').forEach(o => {
+      const bxc = (X(o.x0) + X(o.x1)) / 2;
+      const txt = `보 ${fmt0(o.beamHeight)}×${fmt0(o.beamWidth)}`;
+      const fy = Y(o.y0);
+      tryPlace(txt, 16 * fsz, bxc, [fy - 6, fy - 24, fy - 42], 'middle', 'rtxt blue');
+    });
+  }
+  // 3) A / B 끝 (고정 자리 — 라벨들이 이 상자를 피해 간다)
   const a = pts[0], bEnd = pts[pts.length - 1];
   const ax = X(a.x), ay = Y(a.y), bx = X(bEnd.x), by = Y(bEnd.y);
-  s += `<circle cx="${ax.toFixed(1)}" cy="${ay.toFixed(1)}" r="6" fill="#C9281C" stroke="#fff" stroke-width="2"/>`;
-  s += `<circle cx="${bx.toFixed(1)}" cy="${by.toFixed(1)}" r="6" fill="#1D4ED8" stroke="#fff" stroke-width="2"/>`;
-  const aAnchor = ax < 50 ? 'start' : 'end';
-  const bAnchor = bx > W - 50 ? 'end' : 'start';
+  body += `<circle cx="${ax.toFixed(1)}" cy="${ay.toFixed(1)}" r="6" fill="#C9281C" stroke="#fff" stroke-width="2"/>`;
+  body += `<circle cx="${bx.toFixed(1)}" cy="${by.toFixed(1)}" r="6" fill="#1D4ED8" stroke="#fff" stroke-width="2"/>`;
   if (fr){
-    // 천장이 파이프 바로 위에 있어 A끝·B끝은 점 아래에 가운데 정렬로
-    s += `<text x="${(ax + 4).toFixed(1)}" y="${(ay + 42).toFixed(1)}" text-anchor="middle" class="lbl end" fill="#C9281C">A끝</text>`;
-    s += `<text x="${(bx - 4).toFixed(1)}" y="${(by + 42).toFixed(1)}" text-anchor="middle" class="lbl end" fill="#1D4ED8">B끝</text>`;
+    tryPlace('A끝', 15 * fsz, ax + 4, [ay + 42, ay + 60, ay + 24], 'middle', 'lbl end', ' fill="#C9281C"');
+    tryPlace('B끝', 15 * fsz, bx - 4, [by + 42, by + 60, by + 24], 'middle', 'lbl end', ' fill="#1D4ED8"');
   } else {
-    s += `<text x="${(aAnchor === 'end' ? ax - 10 : ax + 10).toFixed(1)}" y="${(ay + 18).toFixed(1)}" text-anchor="${aAnchor}" class="lbl end" fill="#C9281C">A끝</text>`;
-    s += `<text x="${(bAnchor === 'end' ? bx - 10 : bx + 10).toFixed(1)}" y="${(by + 18).toFixed(1)}" text-anchor="${bAnchor}" class="lbl end" fill="#1D4ED8">B끝</text>`;
+    const aAnchor = ax < 50 ? 'start' : 'end';
+    const bAnchor = bx > W - 50 ? 'end' : 'start';
+    tryPlace('A끝', 15 * fsz, aAnchor === 'end' ? ax - 10 : ax + 10, [ay + 18, ay + 36, ay], aAnchor, 'lbl end', ' fill="#C9281C"');
+    tryPlace('B끝', 15 * fsz, bAnchor === 'end' ? bx - 10 : bx + 10, [by + 18, by + 36, by], bAnchor, 'lbl end', ' fill="#1D4ED8"');
   }
-  s += '</svg>';
-  return s;
+
+  // 4) 일자 구간 길이 — 관 옆 빈 줄, 겹치면 다른 줄로
+  chain.spans.forEach(sp => {
+    if (sp.type !== 'straight') return;
+    const b = sp.block, nd = sp.nodes;
+    const p0 = pts[nd[0]], p1 = pts[nd[1]];
+    const mx = (X(p0.x) + X(p1.x)) / 2, my = (Y(p0.y) + Y(p1.y)) / 2;
+    const horiz = Math.abs(p1.x - p0.x) >= Math.abs(p1.y - p0.y);
+    const stS = 24 * fsz;   // v2.4: 줄 간격은 글자 높이(17×1.12) + 여유보다 크게 — 바로 윗줄과 닿지 않게
+    if (horiz){
+      const pref = my + (fr ? 24 : -12);
+      const ysL = [pref];
+      for (let k = 1; k <= 10; k++){ ysL.push(pref + k * stS); ysL.push(pref - k * stS); }
+      tryPlace(fmt(b.len), 17 * fsz, mx, ysL, 'middle', 'lbl big');
+    } else {
+      const txt = fmt(b.len);
+      const w = tW(txt, 17 * fsz);
+      const rightX = mx + 13, leftX = mx - 13;
+      const rightOk = (rightX + w <= W - 4);
+      const order = rightOk ? [['start', rightX], ['end', leftX]] : [['end', leftX], ['start', rightX]];
+      let done = false;
+      const dyL = [6];
+      for (let k = 1; k <= 4; k++){ dyL.push(6 - k * stS); dyL.push(6 + k * stS); }
+      for (const pair of order){
+        for (const dy of dyL){
+          const f = inside(txt, 17 * fsz, pair[1], pair[0]);
+          const bx2 = mkBox(txt, 17 * fsz, f.x, my + dy, f.anchor);
+          if (!hit(bx2, 2)){ emit(txt, 17 * fsz, f.x, my + dy, f.anchor, 'lbl big'); done = true; break; }
+        }
+        if (done) break;
+      }
+      if (!done){ const f = inside(txt, 17 * fsz, rightX, 'start'); emit(txt, 17 * fsz, f.x, my + 6, f.anchor, 'lbl big'); }
+    }
+  });
+
+  // 5) 굽힘·오프셋·새들 라벨 — 자리 없으면 위/아래 줄로 밀어 겹침 0
+  chain.spans.forEach(sp => {
+    if (sp.type === 'stub' || sp.type === 'straight') return;
+    const b = sp.block, nd = sp.nodes;
+    let bx0 = 1e9, by0 = 1e9, bx1 = -1e9, by1 = -1e9;
+    nd.forEach(i => { const q = pts[i]; bx0 = Math.min(bx0, X(q.x)); bx1 = Math.max(bx1, X(q.x)); by0 = Math.min(by0, Y(q.y)); by1 = Math.max(by1, Y(q.y)); });
+    const yStart = Y(pts[nd[0]].y), yEnd = Y(pts[nd[nd.length - 1]].y);
+    const below = by1 > Math.max(yStart, yEnd) + 1;
+    const labelTxt = blockLabelText(b);
+    const cx = (bx0 + bx1) / 2;
+    const st = 22 * fsz;
+    const rowsOf = (start, n, dir) => { const a = []; for (let k = 0; k < n; k++) a.push(start + dir * k * st); return a; };
+    let ys;
+    if (b.type === 'bend90') ys = [...rowsOf(by0 - 11, 10, -1), ...rowsOf(by0 + 26, 14, 1)];
+    else if (below) ys = [...rowsOf(by1 + 30, 16, 1), ...rowsOf(by0 - 12, 10, -1)];
+    else ys = [...rowsOf(by0 - 12, 10, -1), ...rowsOf(by1 + 26, 16, 1), ...rowsOf(by0 - 12 - 10 * st, 4, -1)];
+    tryPlace(labelTxt, 16 * fsz, cx, ys, 'middle', 'lbl');
+  });
+
+  const Hf = Math.max(H0, Math.ceil(maxTy + 10));
+  return `<svg viewBox="0 0 ${W} ${Hf}" role="img" aria-label="배관 모양 도식">` + body + '</svg>';
 }
 
-/* Straight-pipe marking ruler (cumulative mm from A end) */
+/* Straight-pipe marking ruler (cumulative mm from A end)
+   v2.4: 마크 라벨을 글자 실제 폭 기준 상자로 만들어 겹치면 층을 내린다 (마크 8~9개도 겹침 0) */
 function rulerSVG(an){
   const total = Math.max(an.total, 1);
   const W = 360, x0 = 30, x1 = 330;
@@ -1344,34 +1540,52 @@ function rulerSVG(an){
   const refs = an.refs || [];
   const splices = spliceList(an.total, state.stick);
   const badSplices = spliceOverlaps(an, state.stick);
+  const fsz = state.fontBig ? 1.18 : 1;
   const xAt = p => x0 + clamp(p / total, 0, 1) * (x1 - x0);
-  const placed = [];
-  let levels = 0;
+  const placeIn = (boxes, txt, fs, px, pad) => {
+    const w = estLabelUnits(txt, fs) * 1.15;   // v2.4: 실제 글꼴 폭 여유 포함
+    let anchor = 'middle', x = px;
+    let bx0 = px - w / 2, bx1 = px + w / 2;
+    if (bx0 < 2){ anchor = 'start'; x = clamp(px - 2, 2, Math.max(2, W - 2 - w)); bx0 = x; bx1 = x + w; }
+    else if (bx1 > W - 2){ anchor = 'end'; x = clamp(px + 2, 2 + w, W - 2); bx1 = x; bx0 = x - w; }
+    let lv = 0;
+    while (boxes.some(b => b.lv === lv && bx0 < b.x1 + pad && bx1 > b.x0 - pad)) lv++;
+    boxes.push({lv, x0: bx0, x1: bx1});
+    return {x, anchor, lv};
+  };
+
+  const markBoxes = [];
   const items = marks.map((m, mi) => {
     const px = xAt(m.pos);
-    let lv = 0;
-    while (placed.some(p => p.lv === lv && Math.abs(p.x - px) < 80)) lv++;
-    placed.push({x: px, lv});
-    levels = Math.max(levels, lv + 1);
-    return {px, lv, pos: m.pos, label: m.label || circ(mi + 1)};
+    const label = m.label || circ(mi + 1);
+    const txt = `${label} ${fmt(m.pos)}`;
+    const g = placeIn(markBoxes, txt, 16 * fsz, px, 3);
+    return {px, pos: m.pos, label, txt, x: g.x, anchor: g.anchor, lv: g.lv};
   });
-  const markRows = Math.max(1, levels);
+  const markRows = Math.max(1, markBoxes.reduce((mx, b) => Math.max(mx, b.lv + 1), 0));
   let yNext = 70 + markRows * 22;
-  const refY = refs.length ? yNext : 0;
-  if (refs.length) yNext += 22;
-  // v2.1: 정척 이음매 라벨 (겹치면 다음 줄)
-  const sPlaced = []; let sLevels = 0;
-  const sItems = splices.map(p => {
-    const px = xAt(p);
-    let lv = 0;
-    while (sPlaced.some(q => q.lv === lv && Math.abs(q.x - px) < 104)) lv++;
-    sPlaced.push({x: px, lv});
-    sLevels = Math.max(sLevels, lv + 1);
-    return {px, lv, pos: p, bad: badSplices.indexOf(p) >= 0};
+
+  const refBoxes = [];
+  const refItems = refs.map(r => {
+    const txt = `${r.label} ${fmt(r.pos)} (참고)`;
+    const g = placeIn(refBoxes, txt, 14 * fsz, xAt(r.pos), 6);
+    return {txt, x: g.x, anchor: g.anchor, lv: g.lv};
   });
-  const spliceY = sItems.length ? yNext : 0;
-  const lastY = Math.max(70 + (markRows - 1) * 22, refs.length ? refY : 0, sItems.length ? spliceY + (sLevels - 1) * 20 : 0);
-  const H = Math.max(72 + markRows * 22, lastY + 16);
+  const refRows = refBoxes.reduce((mx, b) => Math.max(mx, b.lv + 1), 0);
+  const refY = refRows ? yNext : 0;
+  if (refRows) yNext += refRows * 22;
+
+  const spliceBoxes = [];
+  const sItems = splices.map(p => {
+    const txt = `이음 ${fmt(p)}`;
+    const g = placeIn(spliceBoxes, txt, 14 * fsz, xAt(p), 4);
+    return {px: xAt(p), pos: p, bad: badSplices.indexOf(p) >= 0, txt, x: g.x, anchor: g.anchor, lv: g.lv};
+  });
+  const spliceRows = spliceBoxes.reduce((mx, b) => Math.max(mx, b.lv + 1), 0);
+  const spliceY = spliceRows ? yNext : 0;
+  if (spliceRows) yNext += spliceRows * 20;
+  const H = Math.max(72, Math.ceil(yNext + 6));
+
   let s = `<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="곧은 관 마킹 줄자">`;
   s += `<text x="${x0}" y="19" text-anchor="start" class="rtxt end" fill="#C9281C">A끝 0</text>`;
   s += `<text x="${x1}" y="19" text-anchor="end" class="rtxt end" fill="#1D4ED8">B끝 ${fmt(an.total)}</text>`;
@@ -1395,23 +1609,217 @@ function rulerSVG(an){
   items.forEach(it => {
     s += `<line x1="${it.px.toFixed(1)}" y1="${yBar - 12}" x2="${it.px.toFixed(1)}" y2="${yBar + 12}" stroke="#E2570C" stroke-width="2.4"/>`;
     s += `<circle cx="${it.px.toFixed(1)}" cy="${yBar}" r="3.4" fill="#fff" stroke="#E2570C" stroke-width="2"/>`;
-    const ty = 70 + it.lv * 22;
-    let anchor = 'middle', tx = it.px;
-    if (it.px < 58){ anchor = 'start'; tx = Math.max(2, it.px - 2); }
-    if (it.px > W - 58){ anchor = 'end'; tx = Math.min(W - 2, it.px + 2); }
-    s += `<text x="${tx.toFixed(1)}" y="${ty}" text-anchor="${anchor}" class="rtxt" fill="#111214">${it.label} ${fmt(it.pos)}</text>`;
+    s += `<text x="${it.x.toFixed(1)}" y="${70 + it.lv * 22}" text-anchor="${it.anchor}" class="rtxt" fill="#111214">${esc(it.txt)}</text>`;
   });
   if (!marks.length) s += `<text x="${W/2}" y="76" text-anchor="middle" class="rtxt note">굽힘 마크 없음 — 일자 구간만 있습니다</text>`;
-  refs.forEach(r => {
-    const tx = Math.max(86, Math.min(W - 86, xAt(r.pos)));
-    s += `<text x="${tx.toFixed(1)}" y="${refY}" text-anchor="middle" class="rtxt ref">${esc(r.label)} ${fmt(r.pos)} (참고)</text>`;
+  refItems.forEach(r => {
+    s += `<text x="${r.x.toFixed(1)}" y="${refY + r.lv * 22}" text-anchor="${r.anchor}" class="rtxt ref">${esc(r.txt)}</text>`;
   });
   sItems.forEach(it => {
-    const tx = Math.max(42, Math.min(W - 42, it.px));
-    s += `<text x="${tx.toFixed(1)}" y="${spliceY + it.lv * 20}" text-anchor="middle" class="rtxt splice${it.bad ? ' bad' : ''}">이음 ${fmt(it.pos)}</text>`;
+    s += `<text x="${it.x.toFixed(1)}" y="${spliceY + it.lv * 20}" text-anchor="${it.anchor}" class="rtxt splice${it.bad ? ' bad' : ''}">${esc(it.txt)}</text>`;
   });
   s += '</svg>';
   return s;
+}
+
+/* v2.4: 선택 구간 확대 도식 — 모눈에서 고른 구간 하나만 크게 그린다.
+   위쪽에 그 구간의 배관·보 모양, 그 아래에 치수·보·각도·여유·마크 숫자를 큰 글씨 줄(chip)로 —
+   한 줄에 다 못 들어가면 줄을 바꿔 겹침 0. */
+function blockZoomSVG(chain, an, ctx, bi){
+  const b = state.route[bi];
+  if (!b) return '';
+  const pts = chain.pts;
+  const sp = chain.spans.find(x => x.type !== 'stub' && x.bi === bi);
+  if (!sp) return '<div class="empty">이 구간의 도식을 그릴 수 없어요</div>';
+  const stub = chain.spans.find(x => x.type === 'stub' && x.forBi === bi);
+  const obs = chain.obstacles.filter(o => o.bi === bi);
+  let zpts, markNodeIds;
+  if (b.type === 'bend90'){
+    const idx = sp.nodes[0];
+    const c = pts[idx] || {x:0, y:0};
+    const pin = pts[idx - 1] || {x: c.x - 100, y: c.y};
+    const pout = pts[idx + 1] || {x: c.x, y: c.y + 100};
+    let dxI = c.x - pin.x, dyI = c.y - pin.y; const lI = Math.hypot(dxI, dyI) || 1; dxI /= lI; dyI /= lI;
+    let dxO = pout.x - c.x, dyO = pout.y - c.y; const lO = Math.hypot(dxO, dyO) || 1; dxO /= lO; dyO /= lO;
+    const arm = 100;
+    zpts = [{x: c.x - dxI * arm, y: c.y - dyI * arm}, {x: c.x, y: c.y}, {x: c.x + dxO * arm, y: c.y + dyO * arm}];
+    markNodeIds = [idx];
+  } else {
+    markNodeIds = sp.nodes.slice();
+    zpts = sp.nodes.map(i => pts[i]);
+    if (stub) zpts.push(pts[stub.nodes[1]]);
+  }
+  let minX = 1e9, minY = 1e9, maxX = -1e9, maxY = -1e9;
+  const addP = (x, y) => { minX = Math.min(minX, x); maxX = Math.max(maxX, x); minY = Math.min(minY, y); maxY = Math.max(maxY, y); };
+  zpts.forEach(p => addP(p.x, p.y));
+  obs.forEach(o => o.pts.forEach(p => addP(p.x, p.y)));
+  const W = 360, padX = 34, drawTop = 26, drawH = 128;
+  const spanX = Math.max(maxX - minX, 1), spanY = Math.max(maxY - minY, 1);
+  const availW = W - padX * 2;
+  /* v2.4: 폭에 맞춘 배율을 기준으로, 납작한 모양(보 높이 << 폭)도 알아볼 수 있게 세로만 최대 2.5배까지 늘려 그린다
+     (그림 비율 아님 — 치수 숫자는 아래 큰 글씨 줄에 그대로) */
+  let sX = availW / spanX;
+  if (!(sX > 0) || !isFinite(sX)) sX = 0.1;
+  let sY = Math.min(drawH / spanY, sX * 2.5);
+  if (!(sY > 0) || !isFinite(sY)) sY = sX;
+  const usedW = spanX * sX, usedH = spanY * sY;
+  const offX = padX + (availW - usedW) / 2;
+  const offY = drawTop + (drawH - usedH) / 2;
+  const X = x => offX + (x - minX) * sX;
+  const Y = y => offY + (y - minY) * sY;
+  const fsz = state.fontBig ? 1.18 : 1;
+  let body = '';
+
+  // 이 구간의 장애물(보)
+  const obsTextBoxes = [];
+  obs.forEach(o => {
+    const p = o.pts.map(q => X(q.x).toFixed(1) + ',' + Y(q.y).toFixed(1)).join(' ');
+    body += `<polygon points="${p}" fill="#E6EBF1" stroke="#BCC5D0" stroke-width="1.6" stroke-linejoin="round"/>`;
+    if (o.kind === 'beam'){
+      let qx = 0, qy = 0; o.pts.forEach(q => { qx += X(q.x); qy += Y(q.y); });
+      qx /= o.pts.length; qy /= o.pts.length;
+      body += `<text x="${qx.toFixed(1)}" y="${(qy + 5).toFixed(1)}" text-anchor="middle" class="obslbl">보</text>`;
+      obsTextBoxes.push({x: qx, y: qy + 5});
+    }
+  });
+  // 이 구간의 배관
+  const pl = zpts.map(p => X(p.x).toFixed(1) + ',' + Y(p.y).toFixed(1)).join(' ');
+  body += `<polyline points="${pl}" fill="none" stroke="#111214" stroke-width="7" stroke-linejoin="round" stroke-linecap="round"/>`;
+  // 엘보 표시 (부속 모드)
+  if (ctx.mode === 'fit' && b.type !== 'bend90'){
+    for (let k = 1; k < sp.nodes.length - 1; k++){
+      if (chain.corners[sp.nodes[k]] > 0.001){
+        const q = pts[sp.nodes[k]];
+        body += `<circle cx="${X(q.x).toFixed(1)}" cy="${Y(q.y).toFixed(1)}" r="4.8" fill="#fff" stroke="#111214" stroke-width="2.4"/>`;
+      }
+    }
+  }
+  // A끝 / B끝 (이 구간이 경로의 처음/끝이면)
+  const firstNode = sp.nodes[0], lastNode = (stub ? stub.nodes[1] : sp.nodes[sp.nodes.length - 1]);
+  const isFirst = (firstNode === 0), isLast = (lastNode === pts.length - 1);
+  if (isFirst){ body += `<circle cx="${X(pts[0].x).toFixed(1)}" cy="${Y(pts[0].y).toFixed(1)}" r="6.5" fill="#C9281C" stroke="#fff" stroke-width="2"/>`; }
+  if (isLast){ body += `<circle cx="${X(pts[pts.length-1].x).toFixed(1)}" cy="${Y(pts[pts.length-1].y).toFixed(1)}" r="6.5" fill="#1D4ED8" stroke="#fff" stroke-width="2"/>`; }
+
+  // 마크 번호 — 점 옆에, 서로 겹치면 자리를 옮긴다
+  const myMarks = (an.marks || []).filter(m => markNodeIds.indexOf(m.node) >= 0);
+  const cxm = zpts.reduce((sm, p) => sm + X(p.x), 0) / zpts.length;
+  const cym = zpts.reduce((sm, p) => sm + Y(p.y), 0) / zpts.length;
+  const boxes = [];
+  obsTextBoxes.forEach(t => {
+    const fsO = 14 * fsz, wO = estLabelUnits('보', fsO) * 1.15;
+    boxes.push({x0: t.x - wO / 2, y0: t.y - fsO * 0.86, x1: t.x + wO / 2, y1: t.y + fsO * 0.26});
+  });
+  const putMark = (txt, x, y, cls, fill) => {
+    const fs = 20 * fsz;
+    const w = estLabelUnits(txt, fs);
+    const bx0 = x - w / 2;
+    boxes.push({x0: bx0, y0: y - fs * 0.86, x1: bx0 + w, y1: y + fs * 0.26});
+    body += `<text x="${x.toFixed(1)}" y="${y.toFixed(1)}" text-anchor="middle" class="${cls}"${fill || ''}>${esc(txt)}</text>`;
+  };
+  myMarks.forEach(m => {
+    const q = pts[m.node];
+    const px = X(q.x), py = Y(q.y);
+    body += `<circle cx="${px.toFixed(1)}" cy="${py.toFixed(1)}" r="4.4" fill="#fff" stroke="#E2570C" stroke-width="2.6"/>`;
+    const lab = m.label || '●';
+    const dirX = (px < cxm - 1) ? -1 : (px > cxm + 1 ? 1 : 0);
+    const dirY = (py < cym - 1) ? -1 : (py > cym + 1 ? 1 : 0);
+    const cands = [
+      [px + (dirX || -1) * 11, py - 9 + (dirY > 0 ? 6 : 0)],
+      [px + (dirX || 1) * 11, py + 20],
+      [px - (dirX || 1) * 11, py - 12],
+      [px, py - 12],
+      [px, py + 24],
+      [px + 12, py - 24],
+      [px - 12, py - 24]
+    ];
+    let placed = null;
+    for (const cnd of cands){
+      const fs = 20 * fsz, w = estLabelUnits(lab, fs);
+      const bx = {x0: cnd[0] - w / 2, y0: cnd[1] - fs * 0.86, x1: cnd[0] + w / 2, y1: cnd[1] + fs * 0.26};
+      if (bx.x0 < 2 || bx.x1 > W - 2) continue;
+      if (boxes.some(o => bx.x0 < o.x1 + 1 && bx.x1 > o.x0 - 1 && bx.y0 < o.y1 + 1 && bx.y1 > o.y0 - 1)) continue;
+      placed = cnd; break;
+    }
+    if (!placed) placed = cands[0];
+    putMark(lab, placed[0], placed[1], 'zmark');
+  });
+  // A끝 / B끝 글자
+  if (isFirst) putMark('A끝', X(pts[0].x) + (X(pts[0].x) < 40 ? 22 : -22), Y(pts[0].y) + 24, 'zlbl accent', ' fill="#C9281C"');
+  if (isLast) putMark('B끝', X(pts[pts.length-1].x) + (X(pts[pts.length-1].x) > W - 40 ? -22 : 22), Y(pts[pts.length-1].y) + 24, 'zlbl blue', ' fill="#1D4ED8"');
+
+  // ===== 큰 글씨 정보 줄 (겹침 0: 줄 단위로 내려 쓰고, 한 줄이 화면보다 넓으면 ' · ' 기준으로 나눠 다음 줄) =====
+  const rows = [];   // [{txt, cls}]
+  const fsOf = cls => (cls === 'zbig' ? 30 : cls === 'zlbl' ? 21 : 18) * fsz;
+  const pushWrapped = (txt, cls) => {
+    const fs = fsOf(cls), maxW = W - 14;
+    const fits = t => estLabelUnits(t, fs) * 1.15 <= maxW;
+    const addChunk = (t) => {
+      if (fits(t)){ rows.push({txt: t, cls}); return; }
+      let cc = '';
+      Array.from(t).forEach(ch => {
+        if (cc && !fits(cc + ch)){ rows.push({txt: cc, cls}); cc = ch; } else cc += ch;
+      });
+      if (cc) rows.push({txt: cc, cls});
+    };
+    const parts = String(txt).split(' · ');
+    let cur = '';
+    parts.forEach(part => {
+      if (!fits(part)){ if (cur){ addChunk(cur); cur = ''; } addChunk(part); return; }
+      const cand = cur ? cur + ' · ' + part : part;
+      if (cur && !fits(cand)){ rows.push({txt: cur, cls}); cur = part; }
+      else cur = cand;
+    });
+    if (cur) addChunk(cur);
+  };
+  if (b.type === 'straight'){
+    pushWrapped(`${fmt(b.len)} mm`, 'zbig');
+  } else if (b.type === 'bend90'){
+    pushWrapped('90° 굽힘', 'zbig');
+  } else if (b.type === 'offset'){
+    const g = offGeom(b.H, b.ang);
+    pushWrapped(`깊이 ${fmt(b.H)} mm · ${b.ang}°`, 'zlbl');
+    pushWrapped(`경사 ${fmt(g.D)} mm · 당김 ${fmt(g.shrink)} mm`, 'zlbl sm');
+  } else if (b.type === 'saddle3'){
+    const g = offGeom(b.H, b.ang);
+    pushWrapped(`깊이 ${fmt(b.H)} mm · ${b.ang}° / ${b.ang * 2}° / ${b.ang}°`, 'zlbl');
+    pushWrapped(`경사 ${fmt(g.D)} mm · 당김 ${fmt(g.shrink * 2)} mm`, 'zlbl sm');
+  } else if (b.type === 'saddle4'){
+    const linked = !!b.beamLinked;
+    const p = linked ? s4Beam(b) : {H: b.H, W: b.W};
+    if (linked){
+      pushWrapped(`보 ${fmt0(p.beamHeight)}×${fmt0(p.beamWidth)} mm${p.custom ? ' (이 구간 개별)' : ' (기본값)'}`, 'zlbl blue');
+      if (!(p.H > 0.0001)){
+        pushWrapped(`꺾임 없음 — 깊이 0 mm · 통과 폭 ${fmt(p.W)} mm`, 'zlbl accent');
+      } else {
+        pushWrapped(`깊이 H ${fmt(p.H)} mm · 폭 W ${fmt(p.W)} mm · ${b.ang}°`, 'zlbl');
+        pushWrapped(`보 밑 여유 ${fmt(p.clearance)} mm · 옆 여유 ${fmt(p.sideClearance)} mm`, 'zlbl sm');
+      }
+    } else {
+      pushWrapped(`깊이 H ${fmt(p.H)} mm · 폭 W ${fmt(p.W)} mm · ${b.ang}°`, 'zlbl');
+      pushWrapped(`장애물(보) 크기 — ${fmt(p.H)}×${fmt(p.W)} mm`, 'zlbl sm');
+    }
+  }
+  // 마크 위치 줄 (한 줄에 다 못 들어가면 여러 줄로)
+  if (myMarks.length){
+    myMarks.forEach((m, i) => {
+      const part = `${m.label || circ(i + 1)} ${fmt(m.pos)}mm`;
+      if (i === 0){ rows.push({txt: '', cls: 'zlbl sm'}); }       // 빈 줄 하나는 아래에서 건너뛴다
+      pushWrapped(part, 'zlbl sm');
+    });
+  }
+  const rowY0 = drawTop + drawH + 62;   // 마크 번호·B끝 글자가 도식 아래쪽에 들어갈 자리까지 비워 둔다
+  let y = rowY0;
+  let maxRowY = y;
+  rows.forEach(r => {
+    if (!r.txt) return;
+    if (maxRowY === y && rows.indexOf(r) > 0) y += 8;   // 마크 줄 앞에 살짝 간격
+    const fs = fsOf(r.cls);
+    body += `<text x="${W / 2}" y="${y.toFixed(1)}" text-anchor="middle" class="${r.cls}">${esc(r.txt)}</text>`;
+    maxRowY = y;
+    y += Math.round(fs * 1.38);
+  });
+  const Hf = Math.max(120, Math.ceil(maxRowY + 16));
+  return `<svg viewBox="0 0 ${W} ${Hf}" role="img" aria-label="선택 구간 확대 도식">` + body + '</svg>';
 }
 
 /* interactive route grid canvas */
@@ -1486,7 +1894,7 @@ function routeCanvasSVG(chain, an){
     s += `<polygon points="${p}" fill="#E6EBF1" stroke="#BCC5D0" stroke-width="${(vw*0.003).toFixed(2)}" stroke-linejoin="round"/>`;
     let qx = 0, qy = 0; o.pts.forEach(q => { qx += q.x; qy += q.y; });
     qx /= o.pts.length; qy /= o.pts.length;
-    if (!(o.kind === 'beam' && fr && fr.H <= 0.0001)) innerObs.push({x:qx, y:qy});
+    if (!(o.kind === 'beam' && fr && o.H <= 0.0001)) innerObs.push({x:qx, y:qy});
   });
   const beamObs = chain.obstacles.find(o => o.kind === 'beam') || null;
 
@@ -1550,6 +1958,30 @@ function routeCanvasSVG(chain, an){
 
   // 2) 보 상자 안 '보' 글자
   innerObs.forEach(q => putLbl('보', BFS, q.x, q.y + BFS * 0.34, 'middle', '#7A818B', {weight: 700, halo: false}));
+  // 6) v2.4: 벽체(벽 선 아래 바깥) → A/B 끝 순서로 먼저 자리를 잡고, 나머지 라벨이 이 상자를 피해 간다
+  if (fr){
+    const wy = fr.wallBottomY + vw * 0.056;
+    putLbl('벽체', WFS, fr.bx0 + vw * 0.006, wy, 'start', '#2563EB');
+    let wy2 = wy;
+    let bR = boxAt('벽체', WFS, fr.bx1 - vw * 0.006, wy2, 'end');
+    let gR = 0;
+    while (blockersOf(bR, padT).length && gR++ < 5){ wy2 -= WFS * 1.45; bR = boxAt('벽체', WFS, fr.bx1 - vw * 0.006, wy2, 'end'); }
+    putLbl('벽체', WFS, fr.bx1 - vw * 0.006, wy2, 'end', '#2563EB');
+  }
+  if (state.route.length){
+    const a = pts[0], be = pts[pts.length - 1];
+    s += `<circle cx="${a.x}" cy="${a.y}" r="${(vw*0.012).toFixed(2)}" fill="#C9281C" stroke="#fff" stroke-width="${(vw*0.004).toFixed(2)}"/>`;
+    s += `<circle cx="${be.x}" cy="${be.y}" r="${(vw*0.012).toFixed(2)}" fill="#1D4ED8" stroke="#fff" stroke-width="${(vw*0.004).toFixed(2)}"/>`;
+    [['A', a.x, a.y, '#C9281C'], ['B', be.x, be.y, '#1D4ED8']].forEach(it => {
+      let placedAB = false;
+      for (let k = 1; k <= 14 && !placedAB; k++){
+        const dy = vw * 0.050 + ((k % 2) ? 1 : -1) * Math.ceil(k / 2) * CFS * 1.35;
+        const bb = boxAt(it[0], CFS, it[1], it[2] + dy, 'middle');
+        if (!blockersOf(bb, padT).length){ putLbl(it[0], CFS, it[1], it[2] + dy, 'middle', it[3]); placedAB = true; }
+      }
+      if (!placedAB) putLbl(it[0], CFS, it[1], it[2] + vw * 0.050, 'middle', it[3]);
+    });
+  }
 
   // 3) 일자 구간 길이 — 관 옆 빈 줄 (충돌하면 한 줄씩 내림 / 세로 구간은 가장자리에서 안쪽으로)
   straightLbls.forEach(L => {
@@ -1558,17 +1990,21 @@ function routeCanvasSVG(chain, an){
       let y = L.my + vw * 0.050;
       let b = boxAt(txt, CFS, L.mx, y, 'middle');
       let g = 0;
-      while (blockersOf(b, padT).length && g++ < 4){ y += CFS * 1.2; b = boxAt(txt, CFS, L.mx, y, 'middle'); }
+      while (blockersOf(b, padT).length && g++ < 10){ y += CFS * 1.35; b = boxAt(txt, CFS, L.mx, y, 'middle'); }
       putLbl(txt, CFS, L.mx, y, 'middle', '#111214');
     } else {
       const w = estW(txt, CFS);
-      let side = (L.mx + vw * 0.012 + w > vx + vw * 0.985) ? -1 : 1;
-      let x = L.mx + side * vw * 0.012, y = L.my + CFS * 0.30;
-      let anchor = side > 0 ? 'start' : 'end';
-      if (blockersOf(boxAt(txt, CFS, x, y, anchor), padT).length){
-        side = -side; x = L.mx + side * vw * 0.012; anchor = side > 0 ? 'start' : 'end';
-      }
-      putLbl(txt, CFS, x, y, anchor, '#111214');
+      const side0 = (L.mx + vw * 0.012 + w > vx + vw * 0.985) ? -1 : 1;
+      let placedV = false;
+      [side0, -side0].forEach(function(side){
+        const anchor = side > 0 ? 'start' : 'end';
+        const x = L.mx + side * vw * 0.012;
+        for (let k = 0; k < 8 && !placedV; k++){
+          const y = L.my + CFS * 0.30 + ((k % 2) ? 1 : -1) * (k ? Math.ceil(k / 2) : 0) * CFS * 1.35;
+          if (!blockersOf(boxAt(txt, CFS, x, y, anchor), padT).length){ putLbl(txt, CFS, x, y, anchor, '#111214'); placedV = true; }
+        }
+      });
+      if (!placedV){ const side = side0; putLbl(txt, CFS, L.mx + side * vw * 0.012, L.my + CFS * 0.30, side > 0 ? 'start' : 'end', '#111214'); }
     }
   });
 
@@ -1603,39 +2039,36 @@ function routeCanvasSVG(chain, an){
     putLbl(offTxt, OFS, ox, oy, 'start', '#2563EB');
   }
 
-  // 5) 보 크기(천장 위, 자리 없으면 위 줄로) · 보 밑 여유(새들 바닥 아래 중앙)
-  if (fr && beamObs){
-    const bcx = (beamObs.x0 + beamObs.x1) / 2;
-    const specTxt = `보 ${fmt0(fr.beamHeight)}×${fmt0(fr.beamWidth)}`;
-    let sy = fr.ceilingY - vw * 0.012;
-    let b = boxAt(specTxt, SFS, bcx, sy, 'middle');
-    let g = 0;
-    while (blockersOf(b, padT * 2).length && g++ < 2){ sy -= SFS * 1.85; b = boxAt(specTxt, SFS, bcx, sy, 'middle'); }
-    putLbl(specTxt, SFS, bcx, sy, 'middle', '#111214');
-    if (fr.H > 0.0001){
-      const clTxt = `보 밑 여유 ${fmt0(fr.clearance)}`;
-      let cyl = fr.H + CLFS * 1.25;
-      let b2 = boxAt(clTxt, CLFS, bcx, cyl, 'middle');
-      let g2 = 0;
-      while (blockersOf(b2, padT).length && g2++ < 3 && (cyl + CLFS * 0.6) < (vy + vh * 0.95)){ cyl += CLFS * 1.25; b2 = boxAt(clTxt, CLFS, bcx, cyl, 'middle'); }
-      putLbl(clTxt, CLFS, bcx, cyl, 'middle', '#177A3E');
-    }
-  }
-
-  // 6) A/B 끝 — 점 바로 아래, 벽체 글자보다 위
-  if (state.route.length){
-    const a = pts[0], be = pts[pts.length - 1];
-    s += `<circle cx="${a.x}" cy="${a.y}" r="${(vw*0.012).toFixed(2)}" fill="#C9281C" stroke="#fff" stroke-width="${(vw*0.004).toFixed(2)}"/>`;
-    s += `<circle cx="${be.x}" cy="${be.y}" r="${(vw*0.012).toFixed(2)}" fill="#1D4ED8" stroke="#fff" stroke-width="${(vw*0.004).toFixed(2)}"/>`;
-    putLbl('A', CFS, a.x, a.y + vw * 0.050, 'middle', '#C9281C');
-    putLbl('B', CFS, be.x, be.y + vw * 0.050, 'middle', '#1D4ED8');
-  }
-
-  // 7) 벽체 — 벽 선 아래(바깥)에
+  // 5) 보 크기(천장 위, 자리 없으면 위 줄로) · 보 밑 여유(새들 바닥 아래 중앙) — v2.4: 보마다 제 크기로
   if (fr){
-    const wy = fr.wallBottomY + vw * 0.056;
-    putLbl('벽체', WFS, fr.bx0 + vw * 0.006, wy, 'start', '#2563EB');
-    putLbl('벽체', WFS, fr.bx1 - vw * 0.006, wy, 'end', '#2563EB');
+    chain.obstacles.filter(o => o.kind === 'beam').forEach(o => {
+      const bcx = (o.x0 + o.x1) / 2;
+      const specTxt = `보 ${fmt0(o.beamHeight)}×${fmt0(o.beamWidth)}`;
+      const wS = estW(specTxt, SFS);
+      let sx = bcx;
+      if (sx - wS / 2 < vx + vw * 0.01) sx = vx + vw * 0.01 + wS / 2;
+      if (sx + wS / 2 > vx + vw * 0.99) sx = vx + vw * 0.99 - wS / 2;
+      let sy = o.y0 - vw * 0.012;
+      let b = boxAt(specTxt, SFS, sx, sy, 'middle');
+      let g = 0;
+      while (blockersOf(b, padT * 2).length && g++ < 8){ sy -= SFS * 1.85; b = boxAt(specTxt, SFS, sx, sy, 'middle'); }
+      putLbl(specTxt, SFS, sx, sy, 'middle', '#111214');
+      if (o.H > 0.0001){
+        const clTxt = `보 밑 여유 ${fmt0(o.clearance)}`;
+        const wCl = estW(clTxt, CLFS);
+        const xs = [bcx, bcx + (o.x1 - o.x0) / 2 + vw * 0.012 + wCl / 2, bcx - (o.x1 - o.x0) / 2 - vw * 0.012 - wCl / 2];
+        let placedCl = false;
+        for (let k = 0; k < 10 && !placedCl; k++){
+          const yy = o.dipBottomY + o.dipDir * (CLFS * 1.35 + k * CLFS * 1.35);
+          for (const xx of [xs[0], xs[1], xs[2]]){
+            if (xx - wCl / 2 < vx + vw * 0.005 || xx + wCl / 2 > vx + vw * 0.995) continue;
+            const b2 = boxAt(clTxt, CLFS, xx, yy, 'middle');
+            if (!blockersOf(b2, padT).length){ putLbl(clTxt, CLFS, xx, yy, 'middle', '#177A3E'); placedCl = true; break; }
+          }
+        }
+        if (!placedCl) putLbl(clTxt, CLFS, bcx, o.dipBottomY + o.dipDir * CLFS * 1.35, 'middle', '#177A3E');
+      }
+    });
   }
 
   // 8) v2.3: 평면이 바뀌는 지점에 관 ¼바퀴 돌리기 배지 (겹치면 위로 띄움)
@@ -1777,6 +2210,7 @@ function renderQuickInputs(){
     h += qField('L1', 'A끝 ~ 모서리 (mm)', v.L1, true);
     h += qField('L2', '모서리 ~ B끝 (mm)', v.L2, true);
     h += `<div class="cap">한 번의 90° 굽힘 — 두 변 길이의 합에서 공제값(테이크업)을 한 번 뺍니다.</div>`;
+    if (state.mode === 'fit') h += `<div class="stdnote" style="margin-top:6px">90° 엘보 — 기성품 엘보로 바로 맞출 수 있습니다.</div>`;
   } else {
     const names = {off:'오프셋 (두 번 굽힘)', s3:'3점 새들 (보·관 넘기)', s4:'4점 새들 (보 감싸 넘기)'};
     h += `<div class="card-h"><span>${names[t]}</span><span class="cap">${t === 's4' ? '장애물(보) 크기' : '깊이 · 각도'}</span></div>`;
@@ -1787,8 +2221,14 @@ function renderQuickInputs(){
     } else {
       h += qField('H', '깊이 H (mm)', v.H, true);
     }
-    h += `<div class="label">${t === 's3' ? '바깥 굽힘 각도 (가운데 = 2×)' : '굽힘 각도'}</div>`;
-    h += `<div class="presets">` + ANGLES.map(a => `<button class="${v.ang === a ? 'on' : ''}" data-act="qang" data-ang="${a}">${a}°</button>`).join('') + `</div>`;
+    const fitMode = state.mode === 'fit';
+    h += `<div class="label">${t === 's3' ? '바깥 굽힘 각도 (가운데 = 2×)' : '굽힘 각도'}${fitMode ? ' — 기성품 45° · 90°' : ''}</div>`;
+    h += `<div class="presets${fitMode ? ' withtag' : ''}">` + ANGLES.map(a => `<button class="${v.ang === a ? 'on' : ''}" data-act="qang" data-ang="${a}">${a}°${fitMode && isStdElbow(a) ? '<span class="stdtag">기성품</span>' : ''}</button>`).join('') + `</div>`;
+    if (fitMode){
+      const std = t === 's3' ? (isStdElbow(v.ang) && isStdElbow(v.ang * 2)) : isStdElbow(v.ang);
+      h += `<div class="stdnote">기성품 엘보는 <b>45° · 90°</b>입니다. 그 밖의 각도는 <b>특수 엘보 필요 · 현장 확인</b>하세요.</div>`;
+      if (!std) h += `<div class="ambernote">${v.ang}°는 기성품 엘보가 아닙니다 — <b>특수 엘보 필요 · 현장 확인</b></div>`;
+    }
     if (t === 's3') h += `<div class="cap" style="margin:-3px 0 10px">가운데 굽힘 각도 = 바깥 각도 × 2 → 지금 <b>${v.ang * 2}°</b></div>`;
     h += `<div class="qf2">${qField('L1', 'A끝 ~ 첫 굽힘 (mm)', v.L1, false)}${qField('L2', '마지막 굽힘 ~ B끝 (mm)', v.L2, false)}</div>`;
   }
@@ -1916,21 +2356,22 @@ function sideLabel(dir, side){
   if (sv[0] === 1) return '오른쪽';
   return '왼쪽';
 }
-/* v2.2: 천장 · 보 설정 카드 (길 만들기에서 항상 보임) */
+/* v2.2: 천장 · 보 설정 카드 (길 만들기에서 항상 보임) — v2.4: 이 값은 4점 새들의 '기본값' (구간별로 따로 설정 가능) */
 function beamBadgeHTML(){
   const bm = state.beam;
   const H = beamH(), W = beamW();
   const raw = bm.beamHeight - bm.pipeOffset + bm.clearance;
   const calcH = `${bm.beamHeight} − ${bm.pipeOffset} + ${bm.clearance}${raw < 0 ? ' → 최소 0' : ''}`;
-  let h = `<div class="beambadge">자동 꺾임 깊이 H = ${fmt0(H)}mm · 폭 W = ${fmt0(W)}mm</div>`;
+  let h = `<div class="beambadge">기본 자동 꺾임 깊이 H = ${fmt0(H)}mm · 폭 W = ${fmt0(W)}mm</div>`;
   h += `<div class="cap" style="margin-top:5px">H = 보 높이 ${fmt0(bm.beamHeight)} − 이격 ${fmt0(bm.pipeOffset)} + 밑 여유 ${fmt0(bm.clearance)} (${calcH}) · W = 보 폭 ${fmt0(bm.beamWidth)} + 옆 여유 ${fmt0(bm.sideClearance || 0)}×2</div>`;
-  if (bm.beamHeight <= bm.pipeOffset) h += `<div class="beampass">파이프가 보 밑을 그대로 통과(꺾임 불필요)</div>`;
+  /* v2.4 (꺾임 불필요 조건 버그 수정): 보 높이 <= 이격 이 아니라, 실제 자동 꺾임 깊이 H <= 0 일 때만 꺾임 불필요 */
+  if (!(H > 0.0001)) h += `<div class="beampass">파이프가 보 밑을 그대로 통과(꺾임 불필요)</div>`;
   return h;
 }
 function beamCardHTML(){
   const bm = state.beam;
   const f = (key, label) => `<label><span class="label">${label}</span><input id="bm-${key}" class="num" data-bkey="${key}" type="text" inputmode="numeric" pattern="[0-9]*" autocomplete="off" value="${bm[key]}"></label>`;
-  return `<div class="card-h"><span>천장 · 보 설정</span><span class="cap">4점 새들에 실시간 반영</span></div>
+  return `<div class="card-h"><span>천장 · 보 설정</span><span class="cap">4점 새들 기본값 · 구간별 개별 설정 가능</span></div>
     <div class="beam-grid">
       ${f('pipeOffset', '천장~파이프 이격 (mm)')}
       ${f('beamHeight', '보 높이 (천장→보 밑, mm)')}
@@ -1939,7 +2380,7 @@ function beamCardHTML(){
       ${f('sideClearance', '보~파이프 옆 여유 (좌·우 각 mm)')}
     </div>
     <div id="beamBadge">${beamBadgeHTML()}</div>
-    <div class="cap" style="margin-top:6px">천장 줄에 맞붙은 보 밑으로 파이프가 지나가도록 4점 새들의 깊이·폭을 자동 계산합니다 (옆 여유는 보 양쪽으로 각각 더해집니다). 이 값은 이 기기에 저장됩니다.</div>`;
+    <div class="cap" style="margin-top:6px">천장 줄에 맞붙은 보 밑으로 파이프가 지나가도록 4점 새들의 깊이·폭을 자동 계산하는 <b>기본값</b>입니다 (옆 여유는 보 양쪽으로 각각 더해집니다). 보가 구간마다 다르면 모눈에서 그 4점 새들을 탭해 그 구간만 따로 고치세요. 이 값은 이 기기에 저장됩니다.</div>`;
 }
 function updateBeamBadge(){
   const el = $('#beamBadge');
@@ -1976,13 +2417,75 @@ function editorHeadHTML(b, idx, title){
   if (tr) h += quarterTurnHTML(tr.from, tr.to);
   return h;
 }
+/* v2.4: 부속(엘보) 모드 각도 안내 — 기성품 엘보는 45° · 90°. 그 외 각도는 특수 엘보 필요·현장 확인 */
+function isStdElbow(a){ a = Number(a); return Math.abs(a - 45) < 0.01 || Math.abs(a - 90) < 0.01; }
+function elbowStdInfo(b){
+  if (!b) return {std:true, used:[]};
+  if (b.type === 'bend90') return {std:true, used:[90]};
+  if (b.type === 'offset') return {std:isStdElbow(b.ang), used:[b.ang]};
+  if (b.type === 'saddle3') return {std:isStdElbow(b.ang) && isStdElbow(b.ang * 2), used:[b.ang, b.ang * 2, b.ang]};
+  if (b.type === 'saddle4') return {std:isStdElbow(b.ang), used:[b.ang, b.ang, b.ang, b.ang]};
+  return {std:true, used:[]};
+}
+function fitAngleHTML(b){
+  if (state.mode !== 'fit') return '';
+  const info = elbowStdInfo(b);
+  let h = `<div class="stdnote">기성품 엘보는 <b>45° · 90°</b>입니다. 그 밖의 각도는 <b>특수 엘보(주문제작) 필요 · 현장 확인</b>하세요.</div>`;
+  if (!info.std){
+    const bad = [];
+    info.used.forEach(a => { if (!isStdElbow(a) && bad.indexOf(a) < 0) bad.push(a); });
+    h += `<div class="ambernote">${bad.join('° · ')}°는 기성품 엘보가 아닙니다 — <b>특수 엘보 필요 · 현장 확인</b></div>`;
+  }
+  return h;
+}
+/* v2.4: 굽힘·오프셋·새들 구간의 계산 문구 (편집기 · 입력 중 실시간 갱신 공용) */
+function derivedTextFor(b){
+  if (!b) return '';
+  const isOff = b.type === 'offset', isS3 = b.type === 'saddle3', isS4 = b.type === 'saddle4';
+  if (!(isOff || isS3 || isS4)) return '';
+  const ctx = ctxNow(), g = offGeom(b.H, b.ang);
+  const th = bendGeom(b.ang, ctx, 'cl'), th2 = bendGeom(b.ang * 2, ctx, 'cl');
+  const Sd = g.D - th.T - th2.T;
+  const mv = th.A + g.D - 2 * th.T;                 // centerline mark travel for one slope
+  const hw = isS4 ? s4HW(b) : null;
+  const s4Linked = isS4 && !!b.beamLinked;
+  const s4Flat = s4Linked && !(hw.H > 0.001);
+  let derived = '';
+  if (isOff) derived = `경사 ${fmt(g.D)}mm · 당김 ${fmt(g.shrink)}mm · 마크 이동(정밀) ${fmt1(mv)}mm · 현장 배수 ×${fmtMult(fieldMult(b.ang))} = ${fmt(g.D)}mm`;
+  if (isS3) derived = `마크 간격 ②→① ${fmt1(th.A + Sd)}mm · ①→③ ${fmt1(th2.A + Sd)}mm · 장애물 중심(참고) = ① + ${fmt1(th2.A / 2)}mm · 당김 ${fmt(g.shrink * 2)}mm · 현장 배수 ×${fmtMult(fieldMult(b.ang))} = ${fmt(g.D)}mm`;
+  if (isS4 && !s4Flat) derived = `경사 마크 이동 ${fmt1(mv)}mm · 상단 ${fmt1(th.A + hw.W - 2 * th.T)}mm · 당김 ${fmt(g.shrink * 2)}mm · 현장 배수 ×${fmtMult(fieldMult(b.ang))} = ${fmt(g.D)}mm`;
+  if (s4Flat) derived = '파이프가 보 밑을 그대로 통과(꺾임 불필요) — 꺾임 없는 일자 구간';
+  if (state.mode === 'bend' && !s4Flat){
+    derived += isS4 ? ` · 굽힘 공제 4×${fmtBD(th.BD)}` : isS3 ? ` · 굽힘 공제 ${fmtBD(th.BD * 2 + th2.BD)}` : ` · 굽힘 공제 2×${fmtBD(th.BD)}`;
+  } else if (state.mode !== 'bend'){
+    derived += ` · 엘보 ${isS4 ? 4 : isS3 ? 3 : 2}개 (참고용)`;
+  }
+  return derived;
+}
+function edS4CalcHTML(p){
+  return `천장~파이프 이격 ${fmt0(p.pipeOffset)}mm는 경로 전체 공통 · H = max(0, 보 높이 ${fmt0(p.beamHeight)} − 이격 ${fmt0(p.pipeOffset)} + 밑 여유 ${fmt0(p.clearance)}) = ${fmt0(p.H)}mm · W = 보 폭 ${fmt0(p.beamWidth)} + 옆 여유 ${fmt0(p.sideClearance)}×2 = ${fmt0(p.W)}mm`;
+}
+/* 입력 중(포커스 유지) 편집기 안의 실시간 숫자만 갱신 */
+function refreshEditorStats(){
+  const b = selectedBlock(); if (!b) return;
+  if (b.type === 'saddle4' && b.beamLinked){
+    const p = s4Beam(b);
+    const eh = $('#edAutoH'); if (eh) eh.textContent = fmt0(p.H) + 'mm';
+    const ew = $('#edAutoW'); if (ew) ew.textContent = fmt0(p.W) + 'mm';
+    const ec = $('#edAutoCalc'); if (ec) ec.textContent = edS4CalcHTML(p);
+    const fm = $('#edFlatMsg'); if (fm) fm.innerHTML = (p.H > 0.0001) ? '' : `<div class="beampass">파이프가 보 밑을 그대로 통과(꺾임 불필요)</div>`;
+    const tg = $('#edS4Tag'); if (tg){ tg.textContent = p.custom ? `구간 ${state.route.indexOf(b) + 1} 개별값` : '기본값 연동 중'; tg.classList.toggle('custom', p.custom); }
+    const bt = $('#edS4Btn'); if (bt) bt.textContent = p.custom ? '기본값으로 복원' : '이 구간만 따로 설정';
+  }
+  const ed = $('#edDerived'); if (ed) ed.innerHTML = derivedTextFor(b);
+}
 function editorHTML(){
   const b = selectedBlock();
   if (!b){
-    return `<div class="ed-empty"><b>구간을 선택하세요</b><span>모눈 위 배관을 탭하면 길이·각도를 고칠 수 있어요. 아래 버튼으로 일자·굽힘·새들을 파이프 끝에 이어 붙입니다.</span></div>`;
+    return `<div class="ed-empty"><b>구간을 선택하세요</b><span>모눈 위 배관을 탭하면 길이·각도를 고칠 수 있어요. 고른 구간은 아래 [배관 모양]에서 크게 확대해 보여 줍니다. 아래 버튼으로 일자·굽힘·새들을 파이프 끝에 이어 붙입니다.</span></div>`;
   }
   const idx = state.route.indexOf(b) + 1;
-  const del = `<button class="btn ghost sm" data-act="delBlock">삭제</button>`;
+  const fitMode = state.mode === 'fit';
   if (b.type === 'straight'){
     return editorHeadHTML(b, idx, '일자') + `
       <label class="label" for="ed-len">길이 (mm)</label>
@@ -2001,33 +2504,33 @@ function editorHTML(){
         <button class="${b.turn === 'L' ? 'on' : ''}" data-act="setTurn" data-val="L">↺ 좌회전</button>
         <button class="${b.turn === 'R' ? 'on' : ''}" data-act="setTurn" data-val="R">↻ 우회전</button>
       </div>
+      ${fitMode ? `<div class="stdnote" style="margin-top:8px">90° 엘보 — 기성품 엘보로 바로 맞출 수 있습니다.</div>` : ''}
       <div class="derived">다음 구간은 [일자]나 방향 버튼(↑→↓←)으로 이어서 놓으세요.</div>`;
   }
   const isOff = b.type === 'offset', isS3 = b.type === 'saddle3', isS4 = b.type === 'saddle4';
   const title = isOff ? '오프셋' : isS3 ? '3점 새들' : '4점 새들';
-  const ctx = ctxNow(), g = offGeom(b.H, b.ang);
-  const th = bendGeom(b.ang, ctx, 'cl'), th2 = bendGeom(b.ang * 2, ctx, 'cl');
-  const Sd = g.D - th.T - th2.T;
-  const mv = th.A + g.D - 2 * th.T;                 // centerline mark travel for one slope
+  const hw = isS4 ? s4HW(b) : null;
   const s4Linked = isS4 && !!b.beamLinked;
-  const s4Flat = s4Linked && !(b.H > 0.001);
-  let derived = '';
-  if (isOff) derived = `경사 ${fmt(g.D)}mm · 당김 ${fmt(g.shrink)}mm · 마크 이동(정밀) ${fmt1(mv)}mm · 현장 배수 ×${fmtMult(fieldMult(b.ang))} = ${fmt(g.D)}mm`;
-  if (isS3) derived = `마크 간격 ②→① ${fmt1(th.A + Sd)}mm · ①→③ ${fmt1(th2.A + Sd)}mm · 장애물 중심(참고) = ① + ${fmt1(th2.A / 2)}mm · 당김 ${fmt(g.shrink * 2)}mm · 현장 배수 ×${fmtMult(fieldMult(b.ang))} = ${fmt(g.D)}mm`;
-  if (isS4 && !s4Flat) derived = `경사 마크 이동 ${fmt1(mv)}mm · 상단 ${fmt1(th.A + b.W - 2 * th.T)}mm · 당김 ${fmt(g.shrink * 2)}mm · 현장 배수 ×${fmtMult(fieldMult(b.ang))} = ${fmt(g.D)}mm`;
-  if (s4Flat) derived = '파이프가 보 밑을 그대로 통과(꺾임 불필요) — 꺾임 없는 일자 구간';
-  if (state.mode === 'bend' && !s4Flat){
-    derived += isS4 ? ` · 굽힘 공제 4×${fmtBD(th.BD)}` : isS3 ? ` · 굽힘 공제 ${fmtBD(th.BD * 2 + th2.BD)}` : ` · 굽힘 공제 2×${fmtBD(th.BD)}`;
-  } else if (state.mode !== 'bend'){
-    derived += ` · 엘보 ${isS4 ? 4 : isS3 ? 3 : 2}개 (참고용)`;
-  }
+  const s4Flat = s4Linked && !(hw.H > 0.001);
+  const derived = derivedTextFor(b);
   let h = editorHeadHTML(b, idx, title);
   if (s4Linked){
-    const bm = state.beam;
-    h += `<div class="sec-t" style="margin-top:2px">천장·보 설정에서 자동 계산</div>`;
-    h += `<div class="qf2"><div class="cell"><span>자동 꺾임 깊이 H</span><b>${fmt0(b.H)}mm</b></div><div class="cell"><span>실제 꺾을 폭 W</span><b>${fmt0(b.W)}mm</b></div></div>`;
-    h += `<div class="cap" style="margin-top:5px">천장~파이프 이격 ${fmt0(bm.pipeOffset)} · 보 높이 ${fmt0(bm.beamHeight)} · 보 폭 ${fmt0(bm.beamWidth)} · 보~파이프 밑 여유 ${fmt0(bm.clearance)} · 옆 여유 ${fmt0(bm.sideClearance || 0)} → H = max(0, ${bm.beamHeight} − ${bm.pipeOffset} + ${bm.clearance}) = ${fmt0(b.H)}mm · W = ${fmt0(b.W)}mm</div>`;
-    h += s4Flat ? `<div class="beampass">파이프가 보 밑을 그대로 통과(꺾임 불필요)</div>` : `<div class="cap" style="margin-top:3px">깊이·폭은 위 [천장 · 보 설정] 카드에서 바꾸면 바로 반영됩니다.</div>`;
+    const p = s4Beam(b);
+    const custom = !!b.beamCustom;
+    h += `<div class="sec-t" style="margin-top:2px">${custom ? '이 구간만 개별 보 설정' : '천장·보 설정(기본값)에서 자동 계산'}</div>`;
+    const f4 = (key, label, val) => `<label><span class="label">${label}</span><input id="s4-${key}" class="num" data-s4key="${key}" type="text" inputmode="numeric" pattern="[0-9]*" autocomplete="off" value="${Math.round(val)}"></label>`;
+    h += `<div class="s4beam">` +
+      f4('beamHeight', '보 높이 (천장→보 밑, mm)', p.beamHeight) +
+      f4('beamWidth', '보 폭 (가로, mm)', p.beamWidth) +
+      f4('clearance', '보~파이프 밑 여유 (mm)', p.clearance) +
+      f4('sideClearance', '옆 여유 (좌·우 각 mm)', p.sideClearance) +
+      `</div>`;
+    h += `<div class="s4src"><span id="edS4Tag" class="s4tag ${custom ? 'custom' : ''}">${custom ? `구간 ${idx} 개별값` : '기본값 연동 중'}</span>` +
+      `<button id="edS4Btn" class="btn ghost sm" data-act="toggleS4Custom">${custom ? '기본값으로 복원' : '이 구간만 따로 설정'}</button></div>`;
+    h += `<div class="qf2" style="margin-top:8px"><div class="cell"><span>자동 꺾임 깊이 H</span><b id="edAutoH">${fmt0(p.H)}mm</b></div><div class="cell"><span>실제 꺾을 폭 W</span><b id="edAutoW">${fmt0(p.W)}mm</b></div></div>`;
+    h += `<div class="cap" id="edAutoCalc" style="margin-top:5px">${edS4CalcHTML(p)}</div>`;
+    h += `<div id="edFlatMsg">${s4Flat ? `<div class="beampass">파이프가 보 밑을 그대로 통과(꺾임 불필요)</div>` : ''}</div>`;
+    h += `<div class="cap" style="margin-top:3px">${custom ? '이 구간만 위 값으로 따로 계산합니다. [기본값으로 복원]을 누르면 [천장 · 보 설정] 기본값을 다시 따라갑니다.' : '다른 4점 새들과 함께 [천장 · 보 설정] 기본값을 따라갑니다. 위 값을 고치면 이 구간만 개별 설정으로 바뀝니다.'}</div>`;
   } else {
     if (isS4) h += `<div class="sec-t" style="margin-top:2px">장애물(보) 크기</div>`;
     h += `<div class="qf2">`;
@@ -2036,16 +2539,20 @@ function editorHTML(){
     h += `</div>`;
     if (isS4) h += `<div class="cap" style="margin-top:5px">보에 닿지 않게 여유(+20~30mm)를 더해 입력하세요</div>`;
   }
-  h += `<div class="label" style="margin-top:9px">${isS3 ? '바깥 굽힘 각도 (가운데 = 2×)' : '굽힘 각도'}</div>`;
-  h += `<div class="presets">` + ANGLES.map(a => `<button class="${b.ang === a ? 'on' : ''}" data-act="setAng" data-ang="${a}">${a}°</button>`).join('') + `</div>`;
+  h += `<div class="label" style="margin-top:9px">${isS3 ? '바깥 굽힘 각도 (가운데 = 2×)' : '굽힘 각도'}${fitMode ? ' — 기성품 45° · 90°' : ''}</div>`;
+  h += `<div class="presets${fitMode ? ' withtag' : ''}">` + ANGLES.map(a => {
+    const std = fitMode && isStdElbow(a);
+    return `<button class="${b.ang === a ? 'on' : ''}" data-act="setAng" data-ang="${a}">${a}°${std ? '<span class="stdtag">기성품</span>' : ''}</button>`;
+  }).join('') + `</div>`;
   if (isS3) h += `<div class="cap" style="margin:-3px 0 10px">가운데 굽힘 각도 = 바깥 각도 × 2 → 지금 <b>${b.ang * 2}°</b></div>`;
+  if (fitMode) h += fitAngleHTML(b);
   const dirHere = dirAfter(state.route.slice(0, Math.max(0, idx - 1)), state.startDir);
   h += `<div class="label">넘기는 방향 (화면 기준)</div>
       <div class="segs">
         <button class="${b.side === 'L' ? 'on' : ''}" data-act="setSide" data-val="L">${sideLabel(dirHere, 'L')}</button>
         <button class="${b.side === 'R' ? 'on' : ''}" data-act="setSide" data-val="R">${sideLabel(dirHere, 'R')}</button>
       </div>`;
-  h += `<div class="derived">${derived}</div>`;
+  h += `<div class="derived" id="edDerived">${derived}</div>`;
   return h;
 }
 
@@ -2068,6 +2575,32 @@ function updateClosure(chain){
   box.textContent = ev.text;
 }
 
+/* v2.4: 재료·요약의 보 안내 — 기본값 + 구간별 개별 보가 있으면 그 구간도 따로 (꺾임 불필요는 실제 H <= 0일 때만) */
+function beamSummaryHTML(){
+  const items = state.route.map((b, i) => ({b, i})).filter(x => x.b && x.b.type === 'saddle4' && x.b.beamLinked);
+  if (!items.length) return '';
+  const g = state.beam, gH = beamH(), gW = beamW();
+  let h = `<div class="cap" style="margin-top:6px">천장~파이프 이격 ${fmt0(g.pipeOffset)}mm · 보 기본 ${fmt0(g.beamHeight)}×${fmt0(g.beamWidth)}mm(천장에 붙음) · 밑 여유 ${fmt0(g.clearance)}mm · 옆 여유 ${fmt0(g.sideClearance || 0)}mm → 기본 H ${fmt0(gH)}mm · W ${fmt0(gW)}mm${!(gH > 0.0001) ? ' · 파이프가 보 밑을 그대로 통과(꺾임 불필요)' : ''}</div>`;
+  items.forEach(x => {
+    if (!x.b.beamCustom) return;
+    const p = s4Beam(x.b);
+    h += `<div class="cap" style="margin-top:3px">구간 ${x.i + 1} 개별 보 ${fmt0(p.beamHeight)}×${fmt0(p.beamWidth)}mm(밑 여유 ${fmt0(p.clearance)} · 옆 여유 ${fmt0(p.sideClearance)}) → H ${fmt0(p.H)}mm · W ${fmt0(p.W)}mm${!(p.H > 0.0001) ? ' · 파이프가 보 밑을 그대로 통과(꺾임 불필요)' : ''}</div>`;
+  });
+  return h;
+}
+/* v2.4: 작업지시서 PNG 상단 보 안내 줄 — 기본값 + 구간별 개별 보가 있으면 그 구간도 */
+function beamHeaderLines(){
+  const items = state.route.map((b, i) => ({b, i})).filter(x => x.b && x.b.type === 'saddle4' && x.b.beamLinked);
+  if (!items.length) return [];
+  const g = state.beam, gH = beamH(), gW = beamW();
+  const out = [`천장~파이프 이격 ${fmt0(g.pipeOffset)}mm · 보 기본 ${fmt0(g.beamHeight)}×${fmt0(g.beamWidth)}mm(천장에 붙음) · 보~파이프 밑 여유 ${fmt0(g.clearance)}mm · 옆 여유 ${fmt0(g.sideClearance || 0)}mm → 자동 꺾임 H ${fmt0(gH)}mm · W ${fmt0(gW)}mm${!(gH > 0.0001) ? ' · 파이프가 보 밑을 그대로 통과(꺾임 불필요)' : ''}`];
+  items.forEach(x => {
+    if (!x.b.beamCustom) return;
+    const p = s4Beam(x.b);
+    out.push(`구간 ${x.i + 1} 개별 보 ${fmt0(p.beamHeight)}×${fmt0(p.beamWidth)}mm(밑 여유 ${fmt0(p.clearance)} · 옆 여유 ${fmt0(p.sideClearance)}) → H ${fmt0(p.H)}mm · W ${fmt0(p.W)}mm${!(p.H > 0.0001) ? ' · 파이프가 보 밑을 그대로 통과(꺾임 불필요)' : ''}`);
+  });
+  return out;
+}
 function summaryHTML(chain, an){
   const ctx = ctxNow();
   const mat = materials(an.total, state.stick);
@@ -2090,10 +2623,7 @@ function summaryHTML(chain, an){
   h += `<div class="angnote ${angSt === 'r' ? 'r' : ''}">${angleLabelLong(angSt)} · 현장 시방서 기준 270° 기준 (현장 확인)${angSt === 'r' ? ' — 270° 초과(풀박스 검토)' : ''}</div>`;
   if (!fit) h += radiusNoteHTML(ctx);
   h += tightMarginHTML(mat);
-  if (state.route.some(b => b && b.type === 'saddle4' && b.beamLinked)){
-    const bm = state.beam;
-    h += `<div class="cap" style="margin-top:6px">천장~파이프 이격 ${fmt0(bm.pipeOffset)}mm · 보 ${fmt0(bm.beamHeight)}×${fmt0(bm.beamWidth)}mm(천장에 붙음) · 보~파이프 밑 여유 ${fmt0(bm.clearance)}mm · 옆 여유 ${fmt0(bm.sideClearance || 0)}mm → 자동 꺾임 H ${fmt0(beamH())}mm · W ${fmt0(beamW())}mm${bm.beamHeight <= bm.pipeOffset ? ' · 파이프가 보 밑을 그대로 통과(꺾임 불필요)' : ''}</div>`;
-  }
+  h += beamSummaryHTML();
   if (state.route.length){
     h += `<div class="planeline"><span class="cap">설치 평면</span>` + state.route.map((b, i) => `<span class="pidx">${i + 1}</span>${planePillHTML(b.plane)}`).join('<span class="pidx">→</span>') + `</div>`;
     state.route.forEach((b, i) => {
@@ -2125,13 +2655,43 @@ function reportHTML(chain, an){
     <div class="cap" style="margin-top:7px;line-height:1.45">아이폰·아이패드는 공유 시트(사진 저장·카톡)로 바로 넘깁니다. 공유 시트가 안 뜨면 미리보기 화면이 열리니 이미지를 길게 눌러 '사진에 저장' 후 카톡으로 보내세요.</div>`;
 }
 
+/* v2.4: 배관 모양 카드 — [전체 보기] / [선택 확대]. 고른 구간이 없으면 자동으로 전체 보기 */
+function routeBlockTitle(b){
+  if (!b) return '';
+  if (b.type === 'straight') return '일자';
+  if (b.type === 'bend90') return '90° 굽힘';
+  if (b.type === 'offset') return '오프셋';
+  if (b.type === 'saddle3') return '3점 새들';
+  if (b.type === 'saddle4') return '4점 새들';
+  return '';
+}
+function renderDiagram(chain, an, ctx){
+  const sel = selectedBlock();
+  const bi = sel ? state.route.indexOf(sel) : -1;
+  const zoom = !!(state.diagZoom && sel && bi >= 0);
+  const dFull = $('#diagFull'), dSel = $('#diagSel');
+  if (dFull){ dFull.classList.toggle('on', !state.diagZoom); dFull.setAttribute('aria-selected', !state.diagZoom ? 'true' : 'false'); }
+  if (dSel){ dSel.classList.toggle('on', !!state.diagZoom); dSel.setAttribute('aria-selected', state.diagZoom ? 'true' : 'false'); }
+  const ttl = $('#diagramTitle'), lg = $('#diagramLegendTxt'), box = $('#routeDiagram');
+  if (!box) return;
+  if (zoom){
+    box.innerHTML = blockZoomSVG(chain, an, ctx, bi);
+    if (ttl) ttl.textContent = `선택 구간 확대 · 구간 ${bi + 1} · ${routeBlockTitle(sel)}`;
+    if (lg) lg.textContent = '고른 구간만 확대 (그림 비율 아님 · 치수는 아래 큰 글씨) · 다른 구간을 탭하거나 같은 곳을 다시 탭하면 해제';
+  } else {
+    box.innerHTML = shapeSVG(chain, an, ctx);
+    if (ttl) ttl.textContent = '배관 모양 · A끝 → B끝';
+    if (lg) lg.textContent = '● 굽힘 시작 마크 ① ② ③ (A끝 기준 누적 mm)' + (state.diagZoom && !sel && state.route.length ? ' · 모눈에서 구간을 탭하면 그 구간만 확대' : '');
+  }
+}
+
 function renderRoute(){
   const ctx = ctxNow();
   const chain = compile(state.route, ctx, state.startDir);
   const an = analyze(chain, ctx);
   state.view = {ctx, chain, an};
   routeCanvasSVG(chain, an);
-  $('#routeDiagram').innerHTML = shapeSVG(chain, an, ctx);
+  renderDiagram(chain, an, ctx);
   $('#routeRuler').innerHTML = rulerSVG(an) + marksHTML(an) + stickMarksHTML(an);
   $('#rulerTitle').textContent = state.mode === 'bend' ? '곧은 관 마킹 줄자' : '절단 줄자';
   refreshBeamCard();
@@ -2327,8 +2887,8 @@ function makeReportCanvas(){
   g.textAlign = 'left';
   y += 46;
   g.fillStyle = '#565D67'; g.font = font(23, 600);
-  g.fillText(`${state.mode === 'bend' ? '현장 밴딩' : '부속(엘보) 조립'} · ${sp.label} (외경 ${sp.od.toFixed(1)}mm) · ${isRefTU(state.spec) ? '참고값' : '내 실측값'} 공제값 ${fmt0(ctx.tu)}mm · 정척 ${fmt(state.stick)}mm · 이음매 여유 ±${fmt(state.spliceMargin)}mm`, M, y);
-  y += 42;
+  y = wrapCanvasText(g, `${state.mode === 'bend' ? '현장 밴딩' : '부속(엘보) 조립'} · ${sp.label} (외경 ${sp.od.toFixed(1)}mm) · ${isRefTU(state.spec) ? '참고값' : '내 실측값'} 공제값 ${fmt0(ctx.tu)}mm · 정척 ${fmt(state.stick)}mm · 이음매 여유 ±${fmt(state.spliceMargin)}mm`, M, y, W - 2*M, 32);
+  y += 10;
   g.fillStyle = '#111214'; g.font = font(24, 700);
   y = wrapCanvasText(g, state.route.map(b => blockDesc(b) + ' [' + PLANES[blockPlane(b)] + ']').join('  →  ') || '(구간 없음)', M, y, W - 2*M, 34);
   // v2.3: 평면이 바뀌는 구간 → 관 ¼바퀴(90°) 돌리기 안내
@@ -2340,16 +2900,43 @@ function makeReportCanvas(){
   });
   if (fr){
     g.fillStyle = '#2563EB'; g.font = font(24, 700);
-    y = wrapCanvasText(g, `천장~파이프 이격 ${fmt0(fr.pipeOffset)}mm · 보 ${fmt0(fr.beamHeight)}×${fmt0(fr.beamWidth)}mm(천장에 붙음) · 보~파이프 밑 여유 ${fmt0(fr.clearance)}mm · 옆 여유 ${fmt0(state.beam.sideClearance || 0)}mm → 자동 꺾임 H ${fmt0(fr.H)}mm · W ${fmt0(fr.W)}mm`, M, y + 8, W - 2*M, 32);
+    beamHeaderLines().forEach(t => { y = wrapCanvasText(g, t, M, y + 8, W - 2*M, 32); });
   }
   if (state.mode === 'fit'){
     y += 40;
     g.fillStyle = '#8A4A05'; g.font = font(24, 800);
     y = wrapCanvasText(g, '엘보 치수 공제 준비 중 — 참고용 합계입니다. 제조사별 엘보·노멀밴드 길이만큼 직접 빼고 절단하세요.', M, y - 8, W - 2*M, 32);
   }
-  if (state.memo && state.memo.trim()){
-    g.fillStyle = '#111214'; g.font = font(24, 700);
-    y = wrapCanvasText(g, '메모: ' + state.memo.trim(), M, y + 4, W - 2*M, 34);
+  /* v2.4: 메모 강조 — 배관 도면 바로 위에 포인트 색 배지 + 큰 글씨 (메모가 있을 때만) */
+  const memo = String(state.memo || '').trim();
+  if (memo){
+    g.font = font(46, 800);
+    const maxW = W - 2*M - 56;
+    const mLines = [];
+    let cur = '';
+    Array.from(memo).forEach(ch => {
+      if (ch === '\n'){ if (cur.length) mLines.push(cur); cur = ''; return; }
+      const test = cur + ch;
+      if (cur.length && g.measureText(test).width > maxW){ mLines.push(cur); cur = ch; }
+      else cur = test;
+    });
+    if (cur.length) mLines.push(cur);
+    const mPadX = 28, mPadTop = 20, mLabelH = 44, mLineH = 58, mFirst = 44, mPadBot = 22;
+    const boxH = mPadTop + mLabelH + 12 + mFirst + (mLines.length - 1) * mLineH + mPadBot;
+    const by = y + 16;
+    g.fillStyle = '#FFF1E4';
+    roundRectPath(g, M, by, W - 2*M, boxH, 20); g.fill();
+    g.strokeStyle = '#E2570C'; g.lineWidth = 5; g.stroke();
+    g.font = font(30, 800);
+    const chipW = g.measureText('현장 메모').width + 32;
+    g.fillStyle = '#E2570C';
+    roundRectPath(g, M + mPadX, by + mPadTop, chipW, mLabelH, 10); g.fill();
+    g.fillStyle = '#FFFFFF'; g.textAlign = 'left';
+    g.fillText('현장 메모', M + mPadX + 16, by + mPadTop + 32);
+    g.fillStyle = '#8A3503'; g.font = font(46, 800);
+    mLines.forEach((ln, i) => { g.fillText(ln, M + mPadX, by + mPadTop + mLabelH + 12 + mFirst + i * mLineH); });
+    g.textAlign = 'left';
+    y = by + boxH;
   }
   y += 24;
 
@@ -2359,15 +2946,49 @@ function makeReportCanvas(){
   pts.forEach(p => { minX=Math.min(minX,p.x); minY=Math.min(minY,p.y); maxX=Math.max(maxX,p.x); maxY=Math.max(maxY,p.y); });
   if (fr){
     minX = Math.min(minX, fr.bx0); maxX = Math.max(maxX, fr.bx1);
-    minY = Math.min(minY, fr.ceilingY - (fr.bx1 - fr.bx0) * 0.05);
+    minY = Math.min(minY, fr.ceilingY - (fr.bx1 - fr.bx0) * 0.07);
     maxY = Math.max(maxY, fr.wallBottomY);
   }
-  const dw = W - 2*M, dh = 330;
+  const dw = W - 2*M, dh = 350;
+  const diagTop = y + 52;                 // v2.4: 보 크기 라벨이 여러 줄로 올라가도 메모·본문을 침범하지 않게 위 여유
   const spanX = Math.max(maxX - minX, 1), spanY = Math.max(maxY - minY, 1);
   const sc = Math.min(dw / spanX, dh / spanY, 0.8);
   const sw = spanX * sc, sh = spanY * sc;
-  const ox = M + (dw - sw) / 2 - minX * sc, oy = y + (dh - sh) / 2 - minY * sc;
+  const ox = M + (dw - sw) / 2 - minX * sc, oy = diagTop + (dh - sh) / 2 - minY * sc;
   const PX = x => ox + x * sc, PY = yy => oy + yy * sc;
+
+  // v2.4: 도면 라벨 겹침 0 — 글자 상자(px)를 예약해 자리가 겹치면 다른 줄로
+  const labBoxes = [];
+  const makeBox = (txt, size, weight, tx, ty, align) => {
+    g.font = font(size, weight || 800);
+    const w = g.measureText(txt).width;
+    const x0b = align === 'center' ? tx - w / 2 : align === 'right' ? tx - w : tx;
+    return {x0: x0b, y0: ty - size * 0.86, x1: x0b + w, y1: ty + size * 0.26};
+  };
+  const boxHit = (bx, pad) => labBoxes.some(o => bx.x0 < o.x1 + pad && bx.x1 > o.x0 - pad && bx.y0 < o.y1 + pad && bx.y1 > o.y0 - pad);
+  const halo = (txt, tx, ty, align, size, weight, color) => {
+    g.font = font(size, weight || 800); g.textAlign = align || 'center';
+    g.lineWidth = 8; g.strokeStyle = '#ffffff'; g.lineJoin = 'round';
+    g.strokeText(txt, tx, ty);
+    g.fillStyle = color || '#111214'; g.fillText(txt, tx, ty);
+    g.textAlign = 'left';
+  };
+  let labMaxY = y;
+  const haloAt = (txt, size, weight, color, tx, ty, align) => {
+    const bx = makeBox(txt, size, weight, tx, ty, align);
+    labBoxes.push(bx);
+    labMaxY = Math.max(labMaxY, bx.y1);
+    halo(txt, tx, ty, align, size, weight, color);
+  };
+  const placeHalo = (txt, size, weight, color, tx, ys, align) => {
+    for (const ty of ys){
+      const bx = makeBox(txt, size, weight, tx, ty, align);
+      if (bx.x0 >= M - 2 && bx.x1 <= W - M + 2 && !boxHit(bx, 4)){ haloAt(txt, size, weight, color, tx, ty, align); return; }
+    }
+    haloAt(txt, size, weight, color, tx, ys[ys.length - 1], align);
+  };
+  const keepBox = (txt, size, weight, tx, ty, align) => { labBoxes.push(makeBox(txt, size, weight, tx, ty, align)); };
+
   // v2.2: 천장선(파란 점선) + 좌우 벽체 — 천장 줄에 보가 붙어 있고 파이프는 이격만큼 아래
   if (fr){
     const fx0 = PX(fr.bx0), fx1 = PX(fr.bx1), fy = PY(fr.ceilingY), fb = PY(fr.wallBottomY);
@@ -2379,9 +3000,8 @@ function makeReportCanvas(){
     g.stroke(); g.setLineDash([]);
     g.fillStyle = '#2563EB'; g.textAlign = 'left'; g.font = font(24, 800);
     g.fillText('천장', fx0 + 8, fy - 10);
-    g.font = font(22, 800);
-    g.fillText('벽체', fx0 + 8, fb - 4);
-    g.textAlign = 'right'; g.fillText('벽체', fx1 - 8, fb - 4); g.textAlign = 'left';
+    keepBox('천장', 24, 800, fx0 + 8, fy - 10, 'left');
+    g.textAlign = 'left';
     // 천장 ↔ 파이프 이격 콜아웃
     const xs0 = Math.min.apply(null, pts.map(p => p.x)), xs1 = Math.max.apply(null, pts.map(p => p.x));
     const xc = PX(xs0 + (xs1 - xs0) * 0.10), yc0 = PY(fr.ceilingY), yc1 = PY(pts[0].y);
@@ -2390,7 +3010,9 @@ function makeReportCanvas(){
     g.moveTo(xc - 8, yc0); g.lineTo(xc + 8, yc0); g.moveTo(xc - 8, yc1); g.lineTo(xc + 8, yc1); g.stroke();
     g.fillStyle = '#2563EB'; g.font = font(22, 800); g.textAlign = 'left';
     g.fillText('이격 ' + fmt0(fr.pipeOffset), xc + 12, yc0 - 12);
+    keepBox('이격 ' + fmt0(fr.pipeOffset), 22, 800, xc + 12, yc0 - 12, 'left');
   }
+  const beamLblObs = [];
   chain.obstacles.forEach(o => {
     g.beginPath();
     o.pts.forEach((p, i) => i ? g.lineTo(PX(p.x), PY(p.y)) : g.moveTo(PX(p.x), PY(p.y)));
@@ -2400,22 +3022,34 @@ function makeReportCanvas(){
     g.font = font(24, 700); g.fillStyle = '#7A818B'; g.textAlign = 'center';
     g.fillText('보', qx, qy + 9);
     g.textAlign = 'left';
-    if (o.kind === 'beam' && fr){
-      g.font = font(26, 800); g.fillStyle = '#111214'; g.textAlign = 'center';
-      g.fillText(`보 ${fmt0(fr.beamHeight)}×${fmt0(fr.beamWidth)}`, (PX(o.x0) + PX(o.x1)) / 2, PY(fr.ceilingY) - 10);
-      g.textAlign = 'left';
-    }
+    keepBox('보', 24, 700, qx, qy + 9, 'center');
+    if (o.kind === 'beam' && fr) beamLblObs.push(o);
   });
   g.beginPath();
   pts.forEach((p, i) => i ? g.lineTo(PX(p.x), PY(p.y)) : g.moveTo(PX(p.x), PY(p.y)));
   g.strokeStyle = '#111214'; g.lineWidth = 16; g.lineJoin = 'round'; g.lineCap = 'round'; g.stroke();
-  const halo = (txt, tx, ty, align, size, weight, color) => {
-    g.font = font(size, weight || 800); g.textAlign = align || 'center';
-    g.lineWidth = 8; g.strokeStyle = '#ffffff'; g.lineJoin = 'round';
-    g.strokeText(txt, tx, ty);
-    g.fillStyle = color || '#111214'; g.fillText(txt, tx, ty);
-    g.textAlign = 'left';
-  };
+
+  // 벽체 라벨 — v2.4: 벽 선 아래(바깥)로 내려 파이프 끝·B점과 겹치지 않게 (흰 테두리)
+  if (fr){
+    const fbL = PY(fr.wallBottomY), fx0L = PX(fr.bx0), fx1L = PX(fr.bx1);
+    placeHalo('벽체', 22, 800, '#2563EB', fx0L + 8, [fbL + 30, fbL + 64, fbL - 30], 'left');
+    placeHalo('벽체', 22, 800, '#2563EB', fx1L - 8, [fbL + 30, fbL + 64, fbL - 30], 'right');
+  }
+  // 보 크기 라벨 — 보마다 제 크기 (겹치면 위 줄로)
+  beamLblObs.forEach(o => {
+    const txt = `보 ${fmt0(o.beamHeight)}×${fmt0(o.beamWidth)}`;
+    const cx = (PX(o.x0) + PX(o.x1)) / 2;
+    const cy0 = PY(o.y0) - 10;
+    placeHalo(txt, 26, 800, '#111214', cx, [cy0, cy0 - 34, cy0 - 68, cy0 - 102], 'center');
+  });
+  // A끝 / B끝 (고정 — 라벨들이 이 상자를 피한다)
+  const a0 = pts[0], b0 = pts[pts.length - 1];
+  g.beginPath(); g.arc(PX(a0.x), PY(a0.y), 12, 0, Math.PI*2); g.fillStyle = '#C9281C'; g.fill(); g.strokeStyle = '#fff'; g.lineWidth = 4; g.stroke();
+  g.beginPath(); g.arc(PX(b0.x), PY(b0.y), 12, 0, Math.PI*2); g.fillStyle = '#1D4ED8'; g.fill(); g.stroke();
+  placeHalo('A끝', 26, 800, '#C9281C', PX(a0.x) + (PX(a0.x) > 140 ? -16 : 16), [PY(a0.y) + 32, PY(a0.y) + 64, PY(a0.y) - 20], PX(a0.x) > 140 ? 'right' : 'left');
+  placeHalo('B끝', 26, 800, '#1D4ED8', PX(b0.x) + (PX(b0.x) < W - 140 ? 16 : -16), [PY(b0.y) + 32, PY(b0.y) + 64, PY(b0.y) - 20], PX(b0.x) < W - 140 ? 'left' : 'right');
+
+  // 일자 길이 · 굽힘/새들 치수 라벨
   chain.spans.forEach(spn => {
     if (spn.type === 'stub') return;
     const b = spn.block, nd = spn.nodes;
@@ -2423,29 +3057,39 @@ function makeReportCanvas(){
       const p0 = pts[nd[0]], p1 = pts[nd[1]];
       const mx = (PX(p0.x) + PX(p1.x)) / 2, my = (PY(p0.y) + PY(p1.y)) / 2;
       const horiz = Math.abs(p1.x - p0.x) >= Math.abs(p1.y - p0.y);
-      if (horiz) halo(fmt(b.len), mx, my + (fr ? 48 : -16), 'center', 30, 800);
-      else {
+      if (horiz){
+        const pref = my + (fr ? 48 : -16);
+        placeHalo(fmt(b.len), 30, 800, '#111214', mx, [pref, pref + 36, pref - 36, pref + 72, pref - 72], 'center');
+      } else {
         const lblV = fmt(b.len);
         g.font = font(30, 800);
         const twV = g.measureText(lblV).width;
-        if (mx + 18 + twV > W - M) halo(lblV, mx - 18, my + 10, 'end', 30, 800);
-        else halo(lblV, mx + 18, my + 10, 'start', 30, 800);
+        const rightOk = mx + 18 + twV <= W - M;
+        const sides = rightOk ? [[mx + 18, 'left'], [mx - 18, 'right']] : [[mx - 18, 'right'], [mx + 18, 'left']];
+        let done = false;
+        for (const sd of sides){
+          for (const dy of [10, -24, 44, -58]){
+            const bx = makeBox(lblV, 30, 800, sd[0], my + dy, sd[1]);
+            if (bx.x0 >= M - 2 && bx.x1 <= W - M + 2 && !boxHit(bx, 4)){ haloAt(lblV, 30, 800, '#111214', sd[0], my + dy, sd[1]); done = true; break; }
+          }
+          if (done) break;
+        }
+        if (!done) haloAt(lblV, 30, 800, '#111214', sides[0][0], my + 10, sides[0][1]);
       }
     } else {
       let bx0=1e9, by0=1e9, bx1=-1e9, by1=-1e9;
       nd.forEach(i => { bx0=Math.min(bx0,PX(pts[i].x)); bx1=Math.max(bx1,PX(pts[i].x)); by0=Math.min(by0,PY(pts[i].y)); by1=Math.max(by1,PY(pts[i].y)); });
+      const txt = blockLabelText(b);
       let tx = (bx0 + bx1) / 2, align = 'center';
       if (tx < M + 130){ tx = Math.max(M, bx0); align = 'left'; }
       if (tx > W - M - 130){ tx = Math.min(W - M, bx1); align = 'right'; }
-      halo(blockLabelText(b), tx, Math.max(y + 24, fr ? by1 + 34 : by0 - 12), align, 26, 700);
+      const baseY = fr ? by1 + 36 : by0 - 12;
+      const ys = (b.type === 'bend90') ? [by0 - 12, by0 - 46, by0 + 30, by0 - 80]
+        : [Math.max(y + 24, baseY), baseY + 36, baseY + 72, by0 - 46, baseY + 108];
+      placeHalo(txt, 26, 700, '#111214', tx, ys, align);
     }
   });
-  const a0 = pts[0], b0 = pts[pts.length - 1];
-  g.beginPath(); g.arc(PX(a0.x), PY(a0.y), 12, 0, Math.PI*2); g.fillStyle = '#C9281C'; g.fill(); g.strokeStyle = '#fff'; g.lineWidth = 4; g.stroke();
-  g.beginPath(); g.arc(PX(b0.x), PY(b0.y), 12, 0, Math.PI*2); g.fillStyle = '#1D4ED8'; g.fill(); g.stroke();
-  halo('A끝', PX(a0.x) + (PX(a0.x) > 140 ? -16 : 16), PY(a0.y) + 32, PX(a0.x) > 140 ? 'right' : 'left', 26, 800, '#C9281C');
-  halo('B끝', PX(b0.x) + (PX(b0.x) < W - 140 ? 16 : -16), PY(b0.y) + 32, PX(b0.x) < W - 140 ? 'left' : 'right', 26, 800, '#1D4ED8');
-  y += dh + 14;
+  y = Math.max(diagTop + dh, labMaxY + 14) + 14;
 
   // ruler
   g.textAlign = 'left'; g.fillStyle = '#111214'; g.font = font(26, 800);
@@ -2484,18 +3128,20 @@ function makeReportCanvas(){
   let placed = [], rulerMaxY = barY + 46;
   (an.marks || []).forEach((m, i) => {
     const px = x0 + clamp(m.pos / total, 0, 1) * (x1 - x0);
-    let lv = 0;
-    while (placed.some(p => p.lv === lv && Math.abs(p.x - px) < 132)) lv++;
-    placed.push({x: px, lv});
     g.strokeStyle = '#E2570C'; g.lineWidth = 5; g.lineCap = 'butt';
     g.beginPath(); g.moveTo(px, barY - 26); g.lineTo(px, barY + 26); g.stroke();
     g.fillStyle = '#fff'; g.beginPath(); g.arc(px, barY, 8, 0, Math.PI*2); g.fill();
     g.strokeStyle = '#E2570C'; g.lineWidth = 4; g.stroke();
-    const ty = barY + 64 + lv * 34;
     g.font = font(25, 800); g.fillStyle = '#111214';
     const label = `${m.label || circ(i + 1)} ${fmt(m.pos)}`;
     const wTxt = g.measureText(label).width;
-    g.fillText(label, Math.max(M, Math.min(W - M - wTxt, px - wTxt / 2)), ty);
+    const lx = Math.max(M, Math.min(W - M - wTxt, px - wTxt / 2));
+    /* v2.4: 글자 실제 폭(measureText)으로 층 분리 — 마크 9개도 겹침 0 */
+    let lv = 0;
+    while (placed.some(p => p.lv === lv && lx < p.x1 + 6 && lx + wTxt > p.x0 - 6)) lv++;
+    placed.push({lv, x0: lx, x1: lx + wTxt});
+    const ty = barY + 64 + lv * 34;
+    g.fillText(label, lx, ty);
     rulerMaxY = Math.max(rulerMaxY, ty);
   });
   if (!(an.marks || []).length){
@@ -2519,14 +3165,16 @@ function makeReportCanvas(){
     if (splicesC.length){
       const spPlaced = []; let sLevels = 1;
       splicesC.forEach(p => {
-        const px = xAtC(p); let lv = 0;
-        while (spPlaced.some(q => q.lv === lv && Math.abs(q.x - px) < 210)) lv++;
-        spPlaced.push({x: px, lv}); sLevels = Math.max(sLevels, lv + 1);
+        const px = xAtC(p);
         const bad = badC.indexOf(p) >= 0;
-        g.font = font(24, 700); g.fillStyle = bad ? '#8A4A05' : '#565D67'; g.textAlign = 'center';
+        g.font = font(24, 700); g.fillStyle = bad ? '#8A4A05' : '#565D67'; g.textAlign = 'left';
         const txt = '이음 ' + fmt(p);
         const wTxt = g.measureText(txt).width;
-        g.fillText(txt, Math.max(M + wTxt / 2, Math.min(W - M - wTxt / 2, px)), ry + lv * 32);
+        const lx = Math.max(M, Math.min(W - M - wTxt, px - wTxt / 2));
+        let lv = 0;
+        while (spPlaced.some(q => q.lv === lv && lx < q.x1 + 6 && lx + wTxt > q.x0 - 6)) lv++;
+        spPlaced.push({lv, x0: lx, x1: lx + wTxt}); sLevels = Math.max(sLevels, lv + 1);
+        g.fillText(txt, lx, ry + lv * 32);
         g.textAlign = 'left';
       });
       ry += (sLevels - 1) * 32 + 34;
@@ -2590,8 +3238,8 @@ function makeReportCanvas(){
   });
   y += ch + 12;
   g.fillStyle = '#565D67'; g.font = font(21, 600);
-  g.fillText(`현장 시방서 기준 270° 기준 (현장 확인)${angSt === 'r' ? ' — 270° 초과(풀박스 검토)' : ''} · 공제값 ${fmt0(ctx.tu)}mm ${isRefTU(state.spec) ? '(참고값)' : '(내 실측값)'} · 굽힘 반경 R ${fmt1(Math.max(ctx.tu - sp.od / 2, 1))}mm`, M, y + 20);
-  y += 48;
+  y = wrapCanvasText(g, `현장 시방서 기준 270° 기준 (현장 확인)${angSt === 'r' ? ' — 270° 초과(풀박스 검토)' : ''} · 공제값 ${fmt0(ctx.tu)}mm ${isRefTU(state.spec) ? '(참고값)' : '(내 실측값)'} · 굽힘 반경 R ${fmt1(Math.max(ctx.tu - sp.od / 2, 1))}mm`, M, y + 20, W - 2*M, 30);
+  y += 26;
 
   // issues
   const issues = blockIssues(state.route).concat(an.issues);
@@ -2801,6 +3449,22 @@ function bindEvents(){
       if (t !== state.quickTab){ state.quickTab = t; renderQuickAll(); updateVars(); }
       return;
     }
+    if (act === 'diagMode'){
+      const v = el.dataset.val === 'sel';
+      state.diagZoom = v;
+      renderRoute();
+      if (v && !selectedBlock() && state.route.length) toast('모눈에서 구간을 탭하면 그 구간만 크게 보여요');
+      return;
+    }
+    if (act === 'toggleS4Custom'){
+      const b = selectedBlock(); if (!b || b.type !== 'saddle4' || !b.beamLinked) return;
+      pushUndo();
+      if (b.beamCustom){ relinkS4(b); toast('이 구간을 기본값(천장 · 보 설정)에 다시 연동했어요'); }
+      else { detachS4(b); toast('이 구간만 따로 설정할 수 있게 기본값 연동을 풀었어요'); }
+      state.editUndoPushed = false;
+      commitRoute();
+      return;
+    }
     if (act === 'qang'){
       const a = parseFloat(el.dataset.ang);
       if (isFinite(a)){ state.quick[state.quickTab].ang = a; saveQuickDebounced(); renderQuickInputs(); renderQuickResults(); }
@@ -2827,6 +3491,10 @@ function bindEvents(){
     if (act === 'clearOutline'){ if (state.outline.length){ state.outline = []; store.set(K.outline, JSON.stringify(state.outline)); renderRoute(); } return; }
     if (act === 'delBlock'){
       const b = selectedBlock(); if (!b) return;
+      const bi0 = state.route.indexOf(b);
+      if (b.type === 'straight' && cornerBlock(state.route[bi0 - 1]) && cornerBlock(state.route[bi0 + 1])){
+        toast('이 일자를 지우면 굽힘 두 개가 한 점에 붙어요 — 굽힘을 지우거나 길이를 조정하세요'); return;
+      }
       pushUndo();
       state.route = state.route.filter(x => x !== b);
       state.selected = null; state.editUndoPushed = false;
@@ -2874,7 +3542,12 @@ function bindEvents(){
     const g = e.target.closest ? e.target.closest('[data-block]') : null;
     if (g){
       const id = g.getAttribute('data-block');
-      if (state.selected !== id){ state.selected = id; state.editUndoPushed = false; renderRoute(); }
+      const nextSel = (state.selected === id) ? null : id;   // v2.4: 같은 구간을 다시 탭하면 선택 해제 → 배관 모양은 자동 전체 보기
+      state.selected = nextSel; state.editUndoPushed = false;
+      renderRoute();
+    } else if (state.selected){
+      state.selected = null; state.editUndoPushed = false;
+      renderRoute();
     }
   });
 
@@ -2891,6 +3564,16 @@ function bindEvents(){
       b[f] = clamp(v, lim[0], lim[1]);
       saveRouteDebounced();
       renderRoute();
+      return;
+    }
+    if (el.dataset && el.dataset.s4key){
+      const b = selectedBlock(); if (!b || b.type !== 'saddle4' || !b.beamLinked) return;
+      const k = el.dataset.s4key; const v = sanitizeDigits(el); if (v === '') return;
+      const lim = BEAM_CLAMP[k] || [0, 10000];
+      if (!state.editUndoPushed){ pushUndo(); state.editUndoPushed = true; }
+      if (!b.beamCustom) detachS4(b);            // 값을 고치는 순간 이 구간만 개별 설정으로
+      b.beamCustom[k] = clamp(v, lim[0], lim[1]);
+      saveRouteDebounced(); syncBeamBlocks(); renderRoute(); refreshEditorStats();
       return;
     }
     if (el.dataset && el.dataset.bkey){
@@ -2946,6 +3629,10 @@ function bindEvents(){
     if (t.id === 'ed-len' || t.id === 'ed-H' || t.id === 'ed-W'){
       state.editUndoPushed = false;
       if (t.value === '') renderRoute();   // restore empty field from model
+    }
+    if (t.dataset && t.dataset.s4key){
+      state.editUndoPushed = false;
+      if (t.value === '') renderRoute();
     }
     if (t.dataset && t.dataset.bkey && t.value === '') refreshBeamCard();
     if (t.dataset && t.dataset.qkey && t.value === '') renderQuickInputs();
@@ -3154,6 +3841,11 @@ function init(){
   if (state.screen === 'quick') renderQuickAll();
   if (state.screen === 'route') renderRoute();
   updateVars();
+  if (state.routeRepaired){
+    state.routeRepaired = 0;
+    saveRoute();
+    setTimeout(function(){ toast('붙어 있던 굽힘 사이에 일자 500mm를 넣어 떼어 놓았어요'); }, 300);
+  }
   let rzTimer = null;
   window.addEventListener('resize', function(){
     clearTimeout(rzTimer);
