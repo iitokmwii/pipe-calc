@@ -1973,38 +1973,53 @@ function routeCanvasSVG(chain, an){
     s += `<circle cx="${a.x}" cy="${a.y}" r="${(vw*0.012).toFixed(2)}" fill="#C9281C" stroke="#fff" stroke-width="${(vw*0.004).toFixed(2)}"/>`;
     s += `<circle cx="${be.x}" cy="${be.y}" r="${(vw*0.012).toFixed(2)}" fill="#1D4ED8" stroke="#fff" stroke-width="${(vw*0.004).toFixed(2)}"/>`;
     [['A', a.x, a.y, '#C9281C'], ['B', be.x, be.y, '#1D4ED8']].forEach(it => {
+      /* v2.4: 점 옆(같은 줄) → 아래 → 위 순서로 가까운 자리를 찾는다 — 멀리 밀려 내려가지 않게 */
+      const gx = vw * 0.014, gy = vw * 0.012;
+      const cands = [
+        [it[1] + gx, it[2] + gy * 0.6, 'start'], [it[1] - gx, it[2] + gy * 0.6, 'end'],
+        [it[1], it[2] + vw * 0.048, 'middle'], [it[1] + gx, it[2] - gy * 0.6, 'start'], [it[1] - gx, it[2] - gy * 0.6, 'end'],
+        [it[1], it[2] - vw * 0.038, 'middle']
+      ];
+      for (let k = 1; k <= 8; k++){ cands.push([it[1], it[2] + vw * 0.048 + k * CFS * 1.35, 'middle']); cands.push([it[1], it[2] - vw * 0.038 - k * CFS * 1.35, 'middle']); }
       let placedAB = false;
-      for (let k = 1; k <= 14 && !placedAB; k++){
-        const dy = vw * 0.050 + ((k % 2) ? 1 : -1) * Math.ceil(k / 2) * CFS * 1.35;
-        const bb = boxAt(it[0], CFS, it[1], it[2] + dy, 'middle');
-        if (!blockersOf(bb, padT).length){ putLbl(it[0], CFS, it[1], it[2] + dy, 'middle', it[3]); placedAB = true; }
+      for (const c of cands){
+        if (blockersOf(boxAt(it[0], CFS, c[0], c[1], c[2]), padT).length) continue;
+        putLbl(it[0], CFS, c[0], c[1], c[2], it[3]); placedAB = true; break;
       }
-      if (!placedAB) putLbl(it[0], CFS, it[1], it[2] + vw * 0.050, 'middle', it[3]);
+      if (!placedAB) putLbl(it[0], CFS, it[1], it[2] + vw * 0.048, 'middle', it[3]);
     });
   }
 
-  // 3) 일자 구간 길이 — 관 옆 빈 줄 (충돌하면 한 줄씩 내림 / 세로 구간은 가장자리에서 안쪽으로)
+  // 3) 일자 구간 길이 — 관 옆 빈 줄. 자리가 없으면 관을 따라 조금씩 옮기며 빈 곳을 찾는다 (겹침 0)
   straightLbls.forEach(L => {
     const txt = fmt(L.len);
+    const shifts = [0, 0.10, -0.10, 0.22, -0.22, 0.34, -0.34];
+    let placedL = false;
     if (L.horiz){
-      let y = L.my + vw * 0.050;
-      let b = boxAt(txt, CFS, L.mx, y, 'middle');
-      let g = 0;
-      while (blockersOf(b, padT).length && g++ < 10){ y += CFS * 1.35; b = boxAt(txt, CFS, L.mx, y, 'middle'); }
-      putLbl(txt, CFS, L.mx, y, 'middle', '#111214');
+      for (let k = 0; k < 12 && !placedL; k++){
+        const dy = vw * 0.050 + ((k % 2) ? 1 : -1) * (k ? Math.ceil(k / 2) : 0) * CFS * 1.35;
+        for (const sh of shifts){
+          if (blockersOf(boxAt(txt, CFS, L.mx + sh * L.len, L.my + dy, 'middle'), padT).length) continue;
+          putLbl(txt, CFS, L.mx + sh * L.len, L.my + dy, 'middle', '#111214'); placedL = true; break;
+        }
+      }
+      if (!placedL) putLbl(txt, CFS, L.mx, L.my + vw * 0.050, 'middle', '#111214');
     } else {
       const w = estW(txt, CFS);
       const side0 = (L.mx + vw * 0.012 + w > vx + vw * 0.985) ? -1 : 1;
-      let placedV = false;
       [side0, -side0].forEach(function(side){
+        if (placedL) return;
         const anchor = side > 0 ? 'start' : 'end';
-        const x = L.mx + side * vw * 0.012;
-        for (let k = 0; k < 8 && !placedV; k++){
-          const y = L.my + CFS * 0.30 + ((k % 2) ? 1 : -1) * (k ? Math.ceil(k / 2) : 0) * CFS * 1.35;
-          if (!blockersOf(boxAt(txt, CFS, x, y, anchor), padT).length){ putLbl(txt, CFS, x, y, anchor, '#111214'); placedV = true; }
+        for (let k = 0; k < 12 && !placedL; k++){
+          const dy = ((k % 2) ? 1 : -1) * Math.ceil(k / 2) * CFS * 1.35;
+          for (const sh of shifts){
+            const x = L.mx + side * vw * 0.012, y = L.my + CFS * 0.30 + dy + sh * L.len;
+            if (blockersOf(boxAt(txt, CFS, x, y, anchor), padT).length) continue;
+            putLbl(txt, CFS, x, y, anchor, '#111214'); placedL = true; break;
+          }
         }
       });
-      if (!placedV){ const side = side0; putLbl(txt, CFS, L.mx + side * vw * 0.012, L.my + CFS * 0.30, side > 0 ? 'start' : 'end', '#111214'); }
+      if (!placedL) putLbl(txt, CFS, L.mx + side0 * vw * 0.012, L.my + CFS * 0.30, side0 > 0 ? 'start' : 'end', '#111214');
     }
   });
 
