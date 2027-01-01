@@ -175,9 +175,17 @@ svg .lbl.end{font-size:calc(15px*var(--fz));font-weight:800;stroke-width:3px}
 
 /* ---------- route builder ---------- */
 #screen-route{width:100%}
-.route-layout{display:flex;flex-direction:column;gap:10px;padding:10px var(--side) calc(var(--bar-h, 132px) + 18px + env(safe-area-inset-bottom));max-width:min(100%, 1400px);margin:0 auto;width:100%}
-.r-left,.r-right{display:contents}
-.canvas-card{order:1}.beam-card{order:2}.obstacle-card{order:3}.editor-card{order:4}.diagram-card{order:5}.ruler-card{order:6}.summary-card{order:7}.report-card{order:8}
+/* v2.9: 한 화면 재배치 — 모바일(<900): ① 도면 → ② 조립·편집(버튼 → 구간 편집) → 설정·결과 */
+.route-layout{display:flex;flex-direction:column;gap:10px;padding:10px var(--side) calc(18px + env(safe-area-inset-bottom));max-width:min(100%, 1400px);margin:0 auto;width:100%}
+.rt-top,.rt-bottom,.panel2,.rt-col{display:contents}
+.canvas-card{order:1}.actionbar{order:2}.editor-card{order:3}.beam-card{order:4}.obstacle-card{order:5}.diagram-card{order:6}.ruler-card{order:7}.summary-card{order:8}.report-card{order:9}
+.p1top{display:flex;align-items:center;gap:8px;margin-bottom:8px;flex-wrap:wrap;min-width:0}
+.p1top .vtabs{margin-bottom:0}
+.pnum{flex:none;width:24px;height:24px;border-radius:999px;background:var(--key);color:#fff;display:inline-flex;align-items:center;justify-content:center;font-size:calc(14px*var(--fz));font-weight:800;line-height:1}
+.p1lab{font-size:calc(16px*var(--fz));font-weight:800;letter-spacing:-.01em;white-space:nowrap}
+.p2head{display:flex;align-items:center;gap:7px;min-width:0;margin-bottom:1px}
+.p2lab{font-size:calc(16px*var(--fz));font-weight:800;letter-spacing:-.01em;white-space:nowrap}
+.p2cap{margin-left:auto;font-size:calc(14px*var(--fz));color:var(--quiet);font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0}
 .ctools{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:8px;min-width:0}
 .canvas-wrap{background:#FBFCFD;border-radius:12px;overflow:hidden;box-shadow:inset 0 0 0 1px var(--line);min-width:0}
 .canvas-wrap svg{width:100%;height:auto;touch-action:manipulation}
@@ -204,8 +212,7 @@ svg .lbl.end{font-size:calc(15px*var(--fz));font-weight:800;stroke-width:3px}
 .steps{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;margin-top:7px}
 .steps button{height:46px;border-radius:10px;background:var(--fill);font-weight:800;font-size:calc(15px*var(--fz))}
 .derived{font-size:calc(14px*var(--fz));color:var(--quiet);font-weight:600;margin-top:7px;line-height:1.5}
-.actionbar{position:fixed;left:0;right:0;bottom:0;z-index:28;background:#fff;border-top:1px solid var(--line);
-  padding:7px 10px calc(7px + env(safe-area-inset-bottom));display:flex;flex-direction:column;gap:6px}
+.actionbar{background:#fff;border-radius:var(--r);padding:10px 14px 11px;display:flex;flex-direction:column;gap:6px;min-width:0}
 .blkrow{display:grid;grid-template-columns:repeat(5,1fr);gap:5px}
 .blk{height:56px;border-radius:11px;background:var(--fill);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1px;font-size:calc(14px*var(--fz));font-weight:800;line-height:1.15}
 .blk svg{width:22px;height:22px}
@@ -232,15 +239,16 @@ svg .lbl.end{font-size:calc(15px*var(--fz));font-weight:800;stroke-width:3px}
 .report-memo{width:100%;height:48px;border:0;border-radius:12px;background:var(--fill);padding:0 13px;font:inherit;font-size:calc(15px*var(--fz));font-weight:600;color:var(--text)}
 .report-memo:focus{outline:none;background:#fff;box-shadow:inset 0 0 0 2px var(--key)}
 .report-btn{width:100%;margin-top:9px;height:54px;font-size:calc(16px*var(--fz));border-radius:13px}
-@media (min-width:768px){
-  .route-layout{display:grid;grid-template-columns:minmax(0,1.12fr) minmax(0,1fr);gap:12px 14px;padding:12px var(--side) calc(16px + env(safe-area-inset-bottom));align-items:start}
-  .r-left,.r-right{display:flex;flex-direction:column;gap:12px;min-width:0}
-  .r-left{grid-column:1;grid-row:1}
-  .r-right{grid-column:2;grid-row:1}
-  .canvas-card{order:1}.diagram-card{order:2}.ruler-card{order:3}
-  .beam-card{order:1}.obstacle-card{order:2}.editor-card{order:3}
-  .actionbar{order:4;position:static;border-top:0;padding:0;background:transparent;gap:8px}
-  .summary-card{order:5}.report-card{order:6}
+/* v2.9: iPad 가로·데스크톱(≥900px) — Row1 [① 도면 57% | ② 조립·편집 43%] · Row2 [확대 도면·줄자 | 설정·결과] */
+@media (min-width:900px){
+  .route-layout{display:flex;flex-direction:column;gap:12px;padding:10px var(--side) calc(16px + env(safe-area-inset-bottom));align-items:stretch}
+  .rt-top,.rt-bottom{display:grid;grid-template-columns:minmax(0,57fr) minmax(0,43fr);gap:12px 14px;align-items:start}
+  .panel2{display:flex;flex-direction:column;gap:10px;min-width:0;order:0}
+  .rt-bottom .rt-col{display:flex;flex-direction:column;gap:12px;min-width:0;order:0}
+  .rt-top .canvas-card{order:0;position:sticky;top:calc(var(--hdr, 74px) + 8px)}
+  .rt-col .card{order:0}
+  .actionbar{order:0;padding:10px 12px 12px}
+  .editor-card{order:0}
   .blk{height:58px;font-size:calc(14px*var(--fz))}
   .blk svg{width:24px;height:24px}
   .dir{height:52px}
@@ -281,7 +289,7 @@ svg .lbl.end{font-size:calc(15px*var(--fz));font-weight:800;stroke-width:3px}
 /* ---------- toast ---------- */
 .toast{position:fixed;left:50%;bottom:calc(var(--bar-h, 0px) + env(safe-area-inset-bottom) + 78px);transform:translate(-50%, 10px);background:#111214;color:#fff;font-size:calc(15px*var(--fz));font-weight:700;padding:9px 14px;border-radius:999px;opacity:0;pointer-events:none;transition:opacity .18s ease-out, transform .18s ease-out;z-index:70;max-width:88vw;text-align:center;line-height:1.4}
 .toast.show{opacity:1;transform:translate(-50%,0)}
-body.kb #actionbar, body.kb .carrybar{display:none}
+body.kb .carrybar{display:none}
 
 /* ---------- v2 additions ---------- */
 html.bigfont{--fz:1.18}
@@ -325,6 +333,15 @@ svg .rtxt.blue{fill:#2563EB;font-weight:800}
 .beam-grid .label{font-size:calc(14px*var(--fz));line-height:1.3;margin-bottom:3px}
 .beam-grid .num{height:48px;font-size:calc(20px*var(--fz));padding:0 10px}
 .beambadge{margin-top:9px;background:var(--green-bg);color:var(--green-t);border-radius:var(--rs);padding:9px 11px;font-size:calc(15px*var(--fz));font-weight:800;line-height:1.42}
+/* v2.9: 천장·보 설정 — 1줄 요약 접이식(기본 접힘) · H/W 요약 칩은 접혀 있어도 항상 표시 */
+.beamsum{display:grid;grid-template-columns:minmax(0,1fr) auto;grid-template-areas:"t r" "s s";align-items:center;gap:1px 8px;width:100%;min-height:48px;text-align:left;padding:0}
+.beamsum-t{grid-area:t;min-width:0}
+.beamsum-t b{font-size:calc(16px*var(--fz));font-weight:800;letter-spacing:-.01em;white-space:nowrap}
+.beamsum-s{grid-area:s;font-size:calc(14px*var(--fz));color:var(--quiet);font-weight:700;line-height:1.3}
+.beamsum-r{grid-area:r;display:flex;align-items:center;gap:5px;flex:none}
+.hwchip{background:var(--green-bg);color:var(--green-t);border-radius:999px;padding:5px 10px;font-size:calc(14px*var(--fz));font-weight:800;white-space:nowrap}
+.bs-caret{width:22px;text-align:center;color:var(--quiet);font-size:calc(15px*var(--fz));font-weight:800}
+.beam-body{margin-top:9px}
 .beampass{margin-top:7px;background:var(--green-bg);color:var(--green-t);border-radius:var(--rs);padding:9px 11px;font-size:calc(15px*var(--fz));font-weight:800;line-height:1.42}
 
 /* ---------- v2.3: 설치 평면 · ¼바퀴 안내 · 관별 마킹 · 이음매 여유 ---------- */
@@ -503,10 +520,13 @@ svg .zlbl.hot{animation:dimflash .5s ease-in-out 4}
 
 /* ---------- v2.8: A끝 앞에 추가 · 벽·바닥 띄움 · 따라 꺾기 ---------- */
 .addend{display:flex;gap:5px;align-items:stretch;flex-wrap:wrap}
-.addend .ae{flex:1 1 30%;height:44px;border-radius:11px;background:var(--fill);font-size:calc(14px*var(--fz));font-weight:800;white-space:nowrap;padding:0 6px;color:var(--quiet);min-width:0}
+.addend .ae{flex:1 1 30%;height:44px;border-radius:11px;background:var(--fill);font-size:calc(14px*var(--fz));font-weight:800;white-space:nowrap;padding:0 2px;color:var(--quiet)}
 .addend .ae.on{background:var(--key);color:#fff}
 .addend .ae[data-val="A"].on{background:var(--accent)}
-.addend .aeflip{flex:0 1 auto;height:44px;padding:0 10px;border-radius:11px;background:var(--amber-bg);color:var(--amber-t);font-size:calc(14px*var(--fz));font-weight:800;white-space:nowrap}
+.addend .aeflip{flex:0 1 auto;height:44px;padding:0 4px;border-radius:11px;background:var(--amber-bg);color:var(--amber-t);font-size:calc(14px*var(--fz));font-weight:800;white-space:nowrap}
+.fl-short{display:none}
+/* v2.9: 폭 420px 이하(폰)에서는 세 버튼이 한 줄에 글자 잘림 없이 들어가게 뒤집기 라벨을 줄임 (aria-label 은 그대로 A↔B 뒤집기) */
+@media (max-width:420px){ .fl-long{display:none} .fl-short{display:inline} }
 .gbtn-inline{height:38px;padding:0 12px;border-radius:999px;background:var(--accent);color:#fff;font-size:calc(14px*var(--fz));font-weight:800;white-space:nowrap;flex:none}
 .ctools .chip.guide{background:var(--accent);color:#fff}
 .ruler-tools{display:flex;align-items:center;gap:8px;flex-wrap:wrap;justify-content:flex-end}
@@ -643,11 +663,15 @@ svg .zlbl.hot{animation:dimflash .5s ease-in-out 4}
 
   <section id="screen-route" class="screen" hidden>
     <div class="route-layout">
-      <div class="r-left">
+      <!-- v2.9 Row 1: ① 도면 (57%) | ② 조립·편집 (43%) — iPad 첫 화면 스크롤 0 -->
+      <div class="rt-top">
         <div class="card canvas-card">
-          <div class="vtabs" role="tablist" aria-label="보기 방식">
-            <button id="view2d" class="on" data-act="viewMode" data-val="2d" role="tab">2D 편집</button>
-            <button id="view3dBtn" data-act="viewMode" data-val="3d" role="tab">3D 입체</button>
+          <div class="p1top">
+            <span class="pnum" aria-hidden="true">①</span><span class="p1lab">도면</span>
+            <div class="vtabs" role="tablist" aria-label="보기 방식">
+              <button id="view2d" class="on" data-act="viewMode" data-val="2d" role="tab">2D 편집</button>
+              <button id="view3dBtn" data-act="viewMode" data-val="3d" role="tab">3D 입체</button>
+            </div>
           </div>
           <div class="ctools" id="ctools">
             <button class="chip guide" id="btnGuide" data-act="openGuide">🪜 따라 꺾기</button>
@@ -673,35 +697,13 @@ svg .zlbl.hot{animation:dimflash .5s ease-in-out 4}
           <div class="v3note" id="v3note" hidden></div>
           <div class="hint" id="canvasHint"></div>
         </div>
-        <div class="card diagram-card">
-          <div class="card-h"><span id="diagramTitle">배관 모양 · A끝 → B끝</span>
-            <div class="diagram-tools">
-              <button id="diagBigBtn" class="chip sm" data-act="openZoom">크게 보기</button>
-              <div class="dtoggle" role="tablist" aria-label="배관 모양 보기">
-                <button id="diagFull" data-act="diagMode" data-val="full" role="tab">전체 보기</button>
-                <button id="diagSel" data-act="diagMode" data-val="sel" role="tab">선택 확대</button>
-              </div>
-            </div>
-          </div>
-          <div id="routeDiagram"></div>
-          <div class="legend"><span class="lg-a">A끝</span><span class="lg-b">B끝</span><span id="diagramLegendTxt">● 굽힘 시작 마크 ① ② ③ (A끝 기준 누적 mm)</span></div>
-        </div>
-        <div class="card ruler-card">
-          <div class="card-h"><span id="rulerTitle">곧은 관 마킹 줄자</span>
-            <span class="ruler-tools"><span class="cap">A끝 빨강 → B끝 파랑</span><button type="button" class="gbtn-inline" data-act="openGuide">🪜 따라 꺾기</button></span>
-          </div>
-          <div id="routeRuler"></div>
-        </div>
-      </div>
-      <div class="r-right">
-        <div class="card beam-card" id="beamCard"></div>
-        <div class="card obstacle-card" id="obstacleCard"></div>
-        <div class="card editor-card" id="editorCard"></div>
+        <div class="panel2" id="panel2">
         <div class="actionbar" id="actionbar">
+          <div class="p2head"><span class="pnum" aria-hidden="true">②</span><span class="p2lab">조립 · 편집</span><span class="p2cap">방향·구간 편집</span></div>
           <div class="addend" role="tablist" aria-label="이어 붙이는 끝">
             <button type="button" class="ae" role="tab" data-act="addEnd" data-val="A" aria-selected="false">← A끝 앞에 추가</button>
             <button type="button" class="ae on" role="tab" data-act="addEnd" data-val="B" aria-selected="true">B끝 뒤에 추가 →</button>
-            <button type="button" class="aeflip" data-act="flipAB" aria-label="A끝과 B끝 뒤집기">⇄ A↔B 뒤집기</button>
+            <button type="button" class="aeflip" data-act="flipAB" aria-label="A끝과 B끝 뒤집기 (A↔B)"><span class="fl-long">⇄ A↔B 뒤집기</span><span class="fl-short" aria-hidden="true">⇄ 뒤집기</span></button>
           </div>
           <div class="blkrow">
             <button class="blk" data-act="add" data-type="straight">
@@ -735,8 +737,38 @@ svg .zlbl.hot{animation:dimflash .5s ease-in-out 4}
             <button class="undo" data-act="undo">↶ 되돌리기</button>
           </div>
         </div>
+        <div class="card editor-card" id="editorCard"></div>
+        </div>
+      </div>
+      <!-- v2.9 Row 2: 확대 도면·절단 줄자 | 천장·보 설정·보/기둥·재료·작업지시서 -->
+      <div class="rt-bottom">
+        <div class="rt-col rt-col-left">
+        <div class="card diagram-card">
+          <div class="card-h"><span id="diagramTitle">배관 모양 · A끝 → B끝</span>
+            <div class="diagram-tools">
+              <button id="diagBigBtn" class="chip sm" data-act="openZoom">크게 보기</button>
+              <div class="dtoggle" role="tablist" aria-label="배관 모양 보기">
+                <button id="diagFull" data-act="diagMode" data-val="full" role="tab">전체 보기</button>
+                <button id="diagSel" data-act="diagMode" data-val="sel" role="tab">선택 확대</button>
+              </div>
+            </div>
+          </div>
+          <div id="routeDiagram"></div>
+          <div class="legend"><span class="lg-a">A끝</span><span class="lg-b">B끝</span><span id="diagramLegendTxt">● 굽힘 시작 마크 ① ② ③ (A끝 기준 누적 mm)</span></div>
+        </div>
+        <div class="card ruler-card">
+          <div class="card-h"><span id="rulerTitle">곧은 관 마킹 줄자</span>
+            <span class="ruler-tools"><span class="cap">A끝 빨강 → B끝 파랑</span><button type="button" class="gbtn-inline" data-act="openGuide">🪜 따라 꺾기</button></span>
+          </div>
+          <div id="routeRuler"></div>
+        </div>
+        </div>
+        <div class="rt-col rt-col-right">
+        <div class="card beam-card" id="beamCard"></div>
+        <div class="card obstacle-card" id="obstacleCard"></div>
         <div class="card summary-card" id="summaryCard"></div>
         <div class="card report-card" id="reportCard"></div>
+        </div>
       </div>
     </div>
   </section>
@@ -781,14 +813,15 @@ svg .zlbl.hot{animation:dimflash .5s ease-in-out 4}
 <script>
 'use strict';
 /* =========================================================
-   전선관 배관 계산기 v2.8 — 오프라인 · 카메라 없음 · self-contained
-   (v2.8: [A끝 앞에 추가] / [B끝 뒤에 추가] 토글 + [⇄ A↔B 뒤집기](천장 보 거리 자동 재계산) ·
-          [벽·바닥 띄움 설정] 접이식(벽~파이프 · 바닥~파이프 띄움, 3D 좌표·안내 반영) ·
-          🪜 따라 꺾기 — 1단계씩 레고 설명서식 안내 (줄자 마크 순서대로 선 긋기 → 벤더 맞추기 → 꺾기 방향, 부속 모드는 엘보 순서))
+   전선관 배관 계산기 v2.9 — 오프라인 · 카메라 없음 · self-contained
+   (v2.9: 한 화면 UX 재배치 — ① 도면(57%) + ② 조립·편집(43%: 끝 선택·일자/굽힘/새들·방향·되돌리기·구간 편집)을
+          iPad 가로 첫 화면에 나란히 고정(스크롤 0) · 모바일도 ① 도면 바로 아래 ② 버튼 ·
+          천장·보 설정은 1줄 요약 접이식(기본 접힘 · H/W 요약 칩) + 펼치면 기존 5칸·벽·바닥 띄움 그대로 ·
+          v2.8 [A끝 앞에 추가]/[B끝 뒤에 추가]/[⇄ A↔B 뒤집기] · 🪜 따라 꺾기 모두 보존)
    ========================================================= */
 
 /* ---------- constants ---------- */
-const APP_VERSION = '2.8';
+const APP_VERSION = '2.9';
 const SPEC_GROUPS = [
   {id:'G', name:'후강(G)', sub:'두꺼운 강관 · 현장 기본', items:['G16','G22','G28','G36']},
   {id:'C', name:'박강(C)', sub:'얇은 강관 · 나사 있음', items:['C19','C25','C31','C39']},
@@ -1075,6 +1108,7 @@ const state = {
   addEnd: store.get(K.addEnd) === 'A' ? 'A' : 'B',   // 이어 붙이는 끝: 'A' = A끝 앞에 추가 / 'B' = B끝 뒤에 추가
   roomGap: loadRoomGap(),                             // 벽~파이프 띄움 · 바닥~파이프 띄움 (mm)
   roomGapOpen: false,                                 // [벽·바닥 띄움 설정] 펼침 여부
+  beamOpen: false,                                    // v2.9: [천장 · 보 설정] 펼침 여부 (기본 = 1줄 요약 접힘)
   guide: null                                         // 🪜 따라 꺾기 상태 {steps, idx, ...}
 };
 (function initRoute(){
@@ -3601,11 +3635,8 @@ function toast(msg){
 function updateVars(){
   const top = $('#topbar');
   if (top) document.documentElement.style.setProperty('--hdr', top.offsetHeight + 'px');
-  let bh = 0;
-  if (state.screen === 'route' && window.innerWidth < 768){
-    const bar = $('#actionbar'); if (bar) bh = bar.offsetHeight;
-  }
-  document.documentElement.style.setProperty('--bar-h', bh + 'px');
+  /* v2.9: ② 조립·편집 바가 화면 흐름 안으로 들어와 고정 하단 바가 없다 */
+  document.documentElement.style.setProperty('--bar-h', '0px');
 }
 function renderHeader(){
   document.body.dataset.screen = state.screen;
@@ -3890,12 +3921,27 @@ function roomGapHTML(){
   h += `</div>`;
   return h;
 }
+/* v2.9: 접혀 있을 때 보여 주는 1줄 요약 — 천장 이격 · 보 높이×폭 · 여유(밑/옆) */
+function beamSummaryText(){
+  const bm = state.beam;
+  return `천장 이격 ${fmt0(bm.pipeOffset)} · 보 ${fmt0(bm.beamHeight)}×${fmt0(bm.beamWidth)} · 여유 ${fmt0(bm.clearance)}/${fmt0(bm.sideClearance || 0)}`;
+}
+/* v2.9: 실시간 자동 계산 H·W 요약 칩 (접혀 있어도 항상 보임) */
+function beamHWChipText(){
+  return `H ${fmt0(beamH())} · W ${fmt0(beamW())}`;
+}
 function beamCardHTML(){
   const bm = state.beam;
   const W = beamW();
+  const open = !!state.beamOpen;
   const f = (key, label) => `<label><span class="label">${label}</span><input id="bm-${key}" class="num" data-bkey="${key}" type="text" inputmode="numeric" pattern="[0-9]*" autocomplete="off" value="${bm[key]}"></label>`;
-  return `<div class="card-h"><span>천장 · 보 설정</span><span class="cap">4점 새들 기본값 · 구간별 개별 설정 가능</span></div>
-    <div class="beam-grid">
+  let h = `<button type="button" class="beamsum" id="beamSumBtn" data-act="toggleBeamSet" aria-expanded="${open ? 'true' : 'false'}" aria-controls="beamBody">` +
+    `<span class="beamsum-t"><b>천장 · 보 설정</b></span>` +
+    `<span class="beamsum-r"><span class="hwchip" id="beamHWChip">${beamHWChipText()}</span><span class="bs-caret">${open ? '▴' : '▾'}</span></span>` +
+    `<span class="beamsum-s" id="beamSumTxt">${beamSummaryText()}</span>` +
+    `</button>`;
+  h += `<div class="beam-body" id="beamBody"${open ? '' : ' hidden'}>` +
+    `<div class="beam-grid">
       ${f('pipeOffset', '천장~파이프 이격 (mm)')}
       ${f('beamHeight', '보 높이 (천장→보 밑, mm)')}
       ${f('beamWidth', '보 폭 (가로, mm)')}
@@ -3904,11 +3950,18 @@ function beamCardHTML(){
     </div>
     <div class="cap" style="margin-top:5px"><b>보 옆 띄움</b>: 예) 보 옆에서 20~50mm씩 띄우기 — 보 양옆으로 각각 이만큼 띄운 폭으로 새들을 만듭니다. 지금 값이 ${fmt0(bm.sideClearance || 0)}mm면 <b>보 폭 ${fmt0(bm.beamWidth)} + 옆 띄움 ${fmt0(bm.sideClearance || 0)}×2 = ${fmt0(W)}mm</b> 로 꺾습니다.</div>
     <div id="beamBadge">${beamBadgeHTML()}</div>
-    <div class="cap" style="margin-top:6px">천장 줄에 맞붙은 보 밑으로 파이프가 지나가도록 4점 새들의 깊이·폭을 자동 계산하는 <b>기본값</b>입니다 (옆 띄움은 보 양쪽으로 각각 더해집니다). 보가 구간마다 다르면 모눈에서 그 4점 새들을 탭해 그 구간만 따로 고치세요. 이 값은 이 기기에 저장됩니다.</div>` + roomGapHTML();
+    <div class="cap" style="margin-top:6px">천장 줄에 맞붙은 보 밑으로 파이프가 지나가도록 4점 새들의 깊이·폭을 자동 계산하는 <b>기본값</b>입니다 (옆 띄움은 보 양쪽으로 각각 더해집니다). 보가 구간마다 다르면 모눈에서 그 4점 새들을 탭해 그 구간만 따로 고치세요. 이 값은 이 기기에 저장됩니다.</div>` +
+    `</div>`;
+  /* 벽·바닥 띄움 설정은 접혀 있어도 바로 보이게 그대로 둔다 (v2.8 유지) */
+  h += roomGapHTML();
+  return h;
 }
 function updateBeamBadge(){
   const el = $('#beamBadge');
   if (el) el.innerHTML = beamBadgeHTML();
+  /* v2.9: 입력 중에도 1줄 요약·H/W 칩 실시간 갱신 */
+  const st = $('#beamSumTxt'); if (st) st.textContent = beamSummaryText();
+  const hw = $('#beamHWChip'); if (hw) hw.textContent = beamHWChipText();
 }
 function refreshBeamCard(){
   const bc = $('#beamCard'); if (!bc) return;
@@ -5171,6 +5224,7 @@ function bindEvents(){
     if (act === 'addEnd'){ setAddEnd(el.dataset.val); return; }
     if (act === 'flipAB'){ flipRouteAB(); return; }
     if (act === 'toggleRoomGap'){ state.roomGapOpen = !state.roomGapOpen; renderRoute(); return; }
+    if (act === 'toggleBeamSet'){ state.beamOpen = !state.beamOpen; renderRoute(); return; }
     if (act === 'openGuide'){ guideOpen(); return; }
     if (act === 'closeGuide'){ guideClose(); return; }
     if (act === 'guidePrev'){ guideGo(-1); return; }
