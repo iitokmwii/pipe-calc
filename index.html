@@ -218,7 +218,7 @@ svg .lbl.end{font-size:calc(19px*var(--fz));font-weight:800;stroke-width:3px}
 .blk svg{width:22px;height:22px}
 .blk:active{background:var(--fill2)}
 .dpad{display:flex;gap:5px}
-.dirs{display:grid;grid-template-columns:repeat(4,1fr);gap:5px;flex:1}
+.dirs{display:grid;grid-template-columns:repeat(3,1fr);gap:5px;flex:1}
 .dir{height:48px;border-radius:11px;background:var(--key);color:#fff;font-size:calc(20px*var(--fz));font-weight:800}
 .undo{height:48px;padding:0 12px;border-radius:11px;background:var(--fill);font-size:calc(15px*var(--fz));font-weight:800;white-space:nowrap;flex:none}
 .undo:disabled{opacity:.4}
@@ -667,11 +667,11 @@ svg .zlbl.hot{animation:dimflash .5s ease-in-out 4}
   .blkrow .blk{height:56px}
   .dirhead .dsub{display:none}
   .dirs{gap:4px}
-  .dirs .dir{height:56px;flex-direction:column;gap:0;padding:2px 0}
-  .dirs .dir .darr{font-size:calc(19px*var(--fz))}
-  .dirs .dir .dword{font-size:calc(14px*var(--fz));letter-spacing:-.06em;line-height:1.12}
-  .dirs .dir .dparen{display:block}
-  .undo{height:56px;align-self:center}
+  .dirs .dir{height:48px;flex-direction:row;gap:3px;padding:2px 0}
+  .dirs .dir .darr{font-size:calc(17px*var(--fz))}
+  .dirs .dir .dword{font-size:calc(15px*var(--fz));letter-spacing:-.06em;line-height:1.12}
+  .undo{height:48px;align-self:center;width:58px;padding:0 2px;font-size:calc(13px*var(--fz));letter-spacing:-.06em;line-height:1.15;white-space:normal;text-align:center}
+  .dpad{align-items:center}
 }
 /* v3.2 ③: 폰(<640px) 따라 꺾기 — 3줄 + 반바퀴 배지 + 왕버튼이 375×812 한 화면에 (스크롤 0) */
 @media (max-width:639px){
@@ -704,15 +704,61 @@ svg .zlbl.hot{animation:dimflash .5s ease-in-out 4}
   .gbtn{height:52px;font-size:calc(18px*var(--fz))}
   .gbtn.ghost{font-size:calc(16px*var(--fz))}
 }
+/* v3.3: 6방향(3×2) 버튼 · 예시 띠 · 3D 안내 칩 · 작업 목록 · 실측 도우미 · 엘보 개수 세기 전용 */
+.dirs .dir{height:52px}
+.dirs .dir .dword{font-size:calc(15px*var(--fz))}
+.dpad .undo{align-self:center;height:52px}
+.sampleband{display:flex;align-items:center;justify-content:space-between;gap:8px;background:var(--amber-bg);color:var(--amber-t);border-radius:10px;padding:6px 10px;margin:0 0 7px;font-size:calc(15px*var(--fz));font-weight:800;letter-spacing:-.02em}
+.sampleband button{height:38px;padding:0 12px;border-radius:999px;background:#fff;color:var(--amber-t);font-size:calc(15px*var(--fz));font-weight:800;white-space:nowrap;box-shadow:inset 0 0 0 1.5px #E3B566;flex:none}
+.vcaprow{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap}
+.vcaprow .viewcap{margin:-3px 0 7px}
+.depthchip{display:inline-flex;align-items:center;gap:4px;min-height:34px;padding:0 10px;border-radius:999px;background:#E7EEFC;color:#123A8C;font-size:calc(14px*var(--fz));font-weight:800;white-space:nowrap}
+.depthchip b{font-weight:800}
+.depth-badge{font-weight:800}
+/* 작업 여러 개 저장 바 (길 만들기 상단) */
+.jobbar{display:flex;flex-direction:column;gap:5px;padding:7px 8px;border-radius:12px;background:#F7F8FA;box-shadow:inset 0 0 0 1px var(--line)}
+.jobline{display:flex;align-items:center;gap:5px;min-width:0}
+.jobline .joblab{font-size:calc(14px*var(--fz));font-weight:800;color:var(--quiet);white-space:nowrap;flex:none}
+.jobline .jobname{flex:1;min-width:0;height:40px;border-radius:10px;background:#fff;box-shadow:inset 0 0 0 1.5px var(--line);padding:0 8px;font-size:calc(16px*var(--fz));font-weight:800;color:var(--text)}
+.jobline .jbtn{height:40px;padding:0 11px;border-radius:10px;background:var(--key);color:#fff;font-size:calc(14px*var(--fz));font-weight:800;white-space:nowrap;flex:none}
+.jobline .jbtn.ghost{background:var(--fill);color:var(--text);box-shadow:inset 0 0 0 1px var(--line)}
+.joblist{display:flex;gap:5px;overflow-x:auto;padding-bottom:1px}
+.joblist:empty{display:none}
+.joblist .jobchip{display:inline-flex;align-items:center;gap:4px;min-height:38px;padding:0 4px 0 10px;border-radius:999px;background:#fff;box-shadow:inset 0 0 0 1.5px var(--line);font-size:calc(14px*var(--fz));font-weight:800;color:var(--text);white-space:nowrap;flex:none}
+.joblist .jobchip.on{background:#E7EEFC;box-shadow:inset 0 0 0 1.5px #2563EB;color:#123A8C}
+.joblist .jobchip em{font-style:normal;font-weight:700;color:var(--quiet);font-size:calc(13px*var(--fz))}
+.joblist .jobchip .jx{width:30px;height:30px;border-radius:999px;background:var(--fill);color:var(--red-t);font-size:calc(13px*var(--fz));font-weight:800;display:inline-flex;align-items:center;justify-content:center}
+/* 내 벤더 90° 실측 도우미 */
+.bhelp .bh-row{display:flex;gap:8px;align-items:flex-start;margin-top:8px}
+.bhelp .bh-n{width:26px;height:26px;border-radius:999px;background:var(--key);color:#fff;font-size:calc(14px*var(--fz));font-weight:800;display:inline-flex;align-items:center;justify-content:center;flex:none;margin-top:1px}
+.bhelp .bh-c{min-width:0;flex:1}
+.bhelp .bh-c b{display:block;font-size:calc(16px*var(--fz));font-weight:800;color:var(--text);line-height:1.35}
+.bhelp .bh-c span{display:block;font-size:calc(14px*var(--fz));font-weight:700;color:var(--quiet);line-height:1.35;margin-top:2px}
+.bhelp .bh-c .num{width:110px;height:46px;font-size:calc(20px*var(--fz));font-weight:800;background:#fff;margin:4px 0}
+.bhelp .bh-calc{margin-top:4px;background:var(--fill);border-radius:10px;padding:7px 10px;font-size:calc(16px*var(--fz));font-weight:800;color:var(--text);line-height:1.35}
+.bhelp .bh-calc.ok{background:#E5F3E9;color:#146435}
+.bhelp .bh-calc.bad{background:#FDE8E6;color:#9B1C1C}
+.a2hsbanner{display:flex;flex-direction:column;gap:6px;background:#E7EEFC;color:#123A8C;border-radius:10px;padding:8px 10px;margin-top:8px;font-size:calc(15px*var(--fz));font-weight:800;line-height:1.35}
+.a2hsbanner .btn{align-self:flex-start;height:40px;padding:0 12px;border-radius:10px;background:#fff;color:#123A8C;font-size:calc(14px*var(--fz));font-weight:800;box-shadow:inset 0 0 0 1.5px #93B4F5}
+/* 엘보 개수 세기 전용 카드 */
+.elbowcard{display:flex;flex-direction:column;gap:6px}
+.elbowcard .ec-sum{display:flex;flex-wrap:wrap;gap:5px}
+.elbowcard .ec-pill{display:inline-flex;align-items:center;padding:3px 10px;border-radius:999px;background:var(--amber-bg);color:var(--amber-t);font-size:calc(15px*var(--fz));font-weight:800;white-space:nowrap}
+.elbowcard .ec-pill.std{background:#E5F3E9;color:#146435}
+.elbowcard .ec-pieces{display:flex;flex-wrap:wrap;gap:5px}
+.elbowcard .ec-piece{display:inline-flex;align-items:center;gap:4px;padding:3px 9px;border-radius:8px;background:var(--fill);font-size:calc(14px*var(--fz));font-weight:800;color:var(--text);white-space:nowrap}
+.elbowcard .ec-piece i{font-style:normal;color:var(--quiet)}
+.elbowcard .ec-cap{font-size:calc(14px*var(--fz));font-weight:700;color:var(--quiet);line-height:1.4}
+.modebadge.fit{font-size:calc(13px*var(--fz))}
+.gfitcard{display:flex;flex-direction:column;gap:8px;padding:4px 2px 2px}
+.gfitcard .gfit-t{font-size:calc(18px*var(--fz));font-weight:800;color:var(--amber-t)}
+.ed-dir{display:inline-flex;align-items:center;gap:4px;margin-left:6px;font-size:calc(14px*var(--fz));font-weight:800;color:var(--quiet);white-space:nowrap}
+.qtrbadge.halfq{background:#FFF1E2;border-color:var(--accent)}
+@media (max-width:400px){
+  .dirs .dir .dword{font-size:calc(14px*var(--fz));letter-spacing:-.07em}
+  .dirs .dir .darr{font-size:calc(16px*var(--fz))}
+}
 </style>
-<link rel="manifest" href="./manifest.json">
-<link rel="icon" href="./icon.svg" type="image/svg+xml">
-<link rel="apple-touch-icon" sizes="180x180" href="./apple-touch-icon.png">
-<link rel="apple-touch-icon" href="./icon.svg" type="image/svg+xml">
-<meta name="mobile-web-app-capable" content="yes">
-<meta name="apple-mobile-web-app-capable" content="yes">
-<meta name="apple-mobile-web-app-status-bar-style" content="default">
-<meta name="apple-mobile-web-app-title" content="배관계산기">
 </head>
 <body data-screen="home">
 <header class="topbar" id="topbar">
@@ -795,7 +841,8 @@ svg .zlbl.hot{animation:dimflash .5s ease-in-out 4}
               <button id="view3dBtn" data-act="viewMode" data-val="3d" role="tab">3D 입체</button>
             </div>
           </div>
-          <div class="viewcap" id="view2dCap">옆에서 본 그림 — 위=천장, 아래=바닥</div>
+          <div class="sampleband" id="sampleBand" hidden><span>예시 작업이에요 — 내 배관을 그리려면</span><button type="button" data-act="newRoute">새로 그리기</button></div>
+          <div class="vcaprow"><div class="viewcap" id="view2dCap">옆에서 본 그림 — 위=천장, 아래=바닥</div><button type="button" class="depthchip" id="depthChip" data-act="viewMode" data-val="3d" hidden></button></div>
           <div class="ctools" id="ctools">
             <button class="chip" id="btnOutline" data-act="toggleOutline">건물 윤곽 점 찍기</button>
             <button class="chip" data-act="undoOutline">점 취소</button>
@@ -809,9 +856,9 @@ svg .zlbl.hot{animation:dimflash .5s ease-in-out 4}
           </div>
           <div class="v3bar" id="v3bar" hidden>
             <div class="v3views" role="tablist" aria-label="3D 고정 시점 (자유 회전 없음)">
-              <button class="chip" data-act="v3preset" data-val="front">앞</button>
-              <button class="chip" data-act="v3preset" data-val="side">옆</button>
-              <button class="chip" data-act="v3preset" data-val="top">위</button>
+              <button class="chip" data-act="v3preset" data-val="front">정면</button>
+              <button class="chip" data-act="v3preset" data-val="side">옆면</button>
+              <button class="chip" data-act="v3preset" data-val="top">위에서</button>
               <button class="chip on" data-act="v3preset" data-val="iso">비스듬히</button>
             </div>
           </div>
@@ -842,6 +889,15 @@ svg .zlbl.hot{animation:dimflash .5s ease-in-out 4}
         <div class="panel2" id="panel2">
         <div class="actionbar" id="actionbar">
           <div class="p2head"><span class="pnum" aria-hidden="true">②</span><span class="p2lab">조립 · 편집</span><span class="modebadge bend" id="modeBadge">현장 밴딩 중</span><button type="button" class="morebtn" id="moreBtn" data-act="toggleMore" aria-expanded="false" aria-controls="morePanel">⋯ 더 보기</button></div>
+          <div class="jobbar" id="jobBar">
+            <div class="jobline">
+              <span class="joblab">작업</span>
+              <input id="jobName" class="jobname" type="text" maxlength="24" autocomplete="off" placeholder="작업 이름 (예: 천장1-1)" aria-label="작업 이름" value="">
+              <button type="button" class="jbtn" data-act="jobSave">저장</button>
+              <button type="button" class="jbtn ghost" data-act="jobNew">새 작업</button>
+            </div>
+            <div class="joblist" id="jobList" aria-label="최근 작업 목록"></div>
+          </div>
           <div class="addline"><span class="addcur" id="addEndCur">B끝 뒤에 추가 →</span><span class="morechip" id="moreChip" hidden></span></div>
           <div class="blkrow">
             <button class="blk" data-act="add" data-type="offset">
@@ -861,10 +917,12 @@ svg .zlbl.hot{animation:dimflash .5s ease-in-out 4}
           <div class="dirhead">다음 관 방향 <span class="dsub">— 다른 방향을 누르면 90°가 자동으로 꺾여요</span></div>
           <div class="dpad">
             <div class="dirs">
-              <button class="dir" data-act="dir" data-dir="3" aria-label="위로"><span class="darr">↑</span><span class="dword">위로</span></button>
-              <button class="dir" data-act="dir" data-dir="0" aria-label="앞으로"><span class="darr">→</span><span class="dword">앞으로</span></button>
-              <button class="dir" data-act="dir" data-dir="1" aria-label="아래로(벽)"><span class="darr">↓</span><span class="dword">아래로<span class="dparen">(벽)</span></span></button>
-              <button class="dir" data-act="dir" data-dir="2" aria-label="뒤로"><span class="darr">←</span><span class="dword">뒤로</span></button>
+              <button class="dir" data-act="dir" data-dir="U" aria-label="위로"><span class="darr">↑</span><span class="dword">위로</span></button>
+              <button class="dir" data-act="dir" data-dir="D" aria-label="아래로"><span class="darr">↓</span><span class="dword">아래로</span></button>
+              <button class="dir" data-act="dir" data-dir="R" aria-label="오른쪽"><span class="darr">→</span><span class="dword">오른쪽</span></button>
+              <button class="dir" data-act="dir" data-dir="L" aria-label="왼쪽"><span class="darr">←</span><span class="dword">왼쪽</span></button>
+              <button class="dir" data-act="dir" data-dir="F" aria-label="앞(안쪽)"><span class="darr">↗</span><span class="dword">앞(안쪽)</span></button>
+              <button class="dir" data-act="dir" data-dir="B" aria-label="뒤(바깥쪽)"><span class="darr">↙</span><span class="dword">뒤(바깥쪽)</span></button>
             </div>
             <button class="undo" data-act="undo">↶ 되돌리기</button>
           </div>
@@ -922,7 +980,14 @@ svg .zlbl.hot{animation:dimflash .5s ease-in-out 4}
 <script>
 'use strict';
 /* =========================================================
-   전선관 배관 계산기 v3.2 — 오프라인 · 카메라 없음 · self-contained
+   전선관 배관 계산기 v3.3 — 오프라인 · 카메라 없음 · self-contained
+   (v3.3: 하크 v3.2 재검토 + 보스 승인 추천안 —
+          ① 방향 버튼 6개(3×2: 위로·아래로·오른쪽 / 왼쪽·앞(안쪽)·뒤(바깥쪽)) · 설치 평면·좌우회전 고르기 삭제 → 실제 3D 진행 벡터로 천장/벽/바닥 면과 ¼바퀴(↻/↺)·반바퀴(180°) 자동 계산 ·
+             아래로(벽) 구간이 '천장'으로 저장되던 버그 수정 · 2D 앞/뒤(깊이) 구간은 점·배지 + [3D로 보기] · 3D 시점 이름 '정면·옆면·위에서·비스듬히' ·
+          ② 내 벤더 3단계 실측 도우미(300mm 선 → 90° 굽히기 → 높이 입력 → 벤더 빼는 값 자동) + 저장 시 '홈 화면에 추가' 안내·백업 ·
+          ③ 작업 여러 개 저장 pbc:jobs(이름 + 최근 5개 목록 · 저장/새 작업/불러오기/삭제 · 새로 그리기 전 자동 백업) ·
+          ④ 부속(엘보) · 개수 세기 전용 배지 · 따라 꺾기·결과에서 엘보 개수·종류 요약 + 토막별 길이 카드 ·
+          ⑤ '공제값' 문구 정리 · 첫 화면 예시 '예시 — 새로 그리기' 띠 · v3.2 기능 전부 보존)
    (v3.2: 하크 v3.1 UX 재점검 Top 3 + §4 —
           ① 옆에서 본 그림 — 위=천장, 아래=바닥 · [일자]·[90°] 버튼 제거 → 방향 화살표 4개(↑ 위로 · → 앞으로 · ↓ 아래로(벽) · ← 뒤로) 하나로 통일 · 모양 버튼 3개(오프셋·3점·4점) ·
              90° 편집기 '천장 → 아래로(벽) 90°' 진행 방향 문구 · 구간 추가 직후 길이칸 커서 ·
@@ -940,7 +1005,7 @@ svg .zlbl.hot{animation:dimflash .5s ease-in-out 4}
    ========================================================= */
 
 /* ---------- constants ---------- */
-const APP_VERSION = '3.2';
+const APP_VERSION = '3.3';
 const SPEC_GROUPS = [
   {id:'G', name:'후강(G)', sub:'두꺼운 강관 · 현장 기본', items:['G16','G22','G28','G36']},
   {id:'C', name:'박강(C)', sub:'얇은 강관 · 나사 있음', items:['C19','C25','C31','C39']},
@@ -984,6 +1049,139 @@ const PLANES = {ceiling:'천장', wall:'벽', floor:'바닥'};
 function sanitizePlane(p){ return (p === 'wall' || p === 'floor') ? p : 'ceiling'; }
 function blockPlane(b){ return sanitizePlane(b && b.plane); }
 
+/* =========================================================
+   v3.3: 3차원 방향 6개 — 오른쪽·왼쪽·위로·아래로·앞(안쪽)·뒤(바깥쪽)
+   방향 버튼이 실제 3D 진행 벡터를 만들고, 설치 평면(천장/벽/바닥)과
+   관 돌리기(¼바퀴 ↻/↺ · 반바퀴 180°)를 그 벡터에서 자동으로 계산한다.
+   좌표: X 오른쪽(+), 깊이 Y 앞/안쪽(+), 높이 Z 위(+)
+   ========================================================= */
+const D3 = {
+  R: {word:'오른쪽',     arr:'→', v:[ 1, 0, 0]},
+  L: {word:'왼쪽',       arr:'←', v:[-1, 0, 0]},
+  U: {word:'위로',       arr:'↑', v:[ 0, 0, 1]},
+  D: {word:'아래로',     arr:'↓', v:[ 0, 0,-1]},
+  F: {word:'앞(안쪽)',   arr:'↗', v:[ 0, 1, 0]},
+  B: {word:'뒤(바깥쪽)', arr:'↙', v:[ 0,-1, 0]}
+};
+const D3_KEYS = ['R','L','U','D','F','B'];
+const D3_OPP = {R:'L', L:'R', U:'D', D:'U', F:'B', B:'F'};
+const D3_SCR = {R:0, D:1, L:2, U:3};        // 화면 2D 방향 인덱스 (VDIR 순서: +x 오른쪽 · +y 아래 · −x 왼쪽 · −y 위)
+const SCR_D3 = ['R','D','L','U'];
+const D3_V2 = {R:[1,0], D:[0,1], L:[-1,0], U:[0,-1]};
+function isDir3(c){ return typeof c === 'string' && Object.prototype.hasOwnProperty.call(D3, c); }
+function d3OfScr(i){ return SCR_D3[(((Number(i) || 0) % 4) + 4) % 4]; }
+function scrOfD3(c){ return Object.prototype.hasOwnProperty.call(D3_SCR, c) ? D3_SCR[c] : -1; }
+function d3Vec(c){ return D3[c] ? D3[c].v : D3.R.v; }
+function d3V2(c){ return D3_V2[c] || null; }
+function d3Perp(a, b){ if (!isDir3(a) || !isDir3(b)) return false; const u = D3[a].v, v = D3[b].v; return (u[0]*v[0] + u[1]*v[1] + u[2]*v[2]) === 0; }
+function d3Word(c){ return D3[c] ? D3[c].word : ''; }
+function d3Arr(c){ return D3[c] ? D3[c].arr : ''; }
+function d3IsVertical(c){ return c === 'U' || c === 'D'; }
+function d3IsDepth(c){ return c === 'F' || c === 'B'; }
+function d3Opp(c){ return D3_OPP[c] || c; }
+function d3ScrNext(c, step){ const s = scrOfD3(c); if (s < 0) return null; return SCR_D3[(((s + step) % 4) + 4) % 4]; }
+function d3Rot(c, k){ const i = D3_KEYS.indexOf(c); if (i < 0) return c; let j = (i + k) % 6; if (j < 0) j += 6; return D3_KEYS[j]; }
+function startD3Of(sd){ if (isDir3(sd)) return sd; return d3OfScr(sd == null ? 0 : sd); }
+function d3StartVal(c){ const s = scrOfD3(c); return s >= 0 ? s : c; }   // 화면 방향은 기존 숫자 startDir, 깊이 방향은 글자
+function sideDir3Fallback(in3, side){
+  const nxt = d3ScrNext(in3, side === 'R' ? 1 : 3);
+  if (nxt) return nxt;                                  // 예전 side 규칙 그대로 (화면 +90°)
+  if (in3 === 'F') return side === 'R' ? 'R' : 'L';      // 깊이로 갈 땐 오른쪽 = +X
+  if (in3 === 'B') return side === 'R' ? 'L' : 'R';
+  return 'D';
+}
+function sideLegacyOf(in3, sd3){
+  const s = scrOfD3(in3), sd = scrOfD3(sd3);
+  if (s < 0 || sd < 0) return 'R';
+  return ((sd - s + 4) % 4) === 1 ? 'R' : 'L';
+}
+/* 90° 굽힘 블록의 나가는 방향 — b.to(3D) 우선, 없으면 예전 turn 값(화면 기준)으로 */
+function bendOut3(b, in3){
+  if (b && isDir3(b.to) && d3Perp(in3, b.to)) return b.to;
+  const nxt = d3ScrNext(in3, (b && b.turn === 'L') ? 3 : 1);
+  if (nxt) return nxt;
+  if (in3 === 'F') return (b && b.turn === 'L') ? 'L' : 'R';
+  if (in3 === 'B') return (b && b.turn === 'L') ? 'R' : 'L';
+  return in3;
+}
+function side3Of(b, in3){
+  if (b && isDir3(b.sd) && d3Perp(in3, b.sd)) return b.sd;
+  return sideDir3Fallback(in3, b && b.side === 'R' ? 'R' : 'L');
+}
+/* 블록마다 들어오는 방향(in3)·나가는 방향(out3)·넘기는 방향(sd3) */
+function resolveRoute3(blocks, startDir){
+  let cur = startD3Of(startDir);
+  const out = [];
+  (blocks || []).forEach(b => {
+    let in3 = cur, out3 = cur, sd3 = null;
+    if (b && b.type === 'bend90'){ out3 = bendOut3(b, in3); }
+    else if (b && (b.type === 'offset' || b.type === 'saddle3' || b.type === 'saddle4')){ sd3 = side3Of(b, in3); }
+    out.push({in3: in3, out3: out3, sd3: sd3});
+    cur = out3;
+  });
+  return out;
+}
+function dir3After(blocks, startDir){ const r = resolveRoute3(blocks, startDir); return r.length ? r[r.length - 1].out3 : startD3Of(startDir); }
+
+/* v3.3: 설치 평면 자동 판정 — 실제 3D 진행 벡터 + 그 구간이 시작되는 높이
+   · 위로/아래로(수직) = 벽 면 (예: 오른쪽(천장) → 아래로 = 벽 면)
+   · 수평 구간 = 천장선 근처(300mm 안)면 천장 면 · 바닥 근처(300mm 안)면 바닥 면 · 그 사이는 벽 면 */
+const ROOM_CEIL_H = 2800;      // V3.ceilingH 와 같은 값 (초기화 때 V3 보다 먼저 필요)
+const AUTO_PLANE_ZONE = 300;
+function floorDropMm(){
+  const off = clamp(Number(state.beam && state.beam.pipeOffset) || 0, 0, ROOM_CEIL_H - 100);
+  const fl = clamp(Number(state.roomGap && state.roomGap.floor) || 0, 0, 2000);
+  return Math.max(1, ROOM_CEIL_H - off - fl);
+}
+function autoPlane3(dir3, zAt){
+  if (dir3 === 'U' || dir3 === 'D') return 'wall';
+  const drop = floorDropMm();
+  const z = Number(zAt) || 0;
+  if (z <= -drop + AUTO_PLANE_ZONE) return 'floor';
+  if (z >= -AUTO_PLANE_ZONE) return 'ceiling';
+  return 'wall';
+}
+/* 블록 하나가 3D 위치를 옮기는 양 (mm) — 높이 추적용 */
+function blockDelta3(b, r3){
+  const u = d3Vec(r3.in3);
+  if (!b) return [0, 0, 0];
+  if (b.type === 'straight'){ const L = Math.max(0, Number(b.len) || 0); return [u[0]*L, u[1]*L, u[2]*L]; }
+  if (b.type === 'bend90') return [0, 0, 0];
+  if (b.type === 'offset'){ const H = Math.max(0, Number(b.H) || 0), g = offGeom(H, clampAng(b.ang)); const s = d3Vec(r3.sd3 || 'D'); return [u[0]*g.e + s[0]*H, u[1]*g.e + s[1]*H, u[2]*g.e + s[2]*H]; }
+  if (b.type === 'saddle3'){ const H = Math.max(0, Number(b.H) || 0), g = offGeom(H, clampAng(b.ang)); return [u[0]*2*g.e, u[1]*2*g.e, u[2]*2*g.e]; }
+  if (b.type === 'saddle4'){ const hw = s4HW(b); const H = Math.max(0, Number(hw.H) || 0), W = Math.max(0, Number(hw.W) || 0), g = offGeom(H, clampAng(b.ang)); const k = 2*g.e + W; return [u[0]*k, u[1]*k, u[2]*k]; }
+  return [0, 0, 0];
+}
+/* 실제 3D 진행 벡터로 모든 구간의 설치 평면을 다시 정한다 (수동 평면 고르기 대체) */
+function syncRoutePlanes(blocks, startDir){
+  blocks = blocks || state.route;
+  if (!blocks || !blocks.length) return [];
+  const sd = (startDir === undefined) ? state.startDir : startDir;
+  const res = resolveRoute3(blocks, sd);
+  let z = 0;
+  blocks.forEach((b, i) => {
+    const r = res[i];
+    b.plane = autoPlane3(b.type === 'bend90' ? r.out3 : r.in3, z);
+    z += blockDelta3(b, r)[2];
+  });
+  return res;
+}
+/* 3D 벡터 연산 (X 오른쪽, Y 깊이, Z 위 — 오른손 좌표) */
+function v3dot(a, b){ return a[0]*b[0] + a[1]*b[1] + a[2]*b[2]; }
+function v3cross(a, b){ return [a[1]*b[2] - a[2]*b[1], a[2]*b[0] - a[0]*b[2], a[0]*b[1] - a[1]*b[0]]; }
+function v3norm(a){ const L = Math.hypot(a[0], a[1], a[2]) || 1; return [a[0]/L, a[1]/L, a[2]/L]; }
+function v3same(a, b){ return !!a && !!b && Math.abs(a[0]-b[0]) < 1e-6 && Math.abs(a[1]-b[1]) < 1e-6 && Math.abs(a[2]-b[2]) < 1e-6; }
+/* 두 굽힘의 면 법선 nPrev→nCur, 들어오는 방향 u: 같은 면 같은 쪽/반대쪽(반바퀴)/다른 면(¼바퀴) + ¼바퀴 방향(↻/↺)
+   ↻(cw) = 관을 타고 나가는 방향(u)을 바라보고 섰을 때 시계방향으로 관을 돌리는 쪽 */
+function rotKind3(nPrev, nCur, u){
+  if (!nPrev || !nCur) return {kind:'same', dir:''};
+  const dp = v3dot(nPrev, nCur);
+  if (dp > 0.999) return {kind:'same', dir:''};
+  if (dp < -0.999) return {kind:'half', dir:''};
+  const det = v3dot(u || [0,0,0], v3cross(nPrev, nCur));
+  return {kind:'quarter', dir: det >= 0 ? 'cw' : 'ccw'};
+}
+
 /* v2.6: 교차각 θ (0 = 보와 나란히·겹침) — state 초기화(loadBeamData)보다 먼저 선언 */
 const BEAM_CROSS_ANGLES = [90, 60, 45, 30, 0];
 
@@ -993,7 +1191,7 @@ const K = {
   tu:id => 'pbc:tu:' + id,
   route:'pbc:route', outline:'pbc:outline', memo:'pbc:memo', closure:'pbc:closure', quick:'pbc:quick',
   font:'pbc:fontSize', a2hs:'pbc:a2hsTip', beam:'pbc:beam', spliceMargin:'pbc:spliceMargin', wallGap:'pbc:wallGap', beams:'pbc:beams',
-  addEnd:'pbc:addEnd', roomGap:'pbc:roomGap'
+  addEnd:'pbc:addEnd', roomGap:'pbc:roomGap', jobs:'pbc:jobs', jobCur:'pbc:jobCur'
 };
 const store = {
   get(k){ try { return localStorage.getItem(k); } catch(e){ return null; } },
@@ -1033,12 +1231,13 @@ function sanitizeBlock(b){
   if (!b || typeof b !== 'object') return null;
   const t = b.type;
   if (t === 'straight') return {id: newId(), type:'straight', len: clamp(b.len, 0, 60000), plane: sanitizePlane(b.plane)};
-  if (t === 'bend90') return {id: newId(), type:'bend90', turn: b.turn === 'L' ? 'L' : 'R', plane: sanitizePlane(b.plane)};
-  if (t === 'offset') return {id: newId(), type:'offset', H: clamp(b.H, 0, 5000), ang: clampAng(b.ang), side: b.side === 'R' ? 'R' : 'L', plane: sanitizePlane(b.plane)};
-  if (t === 'saddle3') return {id: newId(), type:'saddle3', H: clamp(b.H, 0, 5000), ang: clampAng(b.ang), side: b.side === 'R' ? 'R' : 'L', plane: sanitizePlane(b.plane)};
+  if (t === 'bend90'){ const o = {id: newId(), type:'bend90', turn: b.turn === 'L' ? 'L' : 'R', plane: sanitizePlane(b.plane)}; if (isDir3(b.to)) o.to = b.to; return o; }
+  if (t === 'offset'){ const o = {id: newId(), type:'offset', H: clamp(b.H, 0, 5000), ang: clampAng(b.ang), side: b.side === 'R' ? 'R' : 'L', plane: sanitizePlane(b.plane)}; if (isDir3(b.sd)) o.sd = b.sd; return o; }
+  if (t === 'saddle3'){ const o = {id: newId(), type:'saddle3', H: clamp(b.H, 0, 5000), ang: clampAng(b.ang), side: b.side === 'R' ? 'R' : 'L', plane: sanitizePlane(b.plane)}; if (isDir3(b.sd)) o.sd = b.sd; return o; }
   if (t === 'saddle4'){
     const o = {id: newId(), type:'saddle4', H: clamp(b.H, 0, 5000), W: clamp(b.W, 0, 10000), ang: clampAng(b.ang), side: b.side === 'R' ? 'R' : 'L', beamLinked: b.beamLinked !== false, plane: sanitizePlane(b.plane)};
     if (o.beamLinked && b.beamCustom){ const c = sanitizeBeamCustom(b.beamCustom); if (c) o.beamCustom = c; }
+    if (isDir3(b.sd)) o.sd = b.sd;
     return o;
   }
   return null;
@@ -1138,7 +1337,11 @@ function relinkS4(b){
 function loadRoute(){
   const saved = loadJSON(K.route, null);
   if (Array.isArray(saved)) { const r = separateAdjacentCorners(saved.map(sanitizeBlock).filter(Boolean)); return {startDir:0, blocks: r.blocks, inserted: r.inserted}; }
-  if (saved && Array.isArray(saved.blocks)) { const r = separateAdjacentCorners(saved.blocks.map(sanitizeBlock).filter(Boolean)); return {startDir: clamp(saved.startDir, 0, 3), blocks: r.blocks, inserted: r.inserted}; }
+  if (saved && Array.isArray(saved.blocks)) {
+    const r = separateAdjacentCorners(saved.blocks.map(sanitizeBlock).filter(Boolean));
+    const sd = isDir3(saved.startDir) ? saved.startDir : clamp(Number(saved.startDir) || 0, 0, 3);
+    return {startDir: sd, blocks: r.blocks, inserted: r.inserted};
+  }
   return null; // first open
 }
 function loadQuick(){
@@ -1195,6 +1398,154 @@ function loadRoomGap(){
   const saved = loadJSON(K.roomGap, null);
   return sanitizeRoomGap(saved);
 }
+/* =========================================================
+   v3.3: 작업 여러 개 저장 (pbc:jobs) — 이름 + 최근 5개 목록
+   · 기존 pbc:route 단일 자동 저장은 그대로 두고, 이름 붙인 작업을 따로 보관
+   · [저장] / [새 작업] / [불러오기] / [삭제(확인)] · 새로 그리기 전에는 자동 백업
+   ========================================================= */
+const JOB_MAX_STORE = 10, JOB_SHOW = 5;
+function jobsLoad(){
+  const a = loadJSON(K.jobs, []);
+  if (!Array.isArray(a)) return [];
+  return a.filter(j => j && typeof j === 'object' && j.id && j.snap).map(j => ({id: String(j.id), name: String(j.name || '작업'), savedAt: Number(j.savedAt) || 0, snap: j.snap}));
+}
+function jobsPersist(list){ store.set(K.jobs, JSON.stringify(list)); }
+function jobsSorted(list){ return (list || jobsLoad()).slice().sort((a, b) => (b.savedAt || 0) - (a.savedAt || 0)); }
+function jobsRecent(n){ return jobsSorted().slice(0, n == null ? JOB_SHOW : n); }
+function jobDefaultName(){
+  const names = jobsLoad().map(j => j.name);
+  let k = 1;
+  while (names.indexOf('작업 ' + k) >= 0 && k < 99) k++;
+  return '작업 ' + k;
+}
+function jobSnapNow(){
+  const o = JSON.parse(snapshot());
+  o.memo = state.memo || '';
+  return o;
+}
+function jobSummaryText(snap){
+  try {
+    const blocks = ((snap && snap.blocks) || []).map(b => Object.assign({}, b));
+    if (!blocks.length) return '빈 작업';
+    const ctx = ctxNow();
+    const chain = compile(blocks, ctx, snap.startDir);
+    const an = analyze(chain, ctx);
+    return blocks.length + '구간 · ' + fmt(an.total) + 'mm';
+  } catch(e){ return ''; }
+}
+function jobsSaveNow(rawName){
+  const name = String(rawName == null ? state.jobName : rawName).trim() || String(state.jobName || '').trim() || jobDefaultName();
+  const list = jobsLoad();
+  const snap = jobSnapNow();
+  let id = state.jobId;
+  let idx = id ? list.findIndex(j => j.id === id) : -1;
+  if (idx < 0){ const byName = list.findIndex(j => j.name === name); if (byName >= 0){ idx = byName; id = list[byName].id; } }
+  if (!id) id = 'j' + Date.now().toString(36) + Math.random().toString(36).slice(2, 5);
+  const prevMax = list.reduce((m, j) => Math.max(m, Number(j.savedAt) || 0), 0);
+  const rec = {id: id, name: name, savedAt: Math.max(Date.now(), prevMax + 1), snap: snap};
+  if (idx >= 0) list[idx] = rec; else list.unshift(rec);
+  list.sort((a, b) => (b.savedAt || 0) - (a.savedAt || 0));
+  jobsPersist(list.slice(0, JOB_MAX_STORE));
+  state.jobId = id; state.jobName = name;
+  store.set(K.jobCur, JSON.stringify({id: id, name: name}));
+  return rec;
+}
+function initJobsFromStorage(hasSavedRoute){
+  try {
+    const cur = loadJSON(K.jobCur, null);
+    if (cur && typeof cur === 'object'){ state.jobId = cur.id || null; state.jobName = String(cur.name || ''); }
+    const list = jobsLoad();
+    if (!list.length && hasSavedRoute && state.route.length){
+      jobsSaveNow('작업 1');   // v3.2 단일 저장(pbc:route) → 첫 작업으로 이관
+    } else if (!state.jobName){
+      state.jobName = jobDefaultName();
+    }
+  } catch(e){}
+}
+/* v3.3: 작업 저장/새 작업/불러오기/삭제 + 목록 그리기 */
+function jobAutoBackup(){
+  if (!state.route || !state.route.length) return false;
+  try {
+    const cur = jobSnapNow();
+    const list = jobsLoad();
+    const existing = state.jobId ? list.find(j => j.id === state.jobId) : null;
+    if (existing && JSON.stringify(existing.snap) === JSON.stringify(cur)) return false;
+    jobsSaveNow(String(state.jobName || '').trim() || jobDefaultName());
+    return true;
+  } catch(e){ return false; }
+}
+function jobSaveAction(){
+  const rec = jobsSaveNow(state.jobName);
+  renderJobBar();
+  toast('작업 "' + rec.name + '" 저장했어요 — 최근 작업 목록에 넣었어요');
+}
+function jobNewAction(){
+  const backed = jobAutoBackup();
+  pushUndo();
+  state.route = []; state.startDir = 0; state.selected = null; state.editUndoPushed = false;
+  state.beams = []; state.beamOption = 'A'; state.selBeam = null; state.tapAlong = null; saveBeams();
+  state.outline = []; store.set(K.outline, '[]');
+  state.memo = ''; store.set(K.memo, '');
+  state.jobId = null; state.jobName = jobDefaultName();
+  store.set(K.jobCur, JSON.stringify({id: null, name: state.jobName}));
+  saveRoute(); renderRoute();
+  toast(backed ? '새 작업 "' + state.jobName + '" — 이전 작업은 목록에 저장해 뒀어요' : '새 작업 "' + state.jobName + '" 시작');
+}
+function jobLoadAction(id){
+  const list = jobsLoad();
+  const rec = list.find(j => j.id === id);
+  if (!rec){ toast('그 작업을 찾지 못했어요'); return; }
+  if (state.route.length && state.jobId !== id) jobAutoBackup();
+  const snap = rec.snap || {};
+  pushUndo();
+  state.route = (snap.blocks || []).map(sanitizeBlock).filter(Boolean);
+  state.startDir = isDir3(snap.startDir) ? snap.startDir : clamp(Number(snap.startDir) || 0, 0, 3);
+  state.beams = Array.isArray(snap.beams) ? snap.beams.map(sanitizeBeamItem).filter(Boolean) : [];
+  state.beamOption = snap.beamOption === 'B' ? 'B' : 'A';
+  state.outline = Array.isArray(snap.outline) ? snap.outline.filter(p => p && isFinite(p.x) && isFinite(p.y)).map(p => ({x:+p.x, y:+p.y})) : [];
+  state.memo = typeof snap.memo === 'string' ? snap.memo : '';
+  state.selected = null; state.selBeam = null; state.tapAlong = null; state.editUndoPushed = false;
+  state.jobId = rec.id; state.jobName = rec.name;
+  store.set(K.jobCur, JSON.stringify({id: rec.id, name: rec.name}));
+  store.set(K.outline, JSON.stringify(state.outline));
+  store.set(K.memo, state.memo);
+  syncBeamBlocks(); if (routeUses3D()) syncRoutePlanes(); saveBeams(); saveRoute(); renderRoute();
+  toast('작업 "' + rec.name + '" 불러왔어요');
+}
+function jobDeleteAction(id){
+  const list = jobsLoad();
+  const rec = list.find(j => j.id === id);
+  if (!rec) return;
+  let ok = true;
+  try { if (typeof window !== 'undefined' && typeof window.confirm === 'function') ok = window.confirm('"' + rec.name + '" 작업을 삭제할까요? (지금 화면의 배관은 그대로 남아요)'); } catch(e){}
+  if (!ok) return;
+  jobsPersist(list.filter(j => j.id !== id));
+  if (state.jobId === id){ state.jobId = null; store.set(K.jobCur, JSON.stringify({id: null, name: state.jobName})); }
+  renderJobBar();
+  toast('작업 "' + rec.name + '"을(를) 목록에서 삭제했어요');
+}
+/* v3.3 ⑤: 첫 화면 예시(1,200 · 보 · 1,500)인지 — 수정하거나 새 작업을 시작하면 자동으로 false */
+function isExampleRoute(){
+  const r = state.route || [];
+  if (r.length !== 3) return false;
+  if (r[0].type !== 'straight' || !(Math.abs((Number(r[0].len) || 0) - 1200) < 0.01)) return false;
+  if (r[1].type !== 'saddle4' || !r[1].beamLinked) return false;
+  if (r[2].type !== 'straight' || !(Math.abs((Number(r[2].len) || 0) - 1500) < 0.01)) return false;
+  if ((state.beams || []).length) return false;
+  return true;
+}
+function renderJobBar(){
+  const inp = $('#jobName');
+  if (inp && document.activeElement !== inp) inp.value = state.jobName || '';
+  const box = $('#jobList'); if (!box) return;
+  const list = jobsRecent(JOB_SHOW);
+  box.innerHTML = list.map(function(j){
+    const on = j.id === state.jobId;
+    return '<span class="jobchip' + (on ? ' on' : '') + '" data-act="jobLoad" data-id="' + esc(j.id) + '" role="button" tabindex="0" aria-label="' + esc(j.name) + ' 불러오기">' +
+      '<span>' + esc(j.name) + '</span><em>' + esc(jobSummaryText(j.snap)) + '</em>' +
+      '<button type="button" class="jx" data-act="jobDelete" data-id="' + esc(j.id) + '" aria-label="' + esc(j.name) + ' 삭제">✕</button></span>';
+  }).join('');
+}
 const savedSpec = store.get(K.spec);
 const state = {
   screen: 'home',
@@ -1229,15 +1580,21 @@ const state = {
   roomGapOpen: false,                                 // [벽·바닥 띄움 설정] 펼침 여부
   beamOpen: false,                                    // v2.9: [천장 · 보 설정] 펼침 여부 (기본 = 1줄 요약 접힘)
   moreOpen: false,                                    // v3.0: [⋯ 더 보기] 펼침 여부 (기본 접힘 · 저장 안 함)
-  guide: null                                         // 🪜 따라 꺾기 상태 {steps, idx, ...}
+  guide: null,                                        // 🪜 따라 꺾기 상태 {steps, idx, ...}
+  /* v3.3 */
+  jobId: null,                                        // 지금 작업 id (pbc:jobs)
+  jobName: '',                                        // 지금 작업 이름 (빈 값 → '작업 N')
+  tuRemind: false,                                    // 내 벤더 실측값 저장 직후 '홈 화면에 추가' 안내 표시
+  bhBase: 300, bhHeight: ''                           // 90° 실측 도우미 입력값 (기준 길이 · 높이)
 };
 (function initRoute(){
   const r = loadRoute();
-  if (r){ state.route = r.blocks; state.startDir = r.startDir; state.routeRepaired = r.inserted || 0; }
+  if (r){ state.route = r.blocks; state.startDir = r.startDir; state.routeRepaired = r.inserted || 0; if (state.route.length) syncRoutePlanes(); }
   else { state.route = EXAMPLE_BLOCKS(); state.startDir = 0; }   // pre-loaded example, NOT written to storage on load
   state.outline = loadOutline();
   const bd = loadBeamData(); state.beams = bd.items; state.beamOption = bd.option;   // v2.6: 저장된 천장 보·기둥
   syncBeamBlocks();
+  initJobsFromStorage(r ? true : false);
 })();
 
 /* ---------- settings helpers ---------- */
@@ -1298,24 +1655,32 @@ const VDIR = [[1,0],[0,1],[-1,0],[0,-1]]; // 0:E 1:S 2:W 3:N  (y down on screen)
    obstacles[]– {pts:[{x,y} x4], kind}
    conflicts[]– node idx where two bends land on the same point               */
 function compile(blocks, ctx, startDir, extraObs){
-  const pts = [{x:0, y:0}];
+  const pts = [{x:0, y:0, d:0}];
   const corners = [0];
   const cornerKind = [null];
   const segs = [];
   const spans = [];
   const obstacles = [];
   const conflicts = [];
-  let x = 0, y = 0, dir = (startDir == null ? 0 : startDir) % 4;
+  /* v3.3: 실제 3D 진행 벡터로 좌표를 만든다. pts[i] = {x: 오른쪽(+), y: 화면 아래(+), d: 깊이 앞/안쪽(+)}
+     — 화면 2D(옆에서 본 그림)는 x·y 그대로, 깊이(앞/뒤) 구간은 x·y 가 그대로라 점으로 보이고 d 만 바뀐다. */
+  const startD3 = startD3Of(startDir);
+  let cur3 = startD3;
+  let px = 0, py = 0, pz = 0;          // 3D: px 오른쪽(+), py 깊이 앞/안쪽(+), pz 높이 위(+)
   /* v2.5: 천장 평면의 보는 파이프 높이와 무관하게 천장 파란 점선(y = ceilingY)에서 내려온다 */
   const beamCfg0 = ctx.beam || state.beam;
   const ceilingY0 = -(Number(beamCfg0 && beamCfg0.pipeOffset) || 0);
-
-  function addSeg(nx, ny){
-    const len = Math.hypot(nx - x, ny - y);
-    segs.push({len, dir});
-    x = nx; y = ny;
-    pts.push({x, y}); corners.push(0); cornerKind.push(null);
+  function pushPt(){
+    pts.push({x: px, y: -pz, d: py});
+    corners.push(0); cornerKind.push(null);
     return pts.length - 1;
+  }
+  function addSegTo(nx, ny, nz, dirChar){
+    const dx = nx - px, dy = ny - py, dz = nz - pz;
+    const len = Math.hypot(dx, dy, dz);
+    segs.push({len: len, dir: scrOfD3(dirChar), d3: dirChar});
+    px = nx; py = ny; pz = nz;
+    return pushPt();
   }
   function addCorner(angleDeg, kind){
     const idx = pts.length - 1;
@@ -1326,52 +1691,54 @@ function compile(blocks, ctx, startDir, extraObs){
   function polyFromLocal(p0, v, sv, local){
     return local.map(q => ({x: p0.x + v[0]*q[0] + sv[0]*q[1], y: p0.y + v[1]*q[0] + sv[1]*q[1]}));
   }
-
   for (let bi = 0; bi < blocks.length; bi++){
     const b = blocks[bi];
     const s0 = pts.length - 1;
-    const d0 = dir;
-    const v = VDIR[dir];
-    const p0 = {x, y};
+    const d0 = cur3;
+    const u = d3Vec(d0);
+    const p0 = {x: px, y: -pz};                       // 화면 2D 기준점 (옆에서 본 그림)
+    const u2 = d3V2(d0);                              // 화면 2D 벡터 (깊이 방향이면 null)
 
     if (b.type === 'straight'){
       const len = Math.max(0, Number(b.len) || 0);
-      const e = addSeg(x + v[0]*len, y + v[1]*len);
-      spans.push({block:b, bi, type:'straight', nodes:[s0, e], segs:[segs.length-1], dir:d0});
+      const e = addSegTo(px + u[0]*len, py + u[1]*len, pz + u[2]*len, d0);
+      spans.push({block:b, bi, type:'straight', nodes:[s0, e], segs:[segs.length-1], dir: scrOfD3(d0), d3: d0, len: len});
     }
     else if (b.type === 'bend90'){
       const turn = b.turn === 'L' ? -1 : 1;
+      const out3 = bendOut3(b, d0);
       addCorner(90, 'stub90');
-      dir = (dir + (turn > 0 ? 1 : 3) + 4) % 4;
-      spans.push({block:b, bi, type:'bend90', nodes:[s0], segs:[], dir:d0, turn});
+      cur3 = out3;
+      spans.push({block:b, bi, type:'bend90', nodes:[s0], segs:[], dir: scrOfD3(d0), d3: d0, out3: out3, turn});
     }
     else if (b.type === 'offset'){
       const H = Math.max(0, Number(b.H) || 0);
       const ang = clampAng(b.ang);
-      const side = b.side === 'R' ? 1 : -1;                 // -1 = left of travel
-      const sv = VDIR[(dir + (side > 0 ? 1 : 3)) % 4];
+      const sd3 = side3Of(b, d0);
+      const sv = d3Vec(sd3);
       const g = offGeom(H, ang);
       addCorner(ang, 'cl');
-      const n1 = addSeg(p0.x + v[0]*g.e + sv[0]*H, p0.y + v[1]*g.e + sv[1]*H);
+      const n1 = addSegTo(px + u[0]*g.e + sv[0]*H, py + u[1]*g.e + sv[1]*H, pz + u[2]*g.e + sv[2]*H, d0);
       addCorner(ang, 'cl');
-      spans.push({block:b, bi, type:'offset', nodes:[s0, n1], segs:[segs.length-1], dir:d0, side, e:g.e, D:g.D, shrink:g.shrink});
+      spans.push({block:b, bi, type:'offset', nodes:[s0, n1], segs:[segs.length-1], dir: scrOfD3(d0), d3: d0, sd: sd3, side: (sideLegacyOf(d0, sd3) === 'R' ? 1 : -1), e:g.e, D:g.D, shrink:g.shrink});
     }
     else if (b.type === 'saddle3'){
       const H = Math.max(0, Number(b.H) || 0);
       const ang = clampAng(b.ang);
-      const side = b.side === 'R' ? 1 : -1;
-      const sv = VDIR[(dir + (side > 0 ? 1 : 3)) % 4];
+      const sd3 = side3Of(b, d0);
+      const sv = d3Vec(sd3);
+      const sv2 = d3V2(sd3);
       const g = offGeom(H, ang);
       addCorner(ang, 'cl');
-      const B = {x: p0.x + v[0]*g.e + sv[0]*H, y: p0.y + v[1]*g.e + sv[1]*H};
-      const n1 = addSeg(B.x, B.y);
+      const n1 = addSegTo(px + u[0]*g.e + sv[0]*H, py + u[1]*g.e + sv[1]*H, pz + u[2]*g.e + sv[2]*H, d0);
       addCorner(2*ang, 'cl');
-      const C = {x: p0.x + 2*v[0]*g.e, y: p0.y + 2*v[1]*g.e};
-      const n2 = addSeg(C.x, C.y);
+      const n2 = addSegTo(px + u[0]*g.e - sv[0]*H, py + u[1]*g.e - sv[1]*H, pz + u[2]*g.e - sv[2]*H, d0);
       addCorner(ang, 'cl');
-      spans.push({block:b, bi, type:'saddle3', nodes:[s0, n1, n2], segs:[segs.length-2, segs.length-1], dir:d0, side, e:g.e, D:g.D, shrink:g.shrink});
-      const w = Math.max(g.e * 0.32, 40);
-      obstacles.push({kind:'saddle3', bi, pts: polyFromLocal(p0, v, sv, [[g.e - w, 0], [g.e + w, 0], [g.e + w, H], [g.e - w, H]])});
+      spans.push({block:b, bi, type:'saddle3', nodes:[s0, n1, n2], segs:[segs.length-2, segs.length-1], dir: scrOfD3(d0), d3: d0, sd: sd3, side: (sideLegacyOf(d0, sd3) === 'R' ? 1 : -1), e:g.e, D:g.D, shrink:g.shrink});
+      if (u2 && sv2){
+        const w = Math.max(g.e * 0.32, 40);
+        obstacles.push({kind:'saddle3', bi, pts: polyFromLocal(p0, u2, sv2, [[g.e - w, 0], [g.e + w, 0], [g.e + w, H], [g.e - w, H]])});
+      }
     }
     else if (b.type === 'saddle4'){
       // v2.2: 길 만들기의 4점 새들(beamLinked)은 천장·보 설정에서 깊이/폭을 자동 계산
@@ -1382,8 +1749,9 @@ function compile(blocks, ctx, startDir, extraObs){
       const H = linked ? bp.H : Math.max(0, Number(b.H) || 0);
       const W = linked ? bp.W : Math.max(0, Number(b.W) || 0);
       const ang = clampAng(b.ang);
-      const side = b.side === 'R' ? 1 : -1;
-      const sv = VDIR[(dir + (side > 0 ? 1 : 3)) % 4];
+      const sd3 = side3Of(b, d0);
+      const sv = d3Vec(sd3);
+      const sv2 = d3V2(sd3);
       const addBeamRectC = function(cxAlong){
         // v2.3: 보 사각형은 실제 보 폭(beamWidth) — 꺾을 폭 W(보 폭 + 옆 여유×2) 안에 가운데 정렬
         // v2.5: 천장 평면 보는 윗변을 항상 천장 점선(y = ceilingY = −이격)에 딱 맞추고 아래로 beamHeight만큼 내려온다
@@ -1393,8 +1761,8 @@ function compile(blocks, ctx, startDir, extraObs){
         const ceilPlane = blockPlane(b) === 'ceiling';
         const y0 = ceilPlane ? ceilingY0 : (p0.y - bm.pipeOffset);
         const y1 = y0 + bm.beamHeight;
-        const dipDir = (sv[1] !== 0) ? sv[1] : 1;
-        const dipBottomY = (sv[1] !== 0) ? (p0.y + sv[1] * H) : p0.y;
+        const dipDir = (sv2 && sv2[1] !== 0) ? sv2[1] : 1;
+        const dipBottomY = (sv2 && sv2[1] !== 0) ? (p0.y + sv2[1] * H) : p0.y;
         obstacles.push({kind:'beam', bi, x0, x1, y0, y1, pts:[{x:x0,y:y0},{x:x1,y:y0},{x:x1,y:y1},{x:x0,y:y1}],
           beamHeight: bm.beamHeight, beamWidth: bm.beamWidth, clearance: bm.clearance, sideClearance: bm.sideClearance,
           pipeOffset: bm.pipeOffset, H: bm.H, W: bm.W, custom: !!bm.custom, baseY: p0.y, dipDir, dipBottomY,
@@ -1402,30 +1770,27 @@ function compile(blocks, ctx, startDir, extraObs){
       };
       if (linked && !(H > 0.0001)){
         // v2.4: 실제 꺾임 깊이 H <= 0일 때만 — 파이프가 보 밑을 그대로 통과(꺾임 없이 일자로 지나감)
-        const n1 = addSeg(p0.x + v[0]*W, p0.y + v[1]*W);
-        spans.push({block:b, bi, type:'saddle4', nodes:[s0, n1], segs:[segs.length-1], dir:d0, side, flat:true, W});
-        addBeamRectC(p0.x + v[0]*W/2);
+        const n1 = addSegTo(px + u[0]*W, py + u[1]*W, pz + u[2]*W, d0);
+        spans.push({block:b, bi, type:'saddle4', nodes:[s0, n1], segs:[segs.length-1], dir: scrOfD3(d0), d3: d0, sd: sd3, side: (sideLegacyOf(d0, sd3) === 'R' ? 1 : -1), flat:true, W});
+        addBeamRectC(p0.x + (u2 ? u2[0] : 0)*W/2);
       } else {
         const g = offGeom(H, ang);
         addCorner(ang, 'cl');
-        const B = {x: p0.x + v[0]*g.e + sv[0]*H, y: p0.y + v[1]*g.e + sv[1]*H};
-        const n1 = addSeg(B.x, B.y);
+        const n1 = addSegTo(px + u[0]*g.e + sv[0]*H, py + u[1]*g.e + sv[1]*H, pz + u[2]*g.e + sv[2]*H, d0);
         addCorner(ang, 'cl');
-        const C = {x: B.x + v[0]*W, y: B.y + v[1]*W};
-        const n2 = addSeg(C.x, C.y);
+        const n2 = addSegTo(px + u[0]*W, py + u[1]*W, pz + u[2]*W, d0);
         addCorner(ang, 'cl');
-        const Dp = {x: p0.x + v[0]*(2*g.e + W), y: p0.y + v[1]*(2*g.e + W)};
-        const n3 = addSeg(Dp.x, Dp.y);
+        const n3 = addSegTo(px - sv[0]*H + u[0]*g.e, py - sv[1]*H + u[1]*g.e, pz - sv[2]*H + u[2]*g.e, d0);
         addCorner(ang, 'cl');
-        spans.push({block:b, bi, type:'saddle4', nodes:[s0, n1, n2, n3], segs:[segs.length-3, segs.length-2, segs.length-1], dir:d0, side, e:g.e, D:g.D, W, shrink:g.shrink});
+        spans.push({block:b, bi, type:'saddle4', nodes:[s0, n1, n2, n3], segs:[segs.length-3, segs.length-2, segs.length-1], dir: scrOfD3(d0), d3: d0, sd: sd3, side: (sideLegacyOf(d0, sd3) === 'R' ? 1 : -1), e:g.e, D:g.D, W, shrink:g.shrink});
         if (linked){
           // v2.2: 보는 천장 줄에 닿아 매달려 있고(윗변 = 천장선), 파이프는 그 밑을 이격만큼 지나는 높이에 있다
-          addBeamRectC((B.x + C.x) / 2);
-        } else if (!b.virtual){
+          addBeamRectC(p0.x + (u2 ? u2[0] : 0) * (g.e + W / 2));
+        } else if (!b.virtual && u2 && sv2){
           // v2.3: 회색 보 상자를 U 안쪽에 살짝 들여 넣어 파이프와 보이는 틈을 둔다 (그림 전용 — 계산 무관)
           // v2.6: 보 추가로 자동 삽입된 가상 새들(virtual)은 실제 보 상자를 extraObs 로 따로 그린다
           const gi = Math.max(Math.min(H, W) * 0.14, 8);
-          obstacles.push({kind:'saddle4', bi, pts: polyFromLocal(p0, v, sv, [[g.e + gi, gi], [g.e + W - gi, gi], [g.e + W - gi, H - gi], [g.e + gi, H - gi]])});
+          obstacles.push({kind:'saddle4', bi, pts: polyFromLocal(p0, u2, sv2, [[g.e + gi, gi], [g.e + W - gi, gi], [g.e + W - gi, H - gi], [g.e + gi, H - gi]])});
         }
       }
     }
@@ -1437,10 +1802,10 @@ function compile(blocks, ctx, startDir, extraObs){
     const aLast = corners[corners.length - 1];
     const gg = bendGeom(aLast, ctx, cornerKind[corners.length - 1]);
     const stub = (ctx.mode === 'bend') ? gg.T : 0;
-    const v = VDIR[dir];
+    const u = d3Vec(cur3);
     const s0 = pts.length - 1;
-    const e = addSeg(x + v[0]*stub, y + v[1]*stub);
-    spans.push({block:lastB, bi:blocks.length, type:'stub', nodes:[s0, e], segs:[segs.length-1], dir, forBi: blocks.length - 1});
+    const e = addSegTo(px + u[0]*stub, py + u[1]*stub, pz + u[2]*stub, cur3);
+    spans.push({block:lastB, bi:blocks.length, type:'stub', nodes:[s0, e], segs:[segs.length-1], dir: scrOfD3(cur3), d3: cur3, forBi: blocks.length - 1});
   }
 
   /* v2.6: 관 길 위에 추가한 천장 보 · 기둥 상자 (2D 모눈·도면·작업지시서·3D 공용) */
@@ -1467,7 +1832,7 @@ function compile(blocks, ctx, startDir, extraObs){
     };
   }
 
-  return {pts, corners, cornerKind, segs, spans, obstacles, conflicts, startDir: (startDir == null ? 0 : startDir), frame};
+  return {pts, corners, cornerKind, segs, spans, obstacles, conflicts, startDir: (startDir == null ? 0 : startDir), startD3: startD3, frame};
 }
 
 /* Walk the chain → developed length, bend marks (cumulative from A end), issues */
@@ -1663,7 +2028,7 @@ function markRoles(an){
   return an;
 }
 function fitNoticeHTML(){
-  return `<div class="fitnotice"><b>엘보 치수 빼기 준비 중 — 현재는 엘보 개수 집계·참고용</b><span>제조사별 엘보·노멀밴드 길이만큼 직접 빼고 절단하세요. 절단 길이는 현장 밴딩 모드에서 계산합니다.</span></div>`;
+  return `<div class="fitnotice"><b>부속(엘보) · 개수 세기 전용</b><span>엘보는 굽히지 않고 끼우는 자재예요 — 엘보 개수·종류와 토막별 길이(참고, 엘보 길이 공제 전)만 알려 줍니다. 제조사별 엘보·노멀밴드 길이만큼 직접 빼고 절단하세요. 절단 길이는 현장 밴딩 모드에서 계산합니다.</span></div>`;
 }
 function radiusNoteHTML(ctx){
   /* v3.2 ②: 내 벤더 실측값을 넣기 전(참고값)에는 기본 G22 굽힘반경 경고를 띄우지 않는다 — 실제 벤더 R이 아니라 매번 뜨면 무감각해진다.
@@ -1692,11 +2057,16 @@ function selectedBlock(){
 }
 function lastBlock(){ return state.route[state.route.length - 1] || null; }
 function dirAfter(blocks, startDir){
-  let d = (startDir == null ? 0 : startDir);
-  for (const b of blocks) if (b.type === 'bend90') d = (d + (b.turn === 'L' ? 3 : 1) + 4) % 4;
-  return d;
+  const c = dir3After(blocks, startDir);
+  const s = scrOfD3(c);
+  if (s >= 0) return s;
+  let last = scrOfD3(startD3Of(startDir));
+  let cur = startD3Of(startDir);
+  for (const b of (blocks || [])){ if (b.type === 'bend90'){ cur = bendOut3(b, cur); if (scrOfD3(cur) >= 0) last = scrOfD3(cur); } }
+  return last < 0 ? 0 : last;
 }
 function curDir(){ return dirAfter(state.route, state.startDir); }
+function curDir3(){ return dir3After(state.route, state.startDir); }
 function endsWithCorner(b){ return !!b && (b.type === 'bend90' || b.type === 'offset' || b.type === 'saddle3' || b.type === 'saddle4'); }
 
 /* block description / labels */
@@ -2130,6 +2500,7 @@ function planLenNow(base){ return chainPlanTotal(base); }
 
 /* 현재 경로 + 보 목록 → 계산에 쓸 파생 경로(선택한 옵션)와 대안 A/B 결과 */
 function computeBeamPlan(){
+  if (state.route && state.route.length && routeUses3D()) syncRoutePlanes();
   const ctx = ctxNow();
   const beams = sortedBeams();
   const base = compile(state.route, ctx, state.startDir);
@@ -2326,6 +2697,13 @@ function shapeSVG(chain, an, ctx){
     if (sp.type !== 'straight') return;
     const b = sp.block, nd = sp.nodes;
     const p0 = pts[nd[0]], p1 = pts[nd[1]];
+    /* v3.3: 앞/뒤(깊이) 일자 구간 — 사선으로 그리지 않고 점 + '3D 확인' 라벨 */
+    if (d3IsDepth(sp.d3)){
+      const cxD = X(p0.x), cyD = Y(p0.y);
+      body += `<circle cx="${cxD.toFixed(1)}" cy="${cyD.toFixed(1)}" r="5" fill="#E2570C" stroke="#fff" stroke-width="2"/>`;
+      tryPlace(d3Word(sp.d3) + ' ' + fmt(b.len) + ' · 3D 확인', 18 * fsz, cxD, [cyD + 24, cyD - 14, cyD + 44, cyD - 34, cyD + 64], 'middle', 'lbl');
+      return;
+    }
     const mx = (X(p0.x) + X(p1.x)) / 2, my = (Y(p0.y) + Y(p1.y)) / 2;
     const horiz = Math.abs(p1.x - p0.x) >= Math.abs(p1.y - p0.y);
     const stS = 24 * fsz;   // v2.4: 줄 간격은 글자 높이(17×1.12) + 여유보다 크게 — 바로 윗줄과 닿지 않게
@@ -2820,10 +3198,24 @@ function routeCanvasSVG(chain, an){
   });
   const pe = state.outlineMode ? 'none' : 'auto';
   const straightLbls = [];
+  const depthMarks = [];
+  const spanByBi = {};
+  chain.spans.forEach(sp => { if (sp.type !== 'stub' && sp.bi != null) spanByBi[sp.bi] = sp; });
   s += '<g id="pipeLayer">';
   const rblocks = (state.view && state.view.blocks) || state.route;
   rblocks.forEach((b, bi) => {
     const nd = nodeList[bi]; if (!nd) return;
+    const spb = spanByBi[bi];
+    /* v3.3: 앞/뒤(깊이) 일자 구간 — 2D 에서는 점 + 배지로만 (억지 사선 금지 · 3D 입체에서 정확한 깊이 경로) */
+    if (spb && spb.type === 'straight' && d3IsDepth(spb.d3)){
+      const q0 = pts[nd[0]];
+      const hitIdD = b.srcId || b.id;
+      const selD = (b.id === state.selected || b.srcId === state.selected);
+      s += `<circle class="hit" data-block="${hitIdD}" cx="${q0.x}" cy="${q0.y}" r="${(vw*0.065).toFixed(2)}" fill="transparent" style="pointer-events:${pe};cursor:pointer"/>`;
+      s += `<circle cx="${q0.x}" cy="${q0.y}" r="${(vw*0.016).toFixed(2)}" fill="${selD ? '#E2570C' : '#111214'}" stroke="#fff" stroke-width="${(vw*0.004).toFixed(2)}"/>`;
+      depthMarks.push({x: q0.x, y: q0.y, d3: spb.d3, len: Number(b.len) || spb.len || 0});
+      return;
+    }
     const pstr = nd.map(i => pts[i].x.toFixed(1) + ',' + pts[i].y.toFixed(1)).join(' ');
     const hitId = b.srcId || b.id;
     const sel = (b.id === state.selected || b.srcId === state.selected || (state.selBeam && b.beamRef === state.selBeam));
@@ -2869,6 +3261,21 @@ function routeCanvasSVG(chain, an){
       ` style="pointer-events:none">${esc(txt)}</text>`;
   };
 
+  // 0) v3.3: 앞/뒤(깊이) 구간 배지 — '앞(안쪽) 1,000 · 3D 확인' (2D 에서는 점으로만)
+  depthMarks.forEach(function(dm){
+    const fs = F(vw * 0.036);
+    const lbl = `${d3Arr(dm.d3)} ${d3Word(dm.d3)} ${fmt(dm.len)} · 3D 확인`;
+    const w = estW(lbl, fs), bw = w + vw * 0.030, bh = fs * 1.75;
+    const bx = Math.max(vx + vw * 0.01, Math.min(vx + vw * 0.99 - bw, dm.x - bw / 2));
+    let by = dm.y - bh - vw * 0.024;
+    let br = {x0: bx, y0: by, x1: bx + bw, y1: by + bh};
+    let g = 0;
+    while (blockersOf(br, padT).length && g++ < 5 && (by - bh - vw * 0.012) > vy + vw * 0.01){ by -= bh + vw * 0.012; br = {x0: bx, y0: by, x1: bx + bw, y1: by + bh}; }
+    occ.push(br);
+    s += `<g class="depthmark" style="pointer-events:none">` +
+      `<rect x="${bx.toFixed(1)}" y="${by.toFixed(1)}" width="${bw.toFixed(1)}" height="${bh.toFixed(1)}" rx="${(bh * 0.5).toFixed(1)}" fill="#E7EEFC" stroke="#93B4F5" stroke-width="${(vw * 0.003).toFixed(2)}"/>` +
+      `<text x="${(bx + bw / 2).toFixed(1)}" y="${(by + bh * 0.70).toFixed(1)}" text-anchor="middle" font-size="${fs.toFixed(2)}" font-weight="800" fill="#123A8C">${esc(lbl)}</text></g>`;
+  });
   // 1) 천장 (천장선 왼쪽 위)
   if (fr) putLbl('천장', CEFS, fr.bx0 + vw * 0.006, fr.ceilingY - vw * 0.012, 'start', '#2563EB');
 
@@ -3042,15 +3449,17 @@ function routeCanvasSVG(chain, an){
     });
   }
 
-  // 8) v2.3: 평면이 바뀌는 지점에 관 ¼바퀴 돌리기 배지 (겹치면 위로 띄움)
+  // 8) v3.3: 관 돌리기(¼바퀴)가 필요한 굽힘 자리에 배지 — 실제 3D 굽힘 면 법선으로 판단 (겹치면 위로 띄움)
   rblocks.forEach((b, bi) => {
     if (bi === 0) return;
-    const from = blockPlane(rblocks[bi - 1]), to = blockPlane(b);
-    if (from === to) return;
-    const ndP = nodeList[bi - 1]; if (!ndP || !ndP.length) return;
-    const q = pts[ndP[ndP.length - 1]];
+    const ti = turnInfoForBlock(rblocks, bi, state.startDir);
+    if (!ti || ti.kind !== 'quarter') return;
+    const ndP = nodeList[bi]; if (!ndP || !ndP.length) return;
+    const q = pts[ndP[0]];
     const fs = F(vw * 0.038);
-    const label = `${guideQuarterDir(from, to) === 'ccw' ? '↺' : '↻'} ¼바퀴 ${PLANES[from]}→${PLANES[to]}`;
+    const from = blockPlane(rblocks[bi - 1]), to = blockPlane(b);
+    const cwP = ti.dir !== 'ccw';
+    const label = `${cwP ? '↻' : '↺'} ¼바퀴 ${from !== to ? PLANES[from] + '→' + PLANES[to] : PLANES[to] + ' 면'}`;
     const bww = estW(label, fs) + vw * 0.030, bh = fs * 2.05;
     const bx = Math.max(vx + vw * 0.01, Math.min(vx + vw * 0.99 - bww, q.x - bww / 2));
     const tcx = bx + bww / 2;
@@ -3169,6 +3578,27 @@ function v3BuildPipe(chain){
   }
   return out.length >= 2 ? out : [];
 }
+/* v3.3: 실제 3D 경로 — pts[i] = {x: 오른쪽, y: 화면 아래(높이), d: 깊이 앞/안쪽} → 3D (x, 깊이, 높이 z)
+   앞/뒤(깊이) 구간이 3D 입체에서 정확한 깊이 방향으로 보인다 (평면 이름으로 깊이를 바꿔 끼우지 않는다) */
+function v3BuildPath3(chain){
+  const pts = (chain && chain.pts) ? chain.pts : [];
+  const base = v3BaseZ();
+  const d0 = v3PipeDepth();
+  const out = [];
+  const pushQ = function(q){
+    const last = out[out.length - 1];
+    if (last && Math.abs(last.x - q.x) < 0.01 && Math.abs(last.y - q.y) < 0.01 && Math.abs(last.z - q.z) < 0.01) return;
+    out.push(q);
+  };
+  for (let i = 0; i < pts.length; i++){
+    const p = pts[i];
+    if (!p || !isFinite(p.x) || !isFinite(p.y)) continue;
+    const depth = Math.max(0, d0 + (Number(p.d) || 0));
+    const z = Math.max(0, Math.min(V3.ceilingH, base - p.y));
+    pushQ({x: p.x, y: depth, z: z});
+  }
+  return out.length >= 2 ? out : [];
+}
 function v3Bounds(chain){
   const pts = (chain.pts && chain.pts.length) ? chain.pts : [{x:0, y:0}];
   let x0 = 1e9, x1 = -1e9;
@@ -3182,7 +3612,10 @@ function v3Bounds(chain){
   const pad = Math.max(span * 0.10, 260);
   const Hc = V3.ceilingH;
   const gap = v3PipeDepth();
-  return {x0: x0 - pad, x1: x1 + pad, y0: 0, y1: v3RoomDepth(), z0: 0, z1: Hc, gap, yPipe: gap};
+  let dmax = gap;
+  pts.forEach(p => { const dd = gap + (Number(p.d) || 0); if (dd > dmax) dmax = dd; });
+  const roomD = Math.max(v3RoomDepth(), dmax + 400);
+  return {x0: x0 - pad, x1: x1 + pad, y0: 0, y1: roomD, z0: 0, z1: Hc, gap, yPipe: gap};
 }
 function v3Projector(bounds, cw, ch, v3){
   const z0 = (bounds.z0 == null) ? 0 : bounds.z0, z1 = (bounds.z1 == null) ? V3.ceilingH : bounds.z1;
@@ -3341,7 +3774,7 @@ function draw3D(chain){
   };
 
   // v2.7: 입체 파이프 경로 — 관 = 주황색 계열 (A끝 빨강 · B끝 파랑 점)
-  const path = v3BuildPipe(chain);
+  const path = v3BuildPath3(chain);
   if (path.length >= 2){
     let total = 0; const cum = [0];
     for (let i = 1; i < path.length; i++){ total += Math.hypot(path[i].x - path[i-1].x, path[i].y - path[i-1].y, path[i].z - path[i-1].z); cum.push(total); }
@@ -3385,7 +3818,8 @@ function draw3D(chain){
     });
     runs.forEach(rn => {
       const mid = rn.nodes[Math.floor(rn.nodes.length / 2)];
-      const q = P(v3MapPlane(chain.pts[mid].x, chain.pts[mid].y, rn.pl));
+      const ptM = chain.pts[mid] || {x:0, y:0, d:0};
+      const q = P({x: ptM.x, y: Math.max(0, v3PipeDepth() + (Number(ptM.d) || 0)), z: Math.max(0, Math.min(V3.ceilingH, v3BaseZ() - ptM.y))});
       const col = rn.pl === 'wall' ? '#177A3E' : '#9A5B06';
       putLabel(PLANES[rn.pl], q.x, q.y - 8, {align: 'center', color: col, size: 13, cands: [[0,0],[0,-16],[0,16],[-28,-6],[28,-6],[-28,14],[28,14],[0,-32],[0,32]]});
     });
@@ -3426,7 +3860,7 @@ function draw3D(chain){
   if (note){
     const nb = chain.obstacles.filter(o => o.kind === 'beam' && !o.col).length;
     const nc = chain.obstacles.filter(o => o.kind === 'beam' && o.col).length;
-    note.textContent = `천장 ${fmt(Hc)}mm 기준 · 벽(뒤)에서 ${fmt(state.wallGap)}mm 안쪽 · 천장~파이프 이격 ${fmt0(state.beam.pipeOffset)}mm · 벽 띄움 ${fmt0(v3RoomWallGap())}mm · 바닥 띄움 ${fmt0(v3RoomFloorGap())}mm · 천장 보 ${nb}개 · 기둥 ${nc}개 · 고정 시점 [앞][옆][위][비스듬히]`;
+    note.textContent = `천장 ${fmt(Hc)}mm 기준 · 벽(뒤)에서 ${fmt(state.wallGap)}mm 안쪽 · 천장~파이프 이격 ${fmt0(state.beam.pipeOffset)}mm · 벽 띄움 ${fmt0(v3RoomWallGap())}mm · 바닥 띄움 ${fmt0(v3RoomFloorGap())}mm · 천장 보 ${nb}개 · 기둥 ${nc}개 · 고정 시점 [정면][옆면][위에서][비스듬히]`;
   }
   const gapEl = $('#v3-wallGap');
   if (gapEl && document.activeElement !== gapEl) gapEl.value = state.wallGap;
@@ -3804,7 +4238,7 @@ function renderHeader(){
 function syncModeUI(){
   const fit = state.mode === 'fit';
   const mb = $('#modeBadge');
-  if (mb){ mb.textContent = fit ? '부속(엘보) 모드' : '현장 밴딩 중'; mb.className = 'modebadge ' + (fit ? 'fit' : 'bend'); }
+  if (mb){ mb.textContent = fit ? '부속(엘보) · 개수 세기 전용' : '현장 밴딩 중'; mb.className = 'modebadge ' + (fit ? 'fit' : 'bend'); }
   $$('.blkrow .blk[data-type="saddle3"], .blkrow .blk[data-type="saddle4"]').forEach(function(b){ b.classList.toggle('ref', fit); });
   const br = $('#blkRefNote'); if (br) br.hidden = !fit;
   const ac = $('#addEndCur'); if (ac) ac.textContent = state.addEnd === 'A' ? '← A끝 앞에 추가' : 'B끝 뒤에 추가 →';
@@ -3846,7 +4280,7 @@ function renderHome(){
   const sp = SPECS[state.spec], tu = getTU(state.spec), isRef = isRefTU(state.spec);
   $('#homeSide').innerHTML = `
     <div class="card">
-      <div class="card-h"><span>현재 설정</span><span class="cap">${state.mode === 'bend' ? '현장 밴딩' : '부속(엘보) 조립'}</span></div>
+      <div class="card-h"><span>현재 설정</span><span class="cap">${state.mode === 'bend' ? '현장 밴딩' : '부속(엘보) · 개수 세기 전용'}</span></div>
       <div class="kv"><span>관 규격</span><b>${sp.label}<em>외경 ${sp.od.toFixed(1)}mm</em></b></div>
       <div class="kv"><span>벤더 빼는 값 (마크용)</span><b>${fmt0(tu)}mm<em>${isRef ? '참고값' : '내 실측값'}</em></b></div>
       <div class="kv"><span>정척 길이</span><b>${fmt(state.stick)}mm</b></div>
@@ -3926,8 +4360,12 @@ function renderQuickInputs(){
     h += `<div class="card-h"><span>90° 꺾기</span><span class="cap">A끝 → 모서리 → B끝</span></div>`;
     h += qField('L1', 'A끝 ~ 모서리 (mm)', v.L1, true);
     h += qField('L2', '모서리 ~ B끝 (mm)', v.L2, true);
-    h += `<div class="cap">한 번의 90° 굽힘 — 두 변 길이의 합에서 굽혀서 줄어드는 길이(절단용)를 한 번 뺍니다.</div>`;
-    if (state.mode === 'fit') h += `<div class="stdnote" style="margin-top:6px">90° 엘보 — 기성품 엘보로 바로 맞출 수 있습니다.</div>`;
+    if (state.mode === 'fit'){
+      h += `<div class="cap">90° 엘보 1개 — 두 변 길이의 합 (참고, 엘보 치수 빼기 전)</div>`;
+      h += `<div class="stdnote" style="margin-top:6px">90° 엘보 — 기성품 엘보로 바로 맞출 수 있습니다.</div>`;
+    } else {
+      h += `<div class="cap">한 번의 90° 굽힘 — 두 변 길이의 합에서 굽혀서 줄어드는 길이(절단용)를 한 번 뺍니다.</div>`;
+    }
   } else {
     const names = {off:'오프셋 (두 번 굽힘)', s3:'3점 새들 (보·관 넘기)', s4:'4점 새들 (보 감싸 넘기)'};
     h += `<div class="card-h"><span>${names[t]}</span><span class="cap">${t === 's4' ? '장애물(보) 크기' : '깊이 · 각도'}</span></div>`;
@@ -4025,7 +4463,7 @@ function renderQuickResults(){
     fitRows.push(['굽혀서 줄어드는 길이', '없음 — 구간 길이를 그대로 더한 참고값']);
   }
 
-  let h = `<div class="card-h"><span>결과</span><span class="cap">${fit ? '부속(엘보) 조립' : '현장 밴딩'} · v${APP_VERSION}</span></div>`;
+  let h = `<div class="card-h"><span>결과</span><span class="cap">${fit ? '부속(엘보) · 개수 세기 전용' : '현장 밴딩'} · v${APP_VERSION}</span></div>`;
   if (fit) h += fitNoticeHTML();
   h += `<div class="totalrow"><div><span class="cap">${resLabel}</span><div class="res-num">${fmt(an.total)}<span class="res-unit">mm</span></div></div></div>`;
   if (!fit){
@@ -4036,8 +4474,7 @@ function renderQuickResults(){
         secRef.map(r => `<div class="row"><span>${esc(r[0])}</span><b>${esc(r[1])}</b></div>`).join('') + `</div></div>`;
     }
   } else {
-    h += `<div class="calc-sec"><div class="sec-t">엘보 집계 (참고)</div><div class="dl">` +
-      fitRows.map(r => `<div class="row"><span>${esc(r[0])}</span><b>${esc(r[1])}</b></div>`).join('') + `</div></div>`;
+    h += `<div class="calc-sec"><div class="sec-t">엘보 개수 · 종류 (개수 세기 전용)</div><div class="elbowcard">${elbowSummaryHTML(chain, an)}</div></div>`;
   }
   h += `<div class="sg">
       <div class="cell"><span>정척 ${fmt(state.stick)}mm</span><b>${mat.sticks}본</b></div>
@@ -4067,8 +4504,14 @@ function renderQuickResults(){
     const bd90 = bendGeom(90, ctx, 'stub90').BD;
     qNote = `<div class="qmarknote">마크 ① = A끝~모서리 ${fmt(v.L1)} − <b>벤더 빼는 값(마크용)</b> ${fmt(ctx.tu)} = <b>${fmt(an.marks[0].pos)}mm</b><br>절단 길이 = ${fmt(v.L1)} + ${fmt(v.L2)} − <b>굽혀서 줄어드는 길이(절단용)</b> ${fmt(bd90)} = <b>${fmt(an.total)}mm</b></div>`;
   }
-  $('#qRuler').innerHTML = `<div class="card-h"><span>${fit ? '절단 참고 줄자' : '곧은 관 마킹 줄자'}</span><button type="button" class="gbtn-inline" data-act="openGuide">🪜 따라 꺾기</button></div>` +
-    rulerSVG(an) + marksHTML(an) + (qNote ? qNote : '') + stickMarksHTML(an);
+  if (fit){
+    /* v3.3 ④: 엘보 모드 결과 — 벤딩용 줄자·마크 대신 엘보 개수·종류 + 토막별 길이 카드 */
+    $('#qRuler').innerHTML = `<div class="card-h"><span>엘보 개수 · 종류</span><button type="button" class="gbtn-inline" data-act="openGuide">엘보 요약 보기</button></div>` +
+      `<div class="elbowcard">${elbowSummaryHTML(chain, an)}</div>`;
+  } else {
+    $('#qRuler').innerHTML = `<div class="card-h"><span>곧은 관 마킹 줄자</span><button type="button" class="gbtn-inline" data-act="openGuide">🪜 따라 꺾기</button></div>` +
+      rulerSVG(an) + marksHTML(an) + (qNote ? qNote : '') + stickMarksHTML(an);
+  }
 }
 
 /* =========================================================
@@ -4180,34 +4623,27 @@ function quarterTurnHTML(from, to, extra){
   const cw = guideQuarterDir(from, to) !== 'ccw';
   return `<div class="qtrbadge"><span class="qic">${cw ? '↻' : '↺'}</span><span>관 ¼바퀴(90°) 돌리기 — ${cw ? '오른쪽(시계방향)' : '왼쪽(반시계방향)'} (${PLANES[from]} → ${PLANES[to]})${extra ? esc(extra) : ''}</span></div>`;
 }
-function planeSelectorHTML(b){
-  const cur = blockPlane(b);
-  return `<div class="label" style="margin-top:9px">설치 평면</div>
-    <div class="psel">
-      ${['ceiling', 'wall', 'floor'].map(p => `<button class="${cur === p ? 'on' : ''}" data-act="setPlane" data-val="${p}">${PLANES[p]}</button>`).join('')}
-    </div>`;
-}
-/* v3.2 ①: 90° 편집기 진행 방향 문구 — '설치 평면: 천장 · 우회전' 대신 실제 가는 방향 (예: 천장 → 아래로(벽) 90°) */
-const DIR_WORD = ['앞으로', '아래로(벽)', '뒤로', '위로'];
+/* v3.3: 설치 평면 고르기·좌회전/우회전 고르기 UI 삭제 — 평면은 실제 3D 진행 벡터로 자동 계산 */
+const DIR_WORD = ['오른쪽', '아래로', '왼쪽', '위로'];
+const DIR_WORD_OLD = ['앞으로', '아래로(벽)', '뒤로', '위로'];
+/* v3.2 문구 호환 (v3.3 편집기는 bendFlowText3 사용) */
 function bendFlowText(b, dIn, dOut){
-  const inLbl = (dIn === 0 || dIn === 2) ? PLANES[blockPlane(b)] : DIR_WORD[dIn];
-  return `${inLbl} → ${DIR_WORD[dOut]} 90°`;
+  const inLbl = (dIn === 0 || dIn === 2) ? PLANES[blockPlane(b)] : DIR_WORD_OLD[dIn];
+  return `${inLbl} → ${DIR_WORD_OLD[dOut]} 90°`;
 }
+function bendFlowText3(in3, out3){ return d3Word(in3) + ' → ' + d3Word(out3) + ' 90°'; }
 /* v3.2 §4-3: [삭제] 버튼은 제목 옆 대신 편집기 맨 아래에 (장갑 오터치 방지) */
 function edDeleteHTML(){
   return `<div class="ed-foot"><button class="ed-del" type="button" data-act="delBlock">이 구간 삭제</button></div>`;
 }
 function editorHeadHTML(b, idx, title){
-  const tr = transitionInto(state.route, idx - 1);
   let h = `<div class="ed-head"><b>구간 ${idx} · ${title} ${planePillHTML(b.plane)}</b></div>`;
-  h += planeSelectorHTML(b);
   /* v2.8: 벽·바닥 구간이면 띄움 값을 알려 준다 (3D 위치에 반영) */
   const pl = blockPlane(b);
   if (pl !== 'ceiling'){
     const gv = pl === 'wall' ? (state.roomGap.wall || 0) : (state.roomGap.floor || 0);
     h += `<div class="cap" style="margin-top:4px">${pl === 'wall' ? '벽~파이프 띄움' : '바닥~파이프 띄움'} <b>${fmt0(gv)}mm</b> — 3D에 반영 · [천장 · 보 설정]의 + 벽·바닥 띄움 설정</div>`;
   }
-  if (tr) h += quarterTurnHTML(tr.from, tr.to);
   return h;
 }
 /* v2.4: 부속(엘보) 모드 각도 안내 — 기성품 엘보는 45° · 90°. 그 외 각도는 특수 엘보 필요·현장 확인 */
@@ -4296,21 +4732,20 @@ function editorHTML(){
       </div>` + edDeleteHTML();
   }
   if (b.type === 'bend90'){
-    const dIn = dirAfter(state.route.slice(0, Math.max(0, idx - 1)), state.startDir);
-    const dOut = dirAfter(state.route.slice(0, idx), state.startDir);
-    const flow = bendFlowText(b, dIn, dOut);
-    const trB = transitionInto(state.route, idx - 1);
+    const res3 = resolveRoute3(state.route, state.startDir);
+    const in3 = res3[idx - 1] ? res3[idx - 1].in3 : startD3Of(state.startDir);
+    const out3 = res3[idx - 1] ? res3[idx - 1].out3 : bendOut3(b, in3);
+    const flow = bendFlowText3(in3, out3);
     let h = `<div class="ed-head"><b>구간 ${idx} · 90° 굽힘 ${planePillHTML(b.plane)}</b></div>`;
     h += `<div class="bendflow">${esc(flow)}</div>`;
-    if (trB) h += quarterTurnHTML(trB.from, trB.to);
-    h += `<div class="label">꺾는 방향 — 지금 방향에서 어느 쪽으로 돌까요?</div>
-      <div class="segs">
-        <button class="${b.turn === 'L' ? 'on' : ''}" data-act="setTurn" data-val="L">↺ 왼쪽으로 → ${DIR_WORD[(dIn + 3) % 4]}</button>
-        <button class="${b.turn === 'R' ? 'on' : ''}" data-act="setTurn" data-val="R">↻ 오른쪽으로 → ${DIR_WORD[(dIn + 1) % 4]}</button>
-      </div>
-      ${fitMode ? `<div class="stdnote" style="margin-top:8px">90° 엘보 — 기성품 엘보로 바로 맞출 수 있습니다.</div>` : ''}`;
-    h += planeSelectorHTML(b);
-    h += `<div class="derived">다음 구간은 방향 버튼(↑ 위로 · → 앞으로 · ↓ 아래로(벽) · ← 뒤로)으로 이어서 놓으세요 — 다른 방향을 누르면 90°가 자동으로 꺾이고, 같은 방향은 일자로 이어져요.</div>`;
+    h += turnBadgeHTML(state.route, idx - 1);
+    const opts = D3_KEYS.filter(k => d3Perp(in3, k));
+    h += `<div class="label">꺾는 방향 — 결과 방향 버튼을 누르면 이 굽힘이 그쪽으로 바뀝니다</div>
+      <div class="segs sdgrid">
+        ${opts.map(k => `<button class="${out3 === k ? 'on' : ''}" data-act="setBendTo" data-val="${k}">${d3Arr(k)} ${esc(d3Word(k))}</button>`).join('')}
+      </div>`;
+    if (fitMode) h += `<div class="stdnote" style="margin-top:8px">90° 엘보 — 기성품 엘보로 바로 맞출 수 있습니다.</div>`;
+    h += `<div class="derived">다음 구간은 방향 버튼(위로·아래로·오른쪽·왼쪽·앞(안쪽)·뒤(바깥쪽))으로 이어서 놓으세요 — 지금 방향에서 90° 되는 방향을 누르면 자동으로 꺾이고, 같은 방향은 일자로 이어져요.</div>`;
     h += edDeleteHTML();
     return h;
   }
@@ -4354,17 +4789,68 @@ function editorHTML(){
   }).join('') + `</div>`;
   if (isS3) h += `<div class="cap" style="margin:-3px 0 10px">가운데는 두 배 각도(<b>${b.ang * 2}°</b>)</div>`;
   if (fitMode) h += fitAngleHTML(b);
-  const dirHere = dirAfter(state.route.slice(0, Math.max(0, idx - 1)), state.startDir);
-  h += `<div class="label">넘기는 방향 (화면 기준)</div>
-      <div class="segs">
-        <button class="${b.side === 'L' ? 'on' : ''}" data-act="setSide" data-val="L">${sideLabel(dirHere, 'L')}</button>
-        <button class="${b.side === 'R' ? 'on' : ''}" data-act="setSide" data-val="R">${sideLabel(dirHere, 'R')}</button>
-      </div>`;
+  const resHere = resolveRoute3(state.route, state.startDir);
+  const inHere = resHere[idx - 1] ? resHere[idx - 1].in3 : startD3Of(state.startDir);
+  h += sdChoicesHTML(b, inHere);
   h += `<div class="derived" id="edDerived">${derived}</div>`;
   h += edDeleteHTML();
   return h;
 }
 
+/* v3.3: 넘기는 방향 선택 — 진행 방향에 수직인 4방향(3D). 예전 화면 기준 좌/우 대신 실제 방향 이름으로 */
+function sdChoiceLabel(k){
+  if (k === 'U') return '↑ 위로 (∩)';
+  if (k === 'D') return '↓ 아래로 (∪)';
+  return d3Arr(k) + ' ' + d3Word(k);
+}
+function sdChoicesHTML(b, in3){
+  const cur = side3Of(b, in3);
+  const opts = D3_KEYS.filter(k => d3Perp(in3, k));
+  let h = `<div class="label">넘기는 방향 (${esc(d3Word(in3))} 진행 → 어느 쪽으로 꺾나요?)</div>`;
+  h += `<div class="segs sdgrid">` + opts.map(k => `<button class="${cur === k ? 'on' : ''}" data-act="setSd" data-val="${k}">${sdChoiceLabel(k)}</button>`).join('') + `</div>`;
+  return h;
+}
+/* v3.3: 블록별 굽힘 면 법선(3D) — 관 돌리기(¼바퀴/반바퀴/그대로) 판단용 */
+function routeBends3(blocks, startDir){
+  const res = resolveRoute3(blocks, startDir);
+  const out = [];
+  (blocks || []).forEach((b, i) => {
+    const u = d3Vec(res[i].in3);
+    let list = [];
+    if (b.type === 'bend90'){ const v = d3Vec(res[i].out3); list = [{n: v3norm(v3cross(u, v)), u: u}]; }
+    else if (b.type === 'offset' || b.type === 'saddle3' || b.type === 'saddle4'){
+      const hw = b.type === 'saddle4' ? s4HW(b) : null;
+      const H = b.type === 'saddle4' ? Math.max(0, Number(hw.H) || 0) : Math.max(0, Number(b.H) || 0);
+      const g = offGeom(H, clampAng(b.ang)); const sd = d3Vec(res[i].sd3 || 'D');
+      const d1 = v3norm([u[0]*g.e + sd[0]*H, u[1]*g.e + sd[1]*H, u[2]*g.e + sd[2]*H]);
+      const d2 = v3norm([u[0]*g.e - sd[0]*H, u[1]*g.e - sd[1]*H, u[2]*g.e - sd[2]*H]);
+      if (b.type === 'offset') list = [{n: v3norm(v3cross(u, d1)), u: u}, {n: v3norm(v3cross(d1, u)), u: d1}];
+      else if (b.type === 'saddle3') list = [{n: v3norm(v3cross(u, d1)), u: u}, {n: v3norm(v3cross(d1, d2)), u: d1}, {n: v3norm(v3cross(d2, u)), u: d2}];
+      else list = [{n: v3norm(v3cross(u, d1)), u: u}, {n: v3norm(v3cross(d1, u)), u: d1}, {n: v3norm(v3cross(u, d2)), u: u}, {n: v3norm(v3cross(d2, u)), u: d2}];
+    }
+    out.push(list);
+  });
+  return out;
+}
+function turnInfoForBlock(blocks, i, startDir){
+  const all = routeBends3(blocks, startDir);
+  const cur = all[i] || [];
+  if (!cur.length) return null;
+  let prev = null;
+  for (let j = i - 1; j >= 0; j--){ if (all[j] && all[j].length){ prev = all[j][all[j].length - 1]; break; } }
+  if (!prev) return {kind: 'none', dir: ''};
+  return rotKind3(prev.n, cur[0].n, cur[0].u);
+}
+function turnBadgeHTML(blocks, i){
+  const ti = turnInfoForBlock(blocks, i, state.startDir);
+  if (!ti || (ti.kind !== 'quarter' && ti.kind !== 'half')) return '';
+  if (ti.kind === 'half') return `<div class="qtrbadge halfq"><span class="qic">⟲</span><span>관 반바퀴(180°) 돌리기 — 앞 굽힘 반대쪽</span></div>`;
+  const cw = ti.dir !== 'ccw';
+  const from = blocks[i - 1] ? blockPlane(blocks[i - 1]) : blockPlane(blocks[i]);
+  const to = blockPlane(blocks[i]);
+  const planTxt = (from !== to) ? ` (${PLANES[from]} → ${PLANES[to]})` : '';
+  return `<div class="qtrbadge"><span class="qic">${cw ? '↻' : '↺'}</span><span>관 ¼바퀴(90°) 돌리기 — ${cw ? '오른쪽(시계방향)' : '왼쪽(반시계방향)'}${planTxt}</span></div>`;
+}
 function closureEval(chain){
   const a = chain.pts[0], b = chain.pts[chain.pts.length - 1];
   const dx = Math.abs(b.x - a.x), dy = Math.abs(b.y - a.y);
@@ -4439,9 +4925,19 @@ function summaryHTML(chain, an){
     h += `<div class="planeline"><span class="cap">설치 평면</span>` + state.route.map((b, i) => `<span class="pidx">${i + 1}</span>${planePillHTML(b.plane)}`).join('<span class="pidx">→</span>') + `</div>`;
     if (state.route.some(b => blockPlane(b) !== 'ceiling') || (state.roomGap.wall || 0) > 0 || (state.roomGap.floor || 0) > 0)
       h += `<div class="cap" style="margin-top:4px">벽 띄움 ${fmt0(state.roomGap.wall)}mm · 바닥 띄움 ${fmt0(state.roomGap.floor)}mm · 3D 입체 보기에 반영됨</div>`;
+    /* v3.3: 관 돌리기 안내는 실제 3D 굽힘 면 법선에서 (¼바퀴 ↻/↺ · 반바퀴 180°) */
     state.route.forEach((b, i) => {
-      const tr = transitionInto(state.route, i);
-      if (tr) h += quarterTurnHTML(tr.from, tr.to, ` · 구간 ${i}→${i + 1}`);
+      if (i === 0) return;
+      const ti = turnInfoForBlock(state.route, i, state.startDir);
+      if (!ti) return;
+      if (ti.kind === 'quarter'){
+        const cw = ti.dir !== 'ccw';
+        const fr = blockPlane(state.route[i - 1]), to = blockPlane(state.route[i]);
+        const pt = (fr !== to) ? ` (${PLANES[fr]} → ${PLANES[to]})` : '';
+        h += `<div class="cap" style="margin-top:4px">구간 ${i}→${i + 1} · 관 ¼바퀴(90°) 돌리기 — ${cw ? '오른쪽(시계방향)' : '왼쪽(반시계방향)'}${pt}</div>`;
+      } else if (ti.kind === 'half'){
+        h += `<div class="cap" style="margin-top:4px">구간 ${i}→${i + 1} · 관 반바퀴(180°) 돌리기 — 앞 굽힘 반대쪽</div>`;
+      }
     });
   }
   h += `<div class="cap" style="margin-top:6px">커플링은 정척 이음매 기준(박스 커넥터·부싱 제외) · 벤더 빼는 값 ${fmt0(ctx.tu)}mm ${isRefTU(state.spec) ? '(참고값)' : '(내 실측값)'} · 굽힘 반경 R ${fmt1(Math.max(ctx.tu - SPECS[state.spec].od / 2, 1))}mm</div>`;
@@ -4523,8 +5019,24 @@ function renderRoute(){
   renderViewMode();
   if (state.view3d){ if (!state._typing3d) draw3D(chain); } else routeCanvasSVG(chain, an);
   renderDiagram(chain, an, ctx);
-  $('#routeRuler').innerHTML = rulerSVG(an) + marksHTML(an, plan) + stickMarksHTML(an, plan);
-  $('#rulerTitle').textContent = state.mode === 'bend' ? '곧은 관 마킹 줄자' : '절단 줄자';
+  /* v3.3 ④: 엘보 모드는 벤딩용 줄자·마크 대신 엘보 개수·종류 + 토막별 길이(참고) 카드 */
+  if (state.mode === 'fit'){
+    $('#routeRuler').innerHTML = `<div class="elbowcard">${elbowSummaryHTML(chain, an)}</div>`;
+    $('#rulerTitle').textContent = '엘보 개수 · 종류';
+  } else {
+    $('#routeRuler').innerHTML = rulerSVG(an) + marksHTML(an, plan) + stickMarksHTML(an, plan);
+    $('#rulerTitle').textContent = '곧은 관 마킹 줄자';
+  }
+  renderJobBar();
+  const sbEl = $('#sampleBand'); if (sbEl) sbEl.hidden = !isExampleRoute();
+  const dChip = $('#depthChip');
+  if (dChip){
+    let ndp = 0;
+    const pv = (chain.spans || []);
+    for (let i = 0; i < pv.length; i++){ if (pv[i].type === 'straight' && d3IsDepth(pv[i].d3)) ndp++; }
+    dChip.hidden = !(ndp > 0) || state.view3d;
+    dChip.innerHTML = ndp > 0 ? `↗ 앞/뒤 구간 ${ndp}개 — <b>3D로 보기</b>` : '';
+  }
   refreshBeamCard();
   syncModeUI();
   syncActionbarState();
@@ -4543,7 +5055,7 @@ function renderRoute(){
     }
   });
   $('#canvasHint').textContent = state.view3d
-    ? '3D 입체 보기 — 시점 [앞][옆][위][비스듬히] · 편집은 [2D 편집]'
+    ? '3D 입체 보기 — 시점 [정면][옆면][위에서][비스듬히] · 편집은 [2D 편집]'
     : (state.outlineMode
     ? '윤곽 찍기 — 모눈 교점을 탭하세요 (계산과 무관)'
     : (state.route.length
@@ -4556,9 +5068,72 @@ function renderRoute(){
 /* =========================================================
    SHEET (spec · 내 벤더 공제값 · 정척)
    ========================================================= */
+/* =========================================================
+   v3.3 ②: 내 벤더 90° 실측 도우미
+   ① 관 끝에서 기준 길이(기본 300mm) 자리에 빨간 선 → ② 벤더 화살표 ▲ 맞추고 90° 굽히기
+   → ③ 바닥에서 관 끝까지 높이 입력 → 벤더 빼는 값 = 높이 − 기준 길이
+   ========================================================= */
+function benderHelperSolve(base, height){
+  const b = Number(base), h = Number(height);
+  if (!isFinite(b) || b < 50 || b > 2000) return {ok:false, tu:null, msg:'기준 길이는 50~2,000mm로 넣어 주세요'};
+  if (height === '' || height == null || !isFinite(h)) return {ok:false, tu:null, msg:'높이를 입력하면 벤더 빼는 값을 계산해요'};
+  const tu = h - b;
+  if (tu < 5) return {ok:false, tu:tu, msg:`높이 ${fmt0(h)} − 기준 ${fmt0(b)} = ${fmt0(tu)}mm — 높이가 기준 길이보다 커야 해요`};
+  if (tu > 2000) return {ok:false, tu:tu, msg:`계산값 ${fmt0(tu)}mm — 2,000mm를 넘어요. 높이·기준 길이를 확인하세요`};
+  return {ok:true, tu:tu, msg:`벤더 빼는 값 = 높이 ${fmt0(h)} − 기준 길이 ${fmt0(b)} = ${fmt0(tu)}mm`};
+}
+function benderHelperHTML(){
+  const base = clamp(Number(state.bhBase) || 300, 50, 2000);
+  const hv = (state.bhHeight === '' || state.bhHeight == null) ? '' : Number(state.bhHeight);
+  const sv = benderHelperSolve(base, hv);
+  const cls = sv.ok ? 'ok' : ((state.bhHeight === '' || state.bhHeight == null) ? '' : 'bad');
+  return `<div class="box bhelp" id="benderHelper">` +
+    `<div class="box-t">90° 실측 도우미 — 초보자도 10초</div>` +
+    `<div class="bh-row"><span class="bh-n">1</span><div class="bh-c"><b>관 끝에서 <input id="bhBase" class="num sm" type="text" inputmode="numeric" pattern="[0-9]*" autocomplete="off" value="${base}" aria-label="기준 길이 mm"> mm에 빨간 선 긋기</b><span>기준 길이(기본 300mm) — 바꿔도 됩니다. 줄자로 관 끝에서 잰 자리에 펜으로 선을 그어요.</span></div></div>` +
+    `<div class="bh-row"><span class="bh-n">2</span><div class="bh-c"><b>벤더 화살표 ▲를 선에 맞추고 90° 굽히기</b><span>관을 벤더에 끼우고 ▲가 빨간 선 위에 오게 맞춘 뒤 90°로 굽혀요.</span></div></div>` +
+    `<div class="bh-row"><span class="bh-n">3</span><div class="bh-c"><b>바닥에서 관 끝까지 높이 입력 (mm)</b>` +
+      `<div class="tu-row"><input id="bhHeight" class="num" type="text" inputmode="numeric" pattern="[0-9]*" autocomplete="off" value="${esc(state.bhHeight == null ? '' : state.bhHeight)}" aria-label="바닥에서 관 끝까지 높이 mm"><span class="unit">mm</span></div>` +
+      `<div class="bh-calc ${cls}" id="bhCalc">${esc(sv.msg)}</div>` +
+      `<button class="btn sm" type="button" data-act="saveTUHelper" id="bhSave"${sv.ok ? '' : ' disabled'}>이 값으로 저장</button>` +
+      `<span>90°로 굽힌 관을 똑바로 세워 바닥에서 관 끝까지 잰 높이예요. 예: 기준 300 · 높이 433 → 벤더 빼는 값 133mm</span>` +
+    `</div></div>` +
+  `</div>`;
+}
+/* 저장 직후 — 아이폰·아이패드 사파리(홈 화면 미추가)는 저장값이 지워질 수 있어 한 번 더 알린다 */
+function afterTUSaved(){
+  if (isStandalone()){ state.tuRemind = false; return ''; }
+  state.tuRemind = true;
+  return ' · 홈 화면에 추가해 두면 실측값·작업이 안 지워져요';
+}
+function a2hsRemindHTML(){
+  if (!state.tuRemind || isStandalone()) return '';
+  return `<div class="a2hsbanner" id="a2hsBanner">` +
+    `<span>📲 홈 화면에 추가해 두면 실측값·작업이 안 지워져요</span>` +
+    `<span class="cap" style="color:#123A8C;font-weight:700">사파리 공유 → [홈 화면에 추가]로 열면 저장값이 지워질 위험이 줄어요. [설정 복사(백업)]로 한 번 더 백업해 두세요.</span>` +
+    `<span class="btnrow"><button type="button" class="btn" data-act="backupCopy">설정 복사(백업)</button><button type="button" class="btn ghost sm" data-act="dismissTuRemind">확인</button></span>` +
+  `</div>`;
+}
+function refreshBHCalc(){
+  const base = clamp(Number(state.bhBase) || 300, 50, 2000);
+  const hv = (state.bhHeight === '' || state.bhHeight == null) ? '' : Number(state.bhHeight);
+  const sv = benderHelperSolve(base, hv);
+  const el = $('#bhCalc'); if (el){ el.textContent = sv.msg; el.className = 'bh-calc ' + (sv.ok ? 'ok' : (hv === '' ? '' : 'bad')); }
+  const btn = $('#bhSave'); if (btn) btn.disabled = !sv.ok;
+}
+function saveTUHelperAction(){
+  const base = clamp(Number(state.bhBase) || 300, 50, 2000);
+  const hv = (state.bhHeight === '' || state.bhHeight == null) ? '' : Number(state.bhHeight);
+  const sv = benderHelperSolve(base, hv);
+  if (!sv.ok){ toast(sv.msg); return; }
+  store.set(K.tu(state.spec), String(sv.tu));
+  const extra = afterTUSaved();
+  renderSheet(); refreshBehind();
+  toast(`${SPECS[state.spec].label} 벤더 빼는 값 ${fmt0(sv.tu)}mm 저장 — 실측 도우미 계산값${extra}`);
+}
 function renderSheet(){
   const spId = state.spec, sp = SPECS[spId], tu = getTU(spId), ref = sp.tuRef, isRef = isRefTU(spId);
   let h = `<p class="sheet-note">KS C 8401 강제 전선관 — 외경은 표준값, 기본 벤더 빼는 값은 <b>일반 참고값</b>입니다. 내 벤더로 90° 1회 실측한 값으로 덮어쓰세요.</p>`;
+  h += benderHelperHTML() + a2hsRemindHTML();
   SPEC_GROUPS.forEach(g => {
     h += `<div class="sg-title">${g.name}<span>${g.sub}</span></div><div class="specgrid">`;
     g.items.forEach(id => {
@@ -4625,7 +5200,7 @@ function renderSheet(){
       90° 굽힘은 벤더 빼는 값 그대로, 오프셋·새들(90° 외 각도)은 <b>중심선 R 기준</b> T = R·tan(θ/2), 호 A = R·θ.<br>
       현장 배수(1 ÷ sin θ)는 참고값으로 함께 표시합니다. 마크는 <b>벤더 화살표 ▲(앞쪽 기준선)</b>에 맞춥니다.<br>
       제조사마다 화살표 ▲ · 노치 · 기호 모양이 조금씩 다르니, <b>내 벤더의 화살표 위치</b>를 기준으로 맞추세요.<br>
-      부속(엘보) 모드는 엘보 치수 빼기 준비 중이라 개수 집계·참고용입니다.
+      부속(엘보) 모드는 굽히지 않고 끼우는 자재라 <b>개수 세기 전용</b>입니다 — 엘보 개수·종류와 토막별 길이(참고, 엘보 길이 공제 전)만 알려 줍니다.
     </div>
     <div class="verline">전선관 배관 계산기 v${APP_VERSION} · 오프라인 · 카메라 없음 · 외부 전송 없음</div>`;
   const sb = $('#sheetBody');
@@ -4648,8 +5223,9 @@ function saveTUFromInput(){
   const v = parseDigits(el.value);
   if (!(v >= 5 && v <= 2000)){ toast('벤더 빼는 값은 5~2000mm 사이로 입력하세요'); return; }
   store.set(K.tu(state.spec), String(v));
+  const extra = afterTUSaved();
   renderSheet(); refreshBehind();
-  toast(`${SPECS[state.spec].label} 벤더 빼는 값 ${fmt0(v)}mm 저장`);
+  toast(`${SPECS[state.spec].label} 벤더 빼는 값 ${fmt0(v)}mm 저장${extra}`);
 }
 function saveStickFromInput(){
   const el = $('#stickInput'); if (!el) return;
@@ -5184,7 +5760,9 @@ function snapshot(){ return JSON.stringify({startDir: state.startDir, blocks: st
 function pushUndo(){ state.undo.push(snapshot()); if (state.undo.length > 80) state.undo.shift(); }
 function saveRoute(){ store.set(K.route, snapshot()); }
 function saveRouteDebounced(){ clearTimeout(saveRouteTimer); saveRouteTimer = setTimeout(saveRoute, 250); }
-function commitRoute(){ saveRoute(); renderRoute(); }
+/* v3.3: 3D 방향(to·sd·글자 startDir)을 쓰는 경로만 평면을 자동 재계산 (예전 2D 전용 경로는 그대로) */
+function routeUses3D(){ return isDir3(state.startDir) || (state.route || []).some(b => b && (b.to || b.sd)); }
+function commitRoute(){ if (state.route && state.route.length && routeUses3D()) syncRoutePlanes(); saveRoute(); renderRoute(); }
 
 /* =========================================================
    v2.8: A끝 앞에 추가 · ⇄ A↔B 뒤집기
@@ -5211,10 +5789,11 @@ function syncAddEndUI(){
 }
 function flipBlockForReverse(b){
   const c = Object.assign({}, b);
-  if (b.type === 'bend90'){ c.turn = (b.turn === 'L') ? 'R' : 'L'; }
-  else if (b.type === 'saddle3' || b.type === 'saddle4'){ c.side = (b.side === 'L') ? 'R' : 'L'; }
+  if (b.type === 'bend90'){ c.turn = (b.turn === 'L') ? 'R' : 'L'; if (c.to) delete c.to; }
+  else if (b.type === 'saddle3' || b.type === 'saddle4'){ c.side = (b.side === 'L') ? 'R' : 'L'; if (c.sd) delete c.sd; }
   /* offset 은 side 그대로 — 진행 방향이 반대가 되면 넘어가는 방향도 그림에서 반대(180° 회전)가 된다.
-     (3점·4점 새들은 들렁다 돌아오는 모양 자체가 대칭이라 넘기는 쪽이 반대로 된다) */
+     (3점·4점 새들은 들렁다 돌아오는 모양 자체가 대칭이라 넘기는 쪽이 반대로 된다)
+     v3.3: 3D 방향(to·sd)은 문맥(앞 구간 방향)이 필요해 reverseRouteCore 가 다시 계산한다. */
   return c;
 }
 /* 경로 통째로 뒤집기 (되돌리기 두 번 = 원래대로). 천장 보 거리·넘기는 쪽, 탭 지점, 건물 윤곽도 함께 옮긴다 */
@@ -5223,9 +5802,37 @@ function reverseRouteCore(){
   const base = compile(state.route, ctx, state.startDir);
   const totalPlan = chainPlanTotal(base);
   const lastP = base.pts[base.pts.length - 1] || {x:0, y:0};
-  const endDir = dirAfter(state.route, state.startDir);
-  state.route = state.route.slice().reverse().map(flipBlockForReverse);
-  state.startDir = (endDir + 2) % 4;
+  /* v3.3: 3D 방향을 쓰는 경로(깊이·to·sd·글자 startDir)는 3D 방향으로 뒤집는다.
+     예전 2D 전용 경로는 예전 규칙 그대로 (turn L↔R · 새들 side 반전 · startDir 반전) */
+  const is3d = isDir3(state.startDir) || state.route.some(b => b && (b.to || b.sd));
+  if (!is3d){
+    const endDir = dirAfter(state.route, state.startDir);
+    state.route = state.route.slice().reverse().map(flipBlockForReverse);
+    state.startDir = (endDir + 2) % 4;
+  } else {
+    const startD3 = startD3Of(state.startDir);
+    const end3 = dir3After(state.route, state.startDir);
+    const res = resolveRoute3(state.route, state.startDir);
+    const n = state.route.length;
+    state.route = state.route.slice().reverse().map(function(b, k){
+      const fi = n - 1 - k;
+      const r = res[fi] || {in3: startD3, out3: startD3, sd3: null};
+      const c = flipBlockForReverse(b);
+      if (c.type === 'bend90'){
+        const inNew = d3Opp(r.out3), toNew = d3Opp(r.in3);
+        c.to = toNew;
+        c.turn = (sideLegacyOf(inNew, toNew) === 'R') ? 'R' : 'L';
+      } else if (c.type === 'offset' && r.sd3){
+        c.sd = d3Opp(r.sd3);
+        c.side = sideLegacyOf(d3Opp(r.out3), c.sd);
+      } else if ((c.type === 'saddle3' || c.type === 'saddle4') && r.sd3){
+        c.sd = r.sd3;
+        c.side = sideLegacyOf(d3Opp(r.out3), c.sd);
+      }
+      return c;
+    });
+    state.startDir = d3StartVal(d3Opp(end3));
+  }
   /* 천장 보·기둥: 보가 차지하는 구간 [dist, dist+span] 을 그대로 새 A끝 기준으로 옮긴다 (반올림 없이 — 두 번 뒤집으면 정확히 원래 값) */
   (state.beams || []).forEach(function(b){
     const sp = beamSpan(b);
@@ -5305,6 +5912,18 @@ function appendBlock(type){
   if (addEndIsA()){ appendAtAddEnd(function(){ appendBlockCore(type); }); return; }
   appendBlockCore(type);
 }
+/* v3.3: 새 블록에 3D 방향을 박아 둔다 — 굽힘은 to(나가는 방향), 오프셋·새들은 sd(넘기는 방향) */
+function initBlock3(b){
+  const in3 = curDir3();
+  if (!b) return b;
+  if (b.type === 'bend90'){
+    b.to = d3ScrNext(in3, b.turn === 'L' ? 3 : 1) || bendOut3(b, in3);
+  } else if (b.type === 'offset' || b.type === 'saddle3' || b.type === 'saddle4'){
+    b.sd = sideDir3Fallback(in3, b.side === 'R' ? 'R' : 'L');
+    b.side = sideLegacyOf(in3, b.sd);
+  }
+  return b;
+}
 function appendBlockCore(type){
   const r = state.route, last = lastBlock();
   if (type === 'straight'){
@@ -5326,6 +5945,7 @@ function appendBlockCore(type){
     b.side = (dNow === 2) ? 'L' : 'R';
     syncBeamBlocks();
   }
+  initBlock3(b);
   r.push(b); state.selected = b.id; state.editUndoPushed = false;
   commitRoute();
 }
@@ -5342,40 +5962,42 @@ function focusEditorLen(){
     if (el.select) el.select();
   } catch(e){}
 }
+/* v3.3: 6방향 — D 는 'U','D','R','L','F','B' 또는 예전 숫자(0..3 = 오른쪽·아래·왼쪽·위) */
+function dir3Arg(D){ if (isDir3(D)) return D; return d3OfScr(Number(D) || 0); }
 function tapDirCore(D){
   const r = state.route;
+  const Dc = dir3Arg(D);
   if (!r.length){
-    pushUndo(); state.startDir = D;
+    pushUndo(); state.startDir = d3StartVal(Dc);
     const b = {id:newId(), type:'straight', len:1000, plane:'ceiling'};
     r.push(b); state.selected = b.id; state.editUndoPushed = false;
     commitRoute(); focusEditorLen(); return;
   }
   const last = r[r.length - 1];
-  const dOut = curDir();
+  const res = resolveRoute3(r, state.startDir);
+  const cur3 = res[res.length - 1].out3;
+  const inLast = res[res.length - 1].in3;
   if (last.type === 'bend90'){
-    const dIn = dirAfter(r.slice(0, -1), state.startDir);
-    if (D === dIn){                       // undo the pending bend, stay straight
+    if (Dc === inLast){                       // undo the pending bend, stay straight
       pushUndo(); r.pop(); state.selected = null; commitRoute(); toast('대기 중인 90° 굽힘을 취소했어요'); return;
     }
-    if (D === dOut){
+    if (Dc === cur3){
       pushUndo(); const b = addStraightRaw(1000); state.selected = b.id; state.editUndoPushed = false; commitRoute(); focusEditorLen(); return;
     }
-    const rel = (D - dIn + 4) % 4;
-    if (rel === 1 || rel === 3){
-      pushUndo(); last.turn = (last.turn === 'R' ? 'L' : 'R');
+    if (d3Perp(inLast, Dc)){
+      pushUndo(); last.to = Dc; last.turn = (sideLegacyOf(inLast, Dc) === 'R' ? 'R' : 'L');
       const b = addStraightRaw(1000); state.selected = b.id; state.editUndoPushed = false; commitRoute(); focusEditorLen(); return;
     }
     toast('180° 반대 방향은 90° 두 번으로 꺾어 주세요'); return;
   }
-  if (D === dOut){
+  if (Dc === cur3){
     pushUndo(); const b = addStraightRaw(1000); state.selected = b.id; state.editUndoPushed = false; commitRoute(); focusEditorLen(); return;
   }
-  const diff = (D - dOut + 4) % 4;
-  if (diff === 1 || diff === 3){
+  if (d3Perp(cur3, Dc)){
     pushUndo();
     /* v2.5: 굽힘이 파이프 끝에 바로 붙어 있으면(또는 일자 길이가 0이면) 일자 500mm를 먼저 넣어 90°+90° 겹침을 막는다 */
     if (tailNeedsSeparator(r)){ addStraightRaw(500); toast('겹침 방지용 일자 500mm를 사이에 넣었어요'); }
-    r.push({id:newId(), type:'bend90', turn: diff === 1 ? 'R' : 'L', plane:'ceiling'});
+    r.push({id:newId(), type:'bend90', turn: (sideLegacyOf(cur3, Dc) === 'R' ? 'R' : 'L'), to: Dc, plane:'ceiling'});
     const b = addStraightRaw(1000); state.selected = b.id; state.editUndoPushed = false;
     commitRoute(); focusEditorLen(); return;
   }
@@ -5386,6 +6008,8 @@ function carryToRoute(){
   pushUndo();
   state.route = blocks; state.startDir = 0; state.selected = null; state.editUndoPushed = false;
   state.beams = []; state.beamOption = 'A'; state.selBeam = null; state.tapAlong = null; saveBeams();
+  state.jobId = null; state.jobName = jobDefaultName();
+  syncRoutePlanes();
   saveRoute();
   go('route');
   toast('빨리 계산 결과를 길 만들기에 넣었어요 (되돌리기 가능)');
@@ -5520,22 +6144,30 @@ function bindEvents(){
     }
     if (act === 'carry'){ carryToRoute(); return; }
     if (act === 'add'){ appendBlock(el.dataset.type); return; }
-    if (act === 'dir'){ tapDir(parseInt(el.dataset.dir, 10)); return; }
+    if (act === 'dir'){ const dv = el.dataset.dir; tapDir(/^[0-9]$/.test(dv) ? parseInt(dv, 10) : dv); return; }
     if (act === 'undo'){ undoRoute(); return; }
     if (act === 'loadExample'){
+      if (state.route.length) jobAutoBackup();
       pushUndo(); state.startDir = 0; state.route = EXAMPLE_BLOCKS(); state.selected = null; state.editUndoPushed = false;
       state.beams = []; state.beamOption = 'A'; state.selBeam = null; state.tapAlong = null; saveBeams();
-      syncBeamBlocks();
+      state.jobId = null; state.jobName = jobDefaultName();
+      syncBeamBlocks(); syncRoutePlanes();
       commitRoute(); toast('예시 배관(일자 1200 → 4점 새들 아래로 ∪ → 일자 1500)을 불러왔어요');
       return;
     }
     if (act === 'newRoute'){
       if (!state.route.length){ toast('이미 빈 모눈이에요'); return; }
+      const backed = jobAutoBackup();          // v3.3: 새로 그리기 전에 지금 작업을 목록에 자동 저장 (증발 방지)
       pushUndo(); state.route = []; state.startDir = 0; state.selected = null; state.editUndoPushed = false;
       state.beams = []; state.beamOption = 'A'; state.selBeam = null; state.tapAlong = null; saveBeams();
-      saveRoute(); renderRoute(); toast('새 모눈 — [되돌리기]로 복구할 수 있어요');
+      state.jobId = null; state.jobName = jobDefaultName();
+      saveRoute(); renderRoute(); toast(backed ? '새 모눈 — 지금 작업은 목록에 자동 저장했어요 ([되돌리기]도 가능)' : '새 모눈 — [되돌리기]로 복구할 수 있어요');
       return;
     }
+    if (act === 'jobSave'){ jobSaveAction(); return; }
+    if (act === 'jobNew'){ jobNewAction(); return; }
+    if (act === 'jobLoad'){ jobLoadAction(el.dataset.id); return; }
+    if (act === 'jobDelete'){ if (e.stopPropagation) e.stopPropagation(); jobDeleteAction(el.dataset.id); return; }
     if (act === 'toggleOutline'){ state.outlineMode = !state.outlineMode; renderRoute(); toast(state.outlineMode ? '윤곽 찍기 모드 ON — 모눈 교차점을 탭하세요' : '윤곽 찍기 모드 OFF'); return; }
     if (act === 'undoOutline'){ if (state.outline.length){ state.outline.pop(); store.set(K.outline, JSON.stringify(state.outline)); renderRoute(); } return; }
     if (act === 'clearOutline'){ if (state.outline.length){ state.outline = []; store.set(K.outline, JSON.stringify(state.outline)); renderRoute(); } return; }
@@ -5569,12 +6201,37 @@ function bindEvents(){
     }
     if (act === 'setTurn'){
       const b = selectedBlock(); if (!b || b.type !== 'bend90') return;
-      pushUndo(); b.turn = el.dataset.val === 'L' ? 'L' : 'R'; state.editUndoPushed = false; commitRoute(); return;
+      pushUndo(); b.turn = el.dataset.val === 'L' ? 'L' : 'R'; delete b.to; state.editUndoPushed = false; commitRoute(); return;
     }
     if (act === 'setSide'){
       const b = selectedBlock(); if (!b) return;
-      pushUndo(); b.side = el.dataset.val === 'R' ? 'R' : 'L'; state.editUndoPushed = false; commitRoute(); return;
+      pushUndo(); b.side = el.dataset.val === 'R' ? 'R' : 'L'; delete b.sd; state.editUndoPushed = false; commitRoute(); return;
     }
+    if (act === 'setSd'){
+      /* v3.3: 넘기는 방향 — 3D 4방향 중 하나 */
+      const b = selectedBlock(); if (!b) return;
+      const v = el.dataset.val; if (!isDir3(v)) return;
+      const idx = state.route.indexOf(b);
+      const res = resolveRoute3(state.route, state.startDir);
+      const in3 = res[idx] ? res[idx].in3 : startD3Of(state.startDir);
+      if (!d3Perp(in3, v)) return;
+      const cur = side3Of(b, in3);
+      if (cur === v && b.sd === v) return;
+      pushUndo(); b.sd = v; b.side = sideLegacyOf(in3, v); state.editUndoPushed = false; commitRoute(); return;
+    }
+    if (act === 'setBendTo'){
+      /* v3.3: 90° 굽힘의 나가는 방향 — 방향 버튼으로만 고른다 (좌회전/우회전 고르기 없음) */
+      const b = selectedBlock(); if (!b || b.type !== 'bend90') return;
+      const v = el.dataset.val; if (!isDir3(v)) return;
+      const idx = state.route.indexOf(b);
+      const res = resolveRoute3(state.route, state.startDir);
+      const in3 = res[idx] ? res[idx].in3 : startD3Of(state.startDir);
+      if (!d3Perp(in3, v)) return;
+      if (bendOut3(b, in3) === v && b.to === v) return;
+      pushUndo(); b.to = v; b.turn = (sideLegacyOf(in3, v) === 'R' ? 'R' : 'L'); state.editUndoPushed = false; commitRoute(); return;
+    }
+    if (act === 'saveTUHelper'){ saveTUHelperAction(); return; }
+    if (act === 'dismissTuRemind'){ state.tuRemind = false; renderSheet(); return; }
     if (act === 'addBeamAt'){ addBeamAt(el.dataset.kind); return; }
     if (act === 'selBeam'){
       const id = el.dataset.id;
@@ -5724,6 +6381,18 @@ function bindEvents(){
       saveRoomGapTimer = setTimeout(function(){ store.set(K.roomGap, JSON.stringify(state.roomGap)); }, 200);
       updateBeamBadge();
       renderRoute();
+      return;
+    }
+    if (el.id === 'jobName'){
+      state.jobName = String(el.value || '').slice(0, 24);
+      store.set(K.jobCur, JSON.stringify({id: state.jobId, name: state.jobName}));
+      return;
+    }
+    if (el.id === 'bhBase' || el.id === 'bhHeight'){
+      const v = sanitizeDigits(el);
+      if (el.id === 'bhBase'){ if (v === '') return; state.bhBase = clamp(v, 50, 2000); }
+      else { state.bhHeight = (v === '') ? '' : clamp(v, 0, 5000); if (v === '') el.value = ''; }
+      refreshBHCalc();
       return;
     }
     if (el.id === 'tuInput' || el.id === 'stickInput' || el.id === 'spliceMarginInput'){ sanitizeDigits(el); return; }
@@ -5985,7 +6654,7 @@ function restoreExec(){
    · 4점 새들 4단계 · 3점 새들 3단계(왼쪽 → 가운데 → 오른쪽 = 마크 ② → ① → ③) · 오프셋 2단계 · 90° 1단계
    · 부속(엘보) 모드에서는 "엘보 끼우는 순서" 안내로 바뀐다
    ========================================================= */
-const GUIDE_ARROW = {'아래로':'↓', '위로':'↑', '오른쪽으로':'→', '왼쪽으로':'←'};
+const GUIDE_ARROW = {'아래로':'↓', '위로':'↑', '오른쪽으로':'→', '왼쪽으로':'←', '앞(안쪽)으로':'↗', '뒤(바깥쪽)으로':'↙'};
 function guideAngTxt(a){ const r = Math.round((Number(a) || 0) * 10) / 10; return String(r); }   // 22.5° 처럼 소수 각도 그대로
 function guidePlaneName(p){ return p === 'wall' ? '벽 면' : p === 'floor' ? '바닥 면' : '천장 면'; }
 function guidePlaneShort(p){ return p === 'wall' ? '벽' : p === 'floor' ? '바닥' : '천장'; }
@@ -6003,35 +6672,46 @@ function guideSource(){
   state.beamPlan = plan;
   return {ctx, blocks: plan.derivedBlocks || state.route, chain: plan.chain, an: plan.an, plan: plan, startDir: state.startDir};
 }
-/* 굽힘 한 곳: 들어오는 방향 u · 나간 방향 v (화면 mm 좌표 단위벡터) */
+/* 굽힘 한 곳: 들어오는 방향 u · 나간 방향 v (mm 좌표 단위벡터 — v3.3: x 오른쪽 · y 화면 아래 · d 깊이 앞(안쪽) 3성분) */
 function guideBendUV(chain, blocks, startDir, node, block, biBlk){
   const pts = (chain && chain.pts) || [];
-  const c = pts[node] || {x:0, y:0};
+  const c = pts[node] || {x:0, y:0, d:0};
   let u = null, v = null;
   for (let j = node - 1; j >= 0; j--){
-    const dx = c.x - pts[j].x, dy = c.y - pts[j].y, L = Math.hypot(dx, dy);
-    if (L > 0.01){ u = {x: dx / L, y: dy / L}; break; }
+    const dx = c.x - pts[j].x, dy = c.y - pts[j].y, dd = (c.d || 0) - (pts[j].d || 0), L = Math.hypot(dx, dy, dd);
+    if (L > 0.01){ u = {x: dx / L, y: dy / L, d: dd / L}; break; }
   }
   for (let j = node + 1; j < pts.length; j++){
-    const dx = pts[j].x - c.x, dy = pts[j].y - c.y, L = Math.hypot(dx, dy);
-    if (L > 0.01){ v = {x: dx / L, y: dy / L}; break; }
+    const dx = pts[j].x - c.x, dy = pts[j].y - c.y, dd = (pts[j].d || 0) - (c.d || 0), L = Math.hypot(dx, dy, dd);
+    if (L > 0.01){ v = {x: dx / L, y: dy / L, d: dd / L}; break; }
   }
-  const bi = Math.max(0, biBlk || 0);
-  const dIn = dirAfter(blocks.slice(0, bi), startDir == null ? 0 : startDir);
-  const dOut = dirAfter(blocks.slice(0, bi + 1), startDir == null ? 0 : startDir);
-  if (!u) u = {x: VDIR[dIn][0], y: VDIR[dIn][1]};
-  if (!v){ const dd = (block && block.type === 'bend90') ? dOut : dIn; v = {x: VDIR[dd][0], y: VDIR[dd][1]}; }
+  if (!u || !v){
+    const res = resolveRoute3(blocks, startDir == null ? state.startDir : startDir);
+    const bi = Math.max(0, biBlk || 0);
+    const r = res[Math.min(bi, res.length - 1)] || {in3: startD3Of(startDir), out3: startD3Of(startDir)};
+    const uv3 = function(d){ const a = d3Vec(d); return {x: a[0], y: -a[2], d: a[1]}; };
+    if (!u) u = uv3(r.in3);
+    if (!v){ const dd = (block && block.type === 'bend90') ? r.out3 : r.in3; v = uv3(dd); }
+  }
   return {u: u, v: v};
 }
 /* 꺾기 방향 낱말 — 방향이 바뀌는 쪽(나간 방향 − 들어온 방향). 90° 처럼 대각이면 꺾은 뒤 가는 쪽 */
 function guideDirWord(u, v){
-  const dx = v.x - u.x, dy = v.y - u.y;
-  const ax = Math.abs(dx), ay = Math.abs(dy);
-  if (Math.abs(ax - ay) < 1e-6){
-    if (Math.abs(v.y) >= Math.abs(v.x)) return v.y > 0 ? '아래로' : '위로';
+  const dx = v.x - u.x, dy = v.y - u.y, dd = (v.d || 0) - (u.d || 0);
+  const ax = Math.abs(dx), ay = Math.abs(dy), ad = Math.abs(dd);
+  const m = Math.max(ax, ay, ad);
+  if (m < 1e-9) return '';
+  const nTie = (ax >= m - 1e-6 ? 1 : 0) + (ay >= m - 1e-6 ? 1 : 0) + (ad >= m - 1e-6 ? 1 : 0);
+  if (nTie > 1){
+    /* 45° 처럼 두 성분이 같을 때 — 꺾은 뒤 가는 쪽(v)의 주성분으로 낱말을 정한다 */
+    const vx = Math.abs(v.x), vy = Math.abs(v.y), vd = Math.abs(v.d || 0);
+    const vm = Math.max(vx, vy, vd);
+    if (vd >= vm - 1e-6 && vd > 1e-6) return (v.d > 0) ? '앞(안쪽)으로' : '뒤(바깥쪽)으로';
+    if (vy >= vm - 1e-6 && vy > 1e-6) return v.y > 0 ? '아래로' : '위로';
     return v.x > 0 ? '오른쪽으로' : '왼쪽으로';
   }
-  if (ay >= ax) return dy > 0 ? '아래로' : '위로';
+  if (ad >= m - 1e-6) return dd > 0 ? '앞(안쪽)으로' : '뒤(바깥쪽)으로';
+  if (ay >= m - 1e-6) return dy > 0 ? '아래로' : '위로';
   return dx > 0 ? '오른쪽으로' : '왼쪽으로';
 }
 function guideBlockName(b){
@@ -6078,14 +6758,18 @@ function guideStepsFor(src){
   });
   const startDir = (src.startDir == null) ? state.startDir : src.startDir;
   const out = [];
-  let prevPlane = null, prevSign = 0, prevStick = 0;
+  let prevPlane = null, prevSign = 0, prevStick = 0, prevN = null;
   marks.forEach((m, i) => {
     const ns = nodeSpan[m.node];
     const block = ns ? ns.block : null;
     const bi = ns ? ns.bi : 0;
     const uv = guideBendUV(chain, blocks, startDir, m.node, block, bi);
     const word = guideDirWord(uv.u, uv.v);
-    const sign = ((uv.u.x * uv.v.y - uv.u.y * uv.v.x) >= 0) ? 1 : -1;   // 화면 기준 굽힘 회전 방향
+    const sign = ((uv.u.x * uv.v.y - uv.u.y * uv.v.x) >= 0) ? 1 : -1;   // 화면 2D 기준 부호 (도식 화살표 위/아래 호환용)
+    /* v3.3: 실제 3D 굽힘 면 법선 — 관 돌리기(그대로/반바퀴/¼바퀴 ↻·↺)를 3D 벡터로 판단 */
+    const uR3 = [uv.u.x, uv.u.d || 0, -uv.u.y];
+    const vR3 = [uv.v.x, uv.v.d || 0, -uv.v.y];
+    const n3 = v3norm(v3cross(uR3, vR3));
     const plane = blockPlane(block);
     const ang = Number(m.angle) || 0;
     const g = bendGeom(ang, ctx, m.kind);
@@ -6099,10 +6783,13 @@ function guideStepsFor(src){
              ② 새 정척 관(2번째 관)의 첫 굽힘도 앞 관과 비교하지 않고 리셋 — '새 관 · 첫 굽힘 (관 그대로)'
              ③ ¼바퀴는 앞 평면 → 다음 평면 전환 기준으로 방향(↻ 오른쪽(시계방향) / ↺ 왼쪽(반시계방향))을 함께 계산 */
     const newStick = (i > 0 && prevStick > 0 && stickIdx > prevStick);
-    const quarter = (!newStick && prevPlane) ? (prevPlane !== plane) : false;
-    const rot = newStick ? 'none' : guideRotKind(quarter, i, sign, prevSign);
-    const dirRel = (i === 0 || newStick) ? 'first' : (sign === prevSign ? 'same' : 'opp');
-    const quarterDir = quarter ? guideQuarterDir(qFrom, plane) : '';
+    const firstBend = (i === 0 || newStick);
+    let rotKind = {kind: 'none', dir: ''};
+    if (!firstBend) rotKind = rotKind3(prevN, n3, uR3);
+    const rot = firstBend ? 'none' : rotKind.kind;
+    const quarter = (rot === 'quarter');
+    const quarterDir = quarter ? rotKind.dir : '';
+    const dirRel = firstBend ? 'first' : (rot === 'half' ? 'opp' : (rot === 'same' ? 'same' : (sign === prevSign ? 'same' : 'opp')));
     out.push({
       i: i + 1, total: marks.length, mi: i,
       node: m.node,
@@ -6111,19 +6798,51 @@ function guideStepsFor(src){
       blockType: block ? block.type : '', blockName: guideBlockName(block), blockNo: (bi < 0 ? 0 : bi + 1),
       baseAng: block && Number(block.ang) ? Number(block.ang) : null,
       plane: plane, prevPlane: qFrom, quarter: quarter, quarterFrom: qFrom, quarterDir: quarterDir, rot: rot, dirRel: dirRel, sign: sign,
-      word: word, u: uv.u, v: uv.v, T: T, R: R,
+      word: word, u: uv.u, v: uv.v, T: T, R: R, normal3: n3,
       stickIdx: stickIdx, stickLocal: st ? st.local : m.pos, newStick: newStick,
       beamNote: (notes && notes[i]) ? notes[i].text : '',
       obsCenter: (isS3 && m.obsCenter != null) ? m.obsCenter : null,
       isS3C: !!(isS3 && m.role === 's3C'),
       fit: fit
     });
-    prevPlane = plane; prevSign = sign; prevStick = stickIdx;
+    prevPlane = plane; prevSign = sign; prevStick = stickIdx; prevN = n3;
   });
   return out;
 }
 
+/* v3.3 ④: 부속(엘보) · 개수 세기 전용 — 엘보 개수·종류 요약 + 토막별 길이(참고, 엘보 길이 공제 전) */
+function elbowSummaryHTML(chain, an){
+  const bends = (an && an.bends) || [];
+  const cnt = {};
+  bends.forEach(b => { const a = Math.round((Number(b.angle) || 0) * 10) / 10; cnt[a] = (cnt[a] || 0) + 1; });
+  const angs = Object.keys(cnt).map(Number).sort((a, b) => b - a);
+  let h = '<div class="ec-sum">';
+  if (!angs.length) h += '<span class="ec-pill">엘보 0개 — 꺾을 곳이 없어요</span>';
+  angs.forEach(a => {
+    h += `<span class="ec-pill${isStdElbow(a) ? ' std' : ''}">${esc(guideAngTxt(a))}° × ${cnt[a]}개 ${isStdElbow(a) ? '기성품' : '특수 엘보(주문제작) · 현장 확인'}</span>`;
+  });
+  h += '</div>';
+  const pieces = ((chain && chain.segs) || []).filter(sg => sg.len > 0.05);
+  if (pieces.length) h += '<div class="ec-pieces">' + pieces.map((sg, i) => `<span class="ec-piece"><i>${i + 1}번</i>${fmt(sg.len)}mm</span>`).join('') + '</div>';
+  h += `<div class="ec-cap">토막별 길이 — 참고, 엘보 길이 공제 전 (엘보가 끼워지는 길이·나사 몫은 빼지 않았어요). 엘보 모두 ${bends.length}개.</div>`;
+  return h;
+}
+function elbowGuideHTML(chain, an, ctx){
+  return `<div class="gfitcard"><div class="gfit-t">부속(엘보) · 개수 세기 전용</div>` +
+    `<div class="elbowcard">${elbowSummaryHTML(chain, an)}</div>` +
+    `<div class="gtip">※ 엘보는 굽히지 않고 끼우는 자재예요. 제조사별 엘보 길이·나사 몸 길이는 직접 빼고 절단하세요.</div></div>`;
+}
+function openElbowGuide(){
+  const src = guideSource();
+  const html = elbowGuideHTML(src.chain, src.an, src.ctx);
+  state.guide = {steps: [], idx: 0, fitCard: true, html: html, chain: src.chain, an: src.an, ctx: src.ctx, blocks: src.blocks, fit: true};
+  renderGuide();
+  const m = $('#guideModal'); if (m) m.hidden = false;
+  try { document.body.classList.add('guiding'); } catch(e){}
+}
 function guideOpen(){
+  /* v3.3 ④: 부속(엘보) · 개수 세기 전용 — 벤딩 도식(관 그대로·▲ 벤더 화살표·꺾기 전→후) 대신 엘보 개수·종류 + 토막별 길이 카드 */
+  if (state.mode === 'fit'){ openElbowGuide(); return; }
   const src = guideSource();
   const steps = guideStepsFor(src);
   if (!steps.length){ toast('꺾을 곳이 없어요 — 일자 배관입니다'); return; }
@@ -6140,6 +6859,7 @@ function guideClose(){
 }
 function guideGo(d){
   const G = state.guide; if (!G) return;
+  if (G.fitCard){ guideClose(); return; }
   const nx = G.idx + d;
   if (nx < 0) return;
   if (nx >= G.steps.length){ guideClose(); toast('따라 꺾기 완료 — 줄자로 돌아왔어요'); return; }
@@ -6149,6 +6869,14 @@ function guideGo(d){
 }
 function renderGuide(){
   const G = state.guide; if (!G) return;
+  if (G.fitCard){
+    const cnt0 = $('#gCount'); if (cnt0) cnt0.textContent = '부속(엘보) · 개수 세기 전용';
+    const fill0 = $('#gBarFill'); if (fill0) fill0.style.width = '100%';
+    const body0 = $('#gBody'); if (body0){ body0.innerHTML = G.html || ''; body0.scrollTop = 0; }
+    const prev0 = $('#gPrev'); if (prev0){ prev0.disabled = true; prev0.style.visibility = 'hidden'; }
+    const next0 = $('#gNext'); if (next0) next0.textContent = '닫기';
+    return;
+  }
   const st = G.steps[G.idx]; if (!st) return;
   const n = G.steps.length, k = G.idx + 1;
   const cnt = $('#gCount'); if (cnt) cnt.textContent = k + '단계 / 총 ' + n + '단계';
@@ -6156,7 +6884,7 @@ function renderGuide(){
   const body = $('#gBody'); if (!body) return;
   body.innerHTML = guideStepHTML(st, G);
   const prev = $('#gPrev'), next = $('#gNext');
-  if (prev) prev.disabled = (G.idx === 0);
+  if (prev){ prev.disabled = (G.idx === 0); prev.style.visibility = ''; }
   if (next) next.textContent = (G.idx === n - 1) ? '완료 · 줄자로 돌아가기' : '다음 →';
 }
 /* v3.0: 관 돌리기 그림 — 관 끝 단면에 갈고리(▲)가 어느 쪽에 걸리는지 + 회전 화살표
@@ -6197,7 +6925,8 @@ function guideRotHTML(st){
   if (k === 'quarter'){
     /* v3.1: ¼바퀴(90°) 돌리기 방향을 명확히 — ↻ 오른쪽(시계방향) / ↺ 왼쪽(반시계방향) */
     const ccw = st.quarterDir === 'ccw';
-    return `<div class="grot quarter">${guideRotIconSVG('quarter', ccw)}<div class="grot-t"><b>${ccw ? '↺ 왼쪽(반시계방향)' : '↻ 오른쪽(시계방향)'} ¼바퀴(90°)</b><span>관 돌리기 — ${esc(guidePlaneShort(st.quarterFrom))} → ${esc(guidePlaneShort(st.plane))} 평면</span></div></div>`;
+    const plTxt = (st.quarterFrom !== st.plane) ? `${guidePlaneShort(st.quarterFrom)} → ${guidePlaneShort(st.plane)} 평면` : `같은 ${guidePlaneShort(st.plane)} 면 안에서 90° 옆으로`;
+    return `<div class="grot quarter">${guideRotIconSVG('quarter', ccw)}<div class="grot-t"><b>${ccw ? '↺ 왼쪽(반시계방향)' : '↻ 오른쪽(시계방향)'} ¼바퀴(90°)</b><span>관 돌리기 — ${esc(plTxt)}</span></div></div>`;
   }
   if (k === 'half'){
     return `<div class="grot half">${guideRotIconSVG('half')}<div class="grot-t"><b>⟲ 관 반바퀴(180°) 돌리기</b><span>앞 굽힘 반대쪽 — 관만 뒤집고, 벤더는 늘 같은 방향으로 당기기</span></div></div>`;
@@ -6231,7 +6960,7 @@ function guideRowHTML(no, head, mainHtml, sub){
 function guideStepHTML(st, G){
   const fit = !!st.fit;
   const title = fit ? '🪜 엘보 끼우는 순서' : '🪜 따라 꺾기';
-  const relTxt = (st.dirRel === 'opp') ? '앞 굽힘 반대쪽' : (st.dirRel === 'same' ? '앞 굽힘과 같은 쪽' : '첫 굽힘');
+  const relTxt = (st.rot === 'quarter') ? '관 ¼바퀴 돌려서' : ((st.dirRel === 'opp') ? '앞 굽힘 반대쪽' : (st.dirRel === 'same' ? '앞 굽힘과 같은 쪽' : '첫 굽힘'));
   const planeTxt = guidePlaneName(st.plane);
   const local = (st.stickLocal != null) ? st.stickLocal : st.pos;
   /* 1) 선 긋기 — 지금 관 끝에서 ○○mm (A끝 누적은 보조) */
@@ -6264,7 +6993,7 @@ function guideStepHTML(st, G){
   const sub3 = fit ? '엘보가 꺾여 나가는 쪽을 화면 방향으로 확인' : (st.kind === 'stub90' ? '90°가 될 때까지 천천히 — 조금씩 돌려 가며 맞추기' : '눈금(각도)을 보며 천천히 — 한 번에 꺾지 않기');
   const tip = fit
     ? '※ 엘보 제조사마다 끼우는 깊이가 달라요 — 처음 1번은 실제 엘보로 맞춰 보세요.'
-    : '※ 실제 벤더마다 공제값이 조금 다르니, 처음 1번은 내 벤더 실측값을 확인하세요.';
+    : '※ 실제 벤더마다 ‘벤더 빼는 값’이 조금 다르니, 처음 1번은 내 벤더 실측값을 확인하세요.';
   return `<div class="gwho"><b>${title}</b><span>줄자 마크 <b>${esc(st.label)}</b>${st.role ? ' (' + esc(st.role) + ')' : ''} · ${esc(st.blockName || '')} · ${guideAngTxt(st.ang)}° ${esc(st.word)} · ${planeTxt}</span></div>` +
     guideRotHTML(st) +
     `<div class="gdia">${guideStepSVG(st, G)}<div class="gcap">빨간 선 = 지금 관 끝에서 ${fmt(local)}mm (A끝 누적 ${fmt(st.pos)}mm) · ▲ = 벤더 화살표 자리 · 주황 점선(꺾은 후) = ${esc(st.word)} ${arrow} ${guideAngTxt(st.ang)}°</div></div>` +
@@ -6305,8 +7034,8 @@ function guideSegHitRect(p0, p1, rect, halfW, n){
 /* v3.1: 꺾는 방향 위/아래 — 단계 문구의 방향 낱말(위로/아래로)을 따르고,
    '오른쪽으로/왼쪽으로' 로 적히는 굽힘은 손에 든 관 기준 회전 방향(반시계 = 위)으로 정한다 */
 function guideBendUp(st){
-  if (st.word === '위로') return true;
-  if (st.word === '아래로') return false;
+  if (st.word === '위로' || st.word === '앞(안쪽)으로') return true;
+  if (st.word === '아래로' || st.word === '뒤(바깥쪽)으로') return false;
   return (st.sign || 0) < 0;
 }
 /* 단계별 SVG 도식 — 위: 전체 배관 미니맵(지금 꺾는 곳 빨간 점) · 아래: 꺾기 전(항상 수평인 회색 관 + 빨간 선 + 빨간 선 바로 밑 ▲)
@@ -6459,17 +7188,6 @@ function init(){
 }
 if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init);
 else init();
-</script>
-<script>
-(function(){
-  try{
-    if ('serviceWorker' in navigator && (location.protocol === 'https:' || location.hostname === 'localhost' || location.hostname === '127.0.0.1')){
-      window.addEventListener('load', function(){
-        navigator.serviceWorker.register('./sw.js', { scope: './' }).catch(function(){});
-      });
-    }
-  }catch(err){}
-})();
 </script>
 </body>
 </html>
