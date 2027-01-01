@@ -320,6 +320,13 @@ html.bigfont{--fz:1.18}
 .btnrow{display:flex;gap:8px;flex-wrap:wrap}
 .btnrow .btn{flex:1 1 140px}
 .verline{text-align:center;color:var(--quiet);font-size:calc(14px*var(--fz));font-weight:600;padding:4px 0 2px}
+/* ---------- v3.5: 면책 1줄 · 의견 보내기 ---------- */
+.home-disc{font-size:calc(13px*var(--fz));color:var(--quiet);text-align:center;line-height:1.5;padding:0 6px;font-weight:700;word-break:keep-all}
+.discbox{background:var(--amber-bg);color:var(--amber-t);border-radius:10px;padding:9px 11px;font-size:calc(14px*var(--fz));font-weight:800;line-height:1.45;word-break:keep-all}
+.fbbtn{height:44px;padding:0 14px;border-radius:999px;background:var(--fill);font-weight:800;font-size:calc(14px*var(--fz));display:inline-flex;align-items:center;gap:4px;white-space:nowrap;flex:none;text-decoration:none;color:var(--text)}
+.fblink{display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:0 14px;border-radius:999px;background:var(--fill);font-weight:800;font-size:calc(14px*var(--fz));text-decoration:none;color:var(--text);white-space:nowrap}
+.moredisc{margin-top:8px;background:var(--amber-bg);color:var(--amber-t);border-radius:10px;padding:8px 10px;font-size:calc(13px*var(--fz));font-weight:800;line-height:1.45;word-break:keep-all}
+.moredisc + .fblink{margin-top:8px}
 .mk em{font-style:normal;color:var(--quiet);font-weight:700;font-size:calc(14px*var(--fz))}
 svg .rtxt{font-size:calc(19px*var(--fz));font-weight:800}
 svg .rtxt.end{font-size:calc(15px*var(--fz))}
@@ -408,7 +415,7 @@ svg .zlbl.accent{fill:#B93F06}
 svg .zbig{font-size:calc(34px*var(--fz));font-weight:800;fill:#111214;paint-order:stroke;stroke:#fff;stroke-width:4.5px;stroke-linejoin:round}
 svg .zmark{font-size:calc(22px*var(--fz));font-weight:800;fill:#B93F06;paint-order:stroke;stroke:#fff;stroke-width:3.5px;stroke-linejoin:round}
 .zhead{display:flex;align-items:center;gap:6px;flex-wrap:wrap;margin-bottom:2px}
-.s4beam{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.s4beam{display:grid;grid-template-columns:1fr 1fr;gap:8px;align-items:end}   /* v3.5: 라벨 줄 수가 달라도 입력칸 바닥선 일치 */
 .s4beam label{display:block;min-width:0}
 .s4beam .label{font-size:calc(14px*var(--fz));line-height:1.3;margin-bottom:3px}
 .s4beam .num{height:48px;font-size:calc(20px*var(--fz));padding:0 10px}
@@ -498,7 +505,7 @@ svg .zmark{font-size:calc(22px*var(--fz));font-weight:800;fill:#B93F06;paint-ord
 .zrow{display:flex;align-items:baseline;justify-content:space-between;gap:6px;flex-wrap:wrap}
 .zrow span{font-size:calc(15px*var(--fz));color:var(--quiet);font-weight:700;white-space:nowrap}
 .zrow b{font-size:calc(21px*var(--fz));font-weight:800;letter-spacing:-.01em;white-space:nowrap;max-width:100%}
-.zrow.blue b{color:var(--blue)}
+.zrow.blue b{color:var(--blue);white-space:normal;overflow-wrap:anywhere;text-align:right;line-height:1.18}   /* v3.5: '높이 300 · 폭 400 mm' 가 오른쪽 박스 끝에 닿지 않게 줄바꿈 */
 .zrow.accent b{color:#B93F06}
 .zrow.sm b{font-size:calc(17px*var(--fz));white-space:normal;text-align:right;overflow-wrap:anywhere}
 .zmarks{display:flex;flex-direction:column;gap:4px;margin-top:2px}
@@ -841,8 +848,10 @@ svg .zlbl.hot{animation:dimflash .5s ease-in-out 4}
     </div>
     <div class="home-tools">
       <button id="fontToggle" class="pill" data-act="toggleFont" aria-pressed="false">글자 크게</button>
+      <a class="fbbtn" id="feedbackBtn" href="https://pf.kakao.com/_ZxkxjkX/chat" target="_blank" rel="noopener" aria-label="의견 보내기 — 카카오톡 @kmw_lab 채널" title="카카오톡 채널 @kmw_lab">의견 보내기</a>
     </div>
     <footer class="home-foot" id="homeFoot"></footer>
+    <div class="home-disc" id="homeDisc">계산값은 참고입니다. 자르기 전 현장 실측과 시방서·감리 지시가 우선입니다.</div>
   </section>
 
   <section id="screen-quick" class="screen" hidden>
@@ -1018,7 +1027,12 @@ svg .zlbl.hot{animation:dimflash .5s ease-in-out 4}
 <script>
 'use strict';
 /* =========================================================
-   전선관 배관 계산기 v3.4 — 오프라인 · 카메라 없음 · self-contained
+   전선관 배관 계산기 v3.5 — 오프라인 · 카메라 없음 · self-contained
+   (v3.5: 런칭 전 최종 마감 —
+          ① 4점 새들 보 설정 4칸(.s4beam) 바닥선 정렬(align-items:end) · 선택 구간 확대 '높이 300 · 폭 400 mm' 줄바꿈/여백 ·
+          ② 2D ¼바퀴·앞/뒤 배지를 viewBox 좌·우 안쪽 8px 이상 안으로 클램프(+넘치면 viewBox 확장) ·
+          ③ 2D 위 칩 '↘ 앞/뒤 구간 N개 — 3D로 보기' · ④ [설정 복사(백업)]에 작업 목록(pbc:jobs)·현재 배관(pbc:route) 포함 + 복원 ·
+          ⑤ 저장 장담 문구 → '지워질 위험이 줄어요' 통일 · ⑥ 면책 1줄(첫 화면·내 벤더/설정) · ⑦ [의견 보내기] → @kmw_lab 카카오톡 채널)
    (v3.4: 하크 v3.3 재검토 남은 5건 마감 —
           ① 앞/뒤 기준 통일: 앞 = 벽에서 멀어지는 쪽(나쪽) · 뒤 = 벽 쪽 — 버튼·배지·따라 꺾기·3D 축 범례(시점 투영 화살표) 모두 같은 기준 · 3D 비스듬히 기준 앞 ↘ · 뒤 ↖
           ② 폰 375×812 따라 꺾기 90° 갈고리 그림이 [다음] 버튼에 가리지 않게 한 화면에 (①·②·③·갈고리, 여유 ≥ 16px)
@@ -1049,7 +1063,8 @@ svg .zlbl.hot{animation:dimflash .5s ease-in-out 4}
    ========================================================= */
 
 /* ---------- constants ---------- */
-const APP_VERSION = '3.4';
+const APP_VERSION = '3.5';
+const FEEDBACK_URL = 'https://pf.kakao.com/_ZxkxjkX/chat';   // v3.5: @kmw_lab (케이엠더블유연구소) 카카오톡 채널 1:1 채팅 — KMW Labs 라이브 링크에서 확인한 공개 URL
 const SPEC_GROUPS = [
   {id:'G', name:'후강(G)', sub:'두꺼운 강관 · 현장 기본', items:['G16','G22','G28','G36']},
   {id:'C', name:'박강(C)', sub:'얇은 강관 · 나사 있음', items:['C19','C25','C31','C39']},
@@ -3229,7 +3244,8 @@ function routeCanvasSVG(chain, an){
   const mg = fr ? 1.03 : 1.28;
   let vw = Math.max(spanX * mg, spanY * mg * aspect), vh = vw / aspect;
   if (vh < spanY * mg){ vh = spanY * mg; vw = vh * aspect; }
-  const vx = cx - vw / 2, vy = cy - vh / 2;
+  let vx = cx - vw / 2;                 // v3.5: 배지가 그림 끝에서 잘리면 viewBox 를 좌우로 넓히느라 let
+  const vy = cy - vh / 2;
   const step = niceStep(vw);
   state.canvasVB = {x:vx, y:vy, w:vw, h:vh, step};
 
@@ -3576,10 +3592,24 @@ function routeCanvasSVG(chain, an){
         `<rect x="${bx.toFixed(1)}" y="${by.toFixed(1)}" width="${j.bw.toFixed(1)}" height="${j.bh.toFixed(1)}" rx="${j.rx.toFixed(1)}" fill="${j.fill}" stroke="${j.stroke}" stroke-width="${j.sw.toFixed(2)}"/>` +
         `<text x="${(bx + j.bw / 2).toFixed(1)}" y="${(by + j.bh * 0.70).toFixed(1)}" text-anchor="middle" font-size="${j.fs.toFixed(2)}" font-weight="800" fill="${j.tcol}">${esc(j.lbl)}</text></g>`;
     };
+    /* v3.5 ②: 배지·라벨이 viewBox 좌·우 끝에서 잘리지 않게 — 실제 렌더 폭 기준 안쪽 패딩 ≥ 8px.
+       라벨·치수까지 다 놓은 occ(모든 글자·도형 상자)가 그 패딩 밖으로 넘치면 viewBox 를 넓혀 안쪽으로 들인다. */
+    const chipPadPx = 8;
+    const chipPadFrac = Math.max(0.012, Math.min(0.10, chipPadPx / Math.max(1, cw)));
+    {
+      let oMinX = 1e9, oMaxX = -1e9;
+      occ.forEach(function(o){ if (o && isFinite(o.x0)) oMinX = Math.min(oMinX, o.x0); if (o && isFinite(o.x1)) oMaxX = Math.max(oMaxX, o.x1); });
+      if (oMinX < 1e8){
+        const needW = (oMaxX - oMinX) / (1 - 2 * chipPadFrac);
+        if (needW > vw) vw = needW;
+        const lo = oMinX - vw * chipPadFrac, hi = oMaxX + vw * chipPadFrac;
+        if (lo < vx) vx = lo; else if (hi > vx + vw) vx = hi - vw;
+      }
+    }
     const stripItems = [];
     chipJobs.forEach(function(j){
       const bw = j.bw, bh = j.bh;
-      const xLo = vx + vw * 0.012, xHi = vx + vw * 0.988 - bw;
+      const xLo = vx + vw * chipPadFrac, xHi = vx + vw * (1 - chipPadFrac) - bw;
       const yLo = vy + vw * 0.008, yHi = vy + vh - vw * 0.008 - bh;
       const pad = vw * 0.007;
       let best = null, bestTextFree = null;
@@ -3622,7 +3652,7 @@ function routeCanvasSVG(chain, an){
       occ.forEach(function(o){ if (o.y1 > contentBottom) contentBottom = o.y1; });
       let yy = contentBottom + padS;
       stripItems.forEach(function(j){
-        const bx = Math.max(vx + vw * 0.012, Math.min(vx + vw * 0.988 - j.bw, j.x - j.bw / 2));
+        const bx = Math.max(vx + vw * chipPadFrac, Math.min(vx + vw * (1 - chipPadFrac) - j.bw, j.x - j.bw / 2));
         drawChip(j, bx, yy);
         yy += j.bh + gapS;
       });
@@ -4455,7 +4485,9 @@ function morePanelHTML(){
       `<button type="button" class="aeflip" data-act="flipAB" aria-label="A끝과 B끝 뒤집기 (A↔B)"><span class="fl-long">⇄ A↔B 뒤집기</span><span class="fl-short" aria-hidden="true">⇄ 뒤집기</span></button>` +
     `</div>` +
     `<div id="more3dWrap"><label class="v3gap">3D 벽(뒤)에서 거리 <input id="v3-wallGap" class="num" type="text" inputmode="numeric" pattern="[0-9]*" autocomplete="off" value="${state.wallGap}" aria-label="뒤 벽에서 거리 mm"> mm</label></div>` +
-    roomGapHTML();
+    roomGapHTML() +
+    `<div class="moredisc" id="moreDisc">계산값은 참고입니다. 자르기 전 현장 실측과 시방서·감리 지시가 우선입니다.</div>` +
+    `<a class="fblink" id="moreFeedback" href="${FEEDBACK_URL}" target="_blank" rel="noopener">의견 보내기 (카카오톡 @kmw_lab)</a>`;
   return h;
 }
 function updateMoreBadge(){
@@ -5242,7 +5274,7 @@ function renderRoute(){
     const pv = (chain.spans || []);
     for (let i = 0; i < pv.length; i++){ if (pv[i].type === 'straight' && d3IsDepth(pv[i].d3)) ndp++; }
     dChip.hidden = !(ndp > 0) || state.view3d;
-    dChip.innerHTML = ndp > 0 ? `↗ 앞/뒤 구간 ${ndp}개 — <b>3D로 보기</b>` : '';
+    dChip.innerHTML = ndp > 0 ? `↘ 앞/뒤 구간 ${ndp}개 — <b>3D로 보기</b>` : '';
   }
   refreshBeamCard();
   syncModeUI();
@@ -5310,12 +5342,12 @@ function benderHelperHTML(){
 function afterTUSaved(){
   if (isStandalone()){ state.tuRemind = false; return ''; }
   state.tuRemind = true;
-  return ' · 홈 화면에 추가해 두면 실측값·작업이 안 지워져요';
+  return ' · 홈 화면에 추가해 두면 실측값·작업이 지워질 위험이 줄어요';
 }
 function a2hsRemindHTML(){
   if (!state.tuRemind || isStandalone()) return '';
   return `<div class="a2hsbanner" id="a2hsBanner">` +
-    `<span>📲 홈 화면에 추가해 두면 실측값·작업이 안 지워져요</span>` +
+    `<span>📲 홈 화면에 추가해 두면 실측값·작업이 지워질 위험이 줄어요</span>` +
     `<span class="cap" style="color:#123A8C;font-weight:700">사파리 공유 → [홈 화면에 추가]로 열면 저장값이 지워질 위험이 줄어요. [설정 복사(백업)]로 한 번 더 백업해 두세요.</span>` +
     `<span class="btnrow"><button type="button" class="btn" data-act="backupCopy">설정 복사(백업)</button><button type="button" class="btn ghost sm" data-act="dismissTuRemind">확인</button></span>` +
   `</div>`;
@@ -5340,6 +5372,7 @@ function saveTUHelperAction(){
 function renderSheet(){
   const spId = state.spec, sp = SPECS[spId], tu = getTU(spId), ref = sp.tuRef, isRef = isRefTU(spId);
   let h = `<p class="sheet-note">KS C 8401 강제 전선관 — 외경은 표준값, 기본 벤더 빼는 값은 <b>일반 참고값</b>입니다. 내 벤더로 90° 1회 실측한 값으로 덮어쓰세요.</p>`;
+  h += `<div class="discbox" id="sheetDisc">계산값은 참고입니다. 자르기 전 현장 실측과 시방서·감리 지시가 우선입니다.</div>`;   // v3.5 ⑥
   h += benderHelperHTML() + a2hsRemindHTML();
   SPEC_GROUPS.forEach(g => {
     h += `<div class="sg-title">${g.name}<span>${g.sub}</span></div><div class="specgrid">`;
@@ -5393,13 +5426,19 @@ function renderSheet(){
     </div>
     <div class="box">
       <div class="box-t">설정 백업 · 복원</div>
-      <div class="cap">벤더 빼는 값(규격별)·정척을 텍스트로 복사해 두면 브라우저 저장값이 지워져도 되살릴 수 있어요.</div>
+      <div class="cap">벤더 빼는 값(규격별)·정척·천장 보·벽·바닥 띄움 + <b>작업 목록(pbc:jobs)</b> + <b>지금 배관(pbc:route)</b>까지 텍스트 하나로 복사해 두면 브라우저 저장값이 지워져도 되살릴 수 있어요.</div>
       <div class="btnrow">
         <button class="btn ghost sm" data-act="backupCopy">설정 복사(백업)</button>
         <button class="btn ghost sm" data-act="restoreOpen">설정 붙여넣기(복원)</button>
       </div>
       <textarea id="backupArea" class="bk-area" rows="3" placeholder="여기에 백업 텍스트를 붙여넣으세요" hidden></textarea>
+      <div class="cap" id="backupSummary" hidden></div>
       <button id="restoreExec" class="btn sm" data-act="restoreExec" hidden>복원 실행</button>
+    </div>
+    <div class="box" id="feedbackBox">
+      <div class="box-t">의견 보내기</div>
+      <div class="cap">불편한 점·원하는 기능을 카카오톡 채널 <b>@kmw_lab</b>(케이엠더블유연구소)로 보내 주세요.</div>
+      <a class="fblink" id="sheetFeedback" href="https://pf.kakao.com/_ZxkxjkX/chat" target="_blank" rel="noopener">의견 보내기 (카카오톡 @kmw_lab)</a>
     </div>
     <div class="help">
       <b>벤더 빼는 값(TU · 마크용)이란?</b> 90°로 굽힐 때 관 끝에서 굽힘 시작 마크(화살표)까지의 거리입니다. 절단 길이에서 빼는 <b>굽혀서 줄어드는 길이</b>와는 다른 값입니다.<br>
@@ -6776,7 +6815,12 @@ function makeAndShareReport(){
 function backupPayload(){
   const tu = {};
   Object.keys(SPECS).forEach(id => { const o = tuOverride(id); if (o != null) tu[id] = o; });
-  return { app: '전선관 배관 계산기', v: APP_VERSION, spec: state.spec, mode: state.mode, stick: state.stick, spliceMargin: state.spliceMargin, tu, beams: {option: state.beamOption, items: state.beams}, roomGap: state.roomGap };
+  /* v3.5 ④: 설정값 + 작업 목록(pbc:jobs) + 지금 배관(pbc:route)까지 통째로 */
+  let route = null;
+  try { route = JSON.parse(snapshot()); } catch(e){ route = null; }
+  let jobs = [];
+  try { jobs = jobsLoad(); } catch(e){ jobs = []; }
+  return { app: '전선관 배관 계산기', v: APP_VERSION, spec: state.spec, mode: state.mode, stick: state.stick, spliceMargin: state.spliceMargin, tu, beams: {option: state.beamOption, items: state.beams}, roomGap: state.roomGap, jobs: jobs, route: route };
 }
 function backupText(){ return 'PIPCALC-BACKUP ' + JSON.stringify(backupPayload()); }
 function showBackupArea(txt){
@@ -6788,7 +6832,16 @@ function backupCopy(){
   const txt = backupText();
   // 항상 편집 가능한 텍스트 상자에 그대로 보여 줍니다 (앱 화면에서는 클립보드가 막힐 수 있어 길게 눌러 복사).
   const ta = $('#backupArea');
-  if (ta){ ta.hidden = false; ta.value = txt; try { ta.select(); } catch(e){} }
+  if (ta){ ta.hidden = false; ta.value = txt; ta.rows = 6; try { ta.select(); } catch(e){} }
+  /* v3.5 ④: 무엇이 들어갔는지 한 줄 요약 — 작업 목록(pbc:jobs)·지금 배관(pbc:route) 포함 확인용 */
+  const sum = $('#backupSummary');
+  if (sum){
+    let js = [];
+    try { js = jobsRecent(3); } catch(e){ js = []; }
+    let nJ = 0; try { nJ = jobsLoad().length; } catch(e){ nJ = 0; }
+    sum.hidden = false;
+    sum.textContent = `포함: 설정값(벤더 빼는 값·정척·보·띄움) · 작업 ${nJ}개${js.length ? ' (' + js.map(j => j.name).join(', ') + ')' : ''} · 지금 배관 ${(state.route || []).length}구간`;
+  }
   let tried = false;
   try {
     if (navigator.clipboard && navigator.clipboard.writeText){
@@ -6850,9 +6903,30 @@ function restoreExec(){
     store.set(K.roomGap, JSON.stringify(state.roomGap));
     gapOk = true;
   }
-  if (!n && !stickOk && !marginOk && !beamsOk && !gapOk){ toast('복원할 벤더 빼는 값·정척·이음매 여유·보·띄움이 없어요'); return; }
+  /* v3.5 ④: 작업 목록(pbc:jobs) 복원 */
+  let jobsOk = 0;
+  if (Array.isArray(d.jobs)){
+    const list = d.jobs.filter(j => j && typeof j === 'object' && j.id && j.snap && typeof j.snap === 'object' && Array.isArray(j.snap.blocks))
+      .map(j => ({id: String(j.id), name: String(j.name || '작업'), savedAt: Number(j.savedAt) || 0, snap: j.snap}));
+    if (list.length){ jobsPersist(list.slice(0, JOB_MAX_STORE)); jobsOk = list.length; }
+  }
+  /* v3.5 ④: 지금 배관(pbc:route) 복원 — 예전 형식(블록 배열)·새 형식({startDir, blocks, beams, outline}) 둘 다 */
+  let routeOk = 0;
+  if (d.route && typeof d.route === 'object'){
+    const rs = Array.isArray(d.route) ? {blocks: d.route} : d.route;
+    if (Array.isArray(rs.blocks)){
+      state.route = rs.blocks.map(sanitizeBlock).filter(Boolean);
+      state.startDir = isDir3(rs.startDir) ? rs.startDir : clamp(Number(rs.startDir) || 0, 0, 3);
+      if (Array.isArray(rs.beams)){ state.beams = rs.beams.map(sanitizeBeamItem).filter(Boolean); state.beamOption = rs.beamOption === 'B' ? 'B' : 'A'; saveBeams(); }
+      if (Array.isArray(rs.outline)){ state.outline = rs.outline.filter(p => p && isFinite(p.x) && isFinite(p.y)).map(p => ({x:+p.x, y:+p.y})); store.set(K.outline, JSON.stringify(state.outline)); }
+      state.selected = null; state.selBeam = null; state.tapAlong = null; state.editUndoPushed = false;
+      routeOk = state.route.length;
+    }
+  }
+  if (!n && !stickOk && !marginOk && !beamsOk && !gapOk && !jobsOk && !routeOk){ toast('복원할 벤더 빼는 값·정척·이음매 여유·보·띄움·작업·배관이 없어요'); return; }
+  if (routeOk){ syncBeamBlocks(); if (routeUses3D()) syncRoutePlanes(); saveRoute(); }
   renderSheet(); refreshBehind();
-  toast('설정을 복원했어요 (벤더 빼는 값 ' + n + '개' + (stickOk ? ' · 정척' : '') + (marginOk ? ' · 이음매 여유' : '') + (beamsOk ? ' · 천장 보 ' + beamsOk + '개' : '') + (gapOk ? ' · 벽·바닥 띄움' : '') + ')');
+  toast('설정을 복원했어요 (벤더 빼는 값 ' + n + '개' + (stickOk ? ' · 정척' : '') + (marginOk ? ' · 이음매 여유' : '') + (beamsOk ? ' · 천장 보 ' + beamsOk + '개' : '') + (gapOk ? ' · 벽·바닥 띄움' : '') + (jobsOk ? ' · 작업 ' + jobsOk + '개' : '') + (routeOk ? ' · 배관 ' + routeOk + '구간' : '') + ')');
 }
 
 /* =========================================================
