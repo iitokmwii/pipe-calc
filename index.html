@@ -1027,7 +1027,11 @@ svg .zlbl.hot{animation:dimflash .5s ease-in-out 4}
 <script>
 'use strict';
 /* =========================================================
-   전선관 배관 계산기 v3.5 — 오프라인 · 카메라 없음 · self-contained
+   전선관 배관 계산기 v3.6 — 오프라인 · 카메라 없음 · self-contained
+   (v3.6: 구간 삭제 막힘 제거 — 1탭 자동 정리 ·
+          ① [이 구간 삭제]가 막지 않는다 — 가운데 일자(앞뒤 굽힘)는 그 일자 + 바로 뒤 굽힘을 함께 제거 · 90° 굽힘은 뒤에 달라붙은 끝 일자까지 함께 제거 ·
+             가운데 굽힘은 앞뒤 일자를 같은 방향 일자 하나로 병합 · 붙은 일자 합치기/굽힘 사이 0mm 일자·붙은 굽힘 정리로 180° 폭발 0 · 늘 pushUndo(되돌리기 1탭) ·
+          ② 2D 도면 A·B 끝 점 자리 예약 + A/B 글자 여유 — '오른쪽 벽' 라벨이 B끝 위에 겹치지 않게 · 벽 이름 줄이 그림 아래로 잘리지 않게)
    (v3.5: 런칭 전 최종 마감 —
           ① 4점 새들 보 설정 4칸(.s4beam) 바닥선 정렬(align-items:end) · 선택 구간 확대 '높이 300 · 폭 400 mm' 줄바꿈/여백 ·
           ② 2D ¼바퀴·앞/뒤 배지를 viewBox 좌·우 안쪽 8px 이상 안으로 클램프(+넘치면 viewBox 확장) ·
@@ -1063,7 +1067,7 @@ svg .zlbl.hot{animation:dimflash .5s ease-in-out 4}
    ========================================================= */
 
 /* ---------- constants ---------- */
-const APP_VERSION = '3.5';
+const APP_VERSION = '3.6';
 const FEEDBACK_URL = 'https://pf.kakao.com/_ZxkxjkX/chat';   // v3.5: @kmw_lab (케이엠더블유연구소) 카카오톡 채널 1:1 채팅 — KMW Labs 라이브 링크에서 확인한 공개 URL
 const SPEC_GROUPS = [
   {id:'G', name:'후강(G)', sub:'두꺼운 강관 · 현장 기본', items:['G16','G22','G28','G36']},
@@ -1329,6 +1333,70 @@ function tailNeedsSeparator(blocks){
   return false;
 }
 function betweenCorners(blocks, i){ return i > 0 && i < blocks.length - 1 && cornerBlock(blocks[i - 1]) && cornerBlock(blocks[i + 1]); }
+/* =========================================================
+   v3.6: 구간 삭제 — 막지 않고 1탭에 자동 정리
+   · 가운데 일자(앞뒤가 굽힘)를 지우면 → 그 일자 + 바로 뒤 굽힘을 함께 지운다
+     (굽힘 두 개가 한 점에 붙어 180°로 터지는 상태를 절대 만들지 않는다)
+   · 90° 굽힘을 지우면 → 뒤에 끝 일자만 달라붙어 있으면 그 끝 일자까지 함께 지우고,
+     가운데 굽힘이면 빠진 굽힘 자리의 앞뒤 일자를 같은 방향 일자 하나로 합친다.
+   · 정리(normalize): 붙은 일자 합치기 · 굽힘 사이 0mm 일자(와 뒤 굽힘) 제거 · 붙은 굽힘은 뒤 굽힘 제거
+   결과는 항상 '굽힘이 바로 붙지 않은' 유효한 경로. (순수 함수 — 수학 테스트에서 직접 검증)
+   ========================================================= */
+function normalizeRouteAfterDelete(blocks){
+  const arr = (blocks || []).filter(Boolean).slice();
+  let merged = 0, dropped = 0, guard = 0;
+  while (guard++ < 40){
+    let did = false;
+    // 1) 붙어 있는 일자 둘은 진행 방향이 같다 → 하나로 합친다
+    for (let i = 0; i < arr.length - 1; i++){
+      if (arr[i].type === 'straight' && arr[i + 1].type === 'straight'){
+        const a = arr[i], b = arr[i + 1];
+        arr[i] = Object.assign({}, a, {len: clamp((Number(a.len) || 0) + (Number(b.len) || 0), 0, 60000)});
+        arr.splice(i + 1, 1);
+        merged++; did = true; break;
+      }
+    }
+    if (did) continue;
+    // 2) 굽힘 두 개 사이에 길이 0mm 일자 → 같은 점에 굽힘이 겹친다: 그 일자 + 뒤 굽힘 제거
+    for (let i = 1; i < arr.length - 1; i++){
+      if (arr[i].type === 'straight' && !(Number(arr[i].len) > 0.0001) && cornerBlock(arr[i - 1]) && cornerBlock(arr[i + 1])){
+        arr.splice(i, 2); dropped++; did = true; break;
+      }
+    }
+    if (did) continue;
+    // 3) 굽힘이 바로 붙어 있으면 뒤 굽힘 제거 (180° 폭발 방지)
+    for (let i = 0; i < arr.length - 1; i++){
+      if (cornerBlock(arr[i]) && cornerBlock(arr[i + 1])){ arr.splice(i + 1, 1); dropped++; did = true; break; }
+    }
+    if (did) continue;
+    break;
+  }
+  return {blocks: arr, merged: merged, dropped: dropped};
+}
+function planDeleteBlock(route, idx){
+  const blocks = (route || []);
+  const n = blocks.length;
+  const b = (idx >= 0 && idx < n) ? blocks[idx] : null;
+  if (!b) return {ok: false, blocks: blocks.slice(), direct: 0, merged: 0, dropped: 0, cleaned: false, mode: ''};
+  const arr = blocks.slice();
+  let direct = 1, mode = 'single';
+  if (b.type === 'straight' && betweenCorners(arr, idx)){
+    arr.splice(idx, 2);                       // 이 일자 + 바로 뒤 굽힘
+    direct = 2; mode = 'mid_straight_with_next';
+  } else if (b.type === 'bend90' && idx > 0 && idx === n - 2 && arr[n - 1].type === 'straight'){
+    arr.splice(idx, 2);                       // 90° 굽힘 + 뒤에 달라붙은 끝 일자
+    direct = 2; mode = 'bend_with_end_straight';
+  } else {
+    arr.splice(idx, 1);                       // 이 구간만 (가운데 굽힘이면 정리에서 앞뒤 일자를 하나로 합침)
+    mode = b.type === 'bend90' ? 'bend' : (b.type === 'straight' ? 'straight' : 'corner');
+  }
+  const norm = normalizeRouteAfterDelete(arr);
+  return {ok: true, blocks: norm.blocks, direct: direct, merged: norm.merged, dropped: norm.dropped,
+          cleaned: direct > 1 || norm.dropped > 0, mode: mode};
+}
+const DELETE_TOAST_SINGLE = '구간을 지웠어요 · 되돌리기 가능';
+const DELETE_TOAST_CLEANED = '구간을 지웠어요 (연결된 끝 구간 정리) · 되돌리기 가능';
+function deleteToastText(plan){ return (plan && plan.cleaned) ? DELETE_TOAST_CLEANED : DELETE_TOAST_SINGLE; }
 const EXAMPLE_BLOCKS = () => [
   {id:newId(), type:'straight', len:1200, plane:'ceiling'},
   {id:newId(), type:'saddle4', H:beamH(), W:beamW(), ang:45, side:'R', beamLinked:true, plane:'ceiling'},   // 아래로(∪) — 천장에 붙은 보 밑으로 빠지는 모양
@@ -3362,11 +3430,11 @@ function routeCanvasSVG(chain, an){
   const occ = [];
   const padT = vw * 0.010;
   const estW = (t, fs) => estLabelUnits(t, fs) * 1.18;
-  const boxAt = (t, fs, x, y, anchor) => { const w = estW(t, fs); const x0 = anchor === 'middle' ? x - w / 2 : anchor === 'end' ? x - w : x; return {x0, y0: y - fs * 0.88, x1: x0 + w, y1: y + fs * 0.26}; };
+  const boxAt = (t, fs, x, y, anchor, k) => { const w = estW(t, fs) * (k == null ? 1 : k); const x0 = anchor === 'middle' ? x - w / 2 : anchor === 'end' ? x - w : x; return {x0, y0: y - fs * 0.88, x1: x0 + w, y1: y + fs * 0.26}; };
   const blockersOf = (b, pad) => occ.filter(o => b.x0 < o.x1 + pad && b.x1 > o.x0 - pad && b.y0 < o.y1 + pad && b.y1 > o.y0 - pad);
   const putLbl = (txt, fs, x, y, anchor, color, opts) => {
     opts = opts || {};
-    occ.push(boxAt(txt, fs, x, y, anchor));
+    occ.push(boxAt(txt, fs, x, y, anchor, opts.boxK));   // v3.6: opts.boxK — 벽 이름 라벨은 실제 한글 글자 폭에 가까운 상자로
     s += `<text x="${x.toFixed(1)}" y="${y.toFixed(1)}" text-anchor="${anchor}" font-size="${fs.toFixed(2)}" font-weight="${opts.weight || 800}" fill="${color || '#111214'}"` +
       (opts.halo === false ? '' : ` stroke="#FBFCFD" stroke-width="${(vw*0.010).toFixed(2)}" paint-order="stroke" stroke-linejoin="round"`) +
       ` style="pointer-events:none">${esc(txt)}</text>`;
@@ -3397,13 +3465,25 @@ function routeCanvasSVG(chain, an){
   // 6) v2.4: 벽 라벨(벽 선 아래 바깥) → A/B 끝 순서로 먼저 자리를 잡고, 나머지 라벨이 이 상자를 피해 간다
   //    v3.1: '벽체' 대신 어느 쪽 벽인지 분명하게 — 왼쪽 벽 / 오른쪽 벽
   if (fr){
+    /* v3.6 ②: 벽 이름 라벨(왼쪽 벽 / 오른쪽 벽)이 A·B 끝 점 위에 올라앉지 않게 — 점 자리를 잠깐 빌려 먼저 피해 간다 (IMG_9591)
+       · 점 상자는 벽 이름을 놓는 동안만 검사하고 곧 뺀다 (A/B 글자 자리에는 영향 0)
+       · 벽 이름 상자는 실제 한글 글자 폭에 가까운 상자(boxK 0.73)로 검사 — 넉넉한 어림값(1.18) 탓에 왼쪽 벽↔오른쪽 벽이
+         서로 겹치는 것으로 잘못 판단돼 오른쪽 벽이 위로 밀려 올라가던 것도 함께 수정 */
+    const wk = 0.73;
+    const occWall0 = occ.length;
+    if (rblocks.length){
+      const pr = vw * 0.018;
+      [pts[0], pts[pts.length - 1]].forEach(function(pp){ occ.push({x0: pp.x - pr, y0: pp.y - pr, x1: pp.x + pr, y1: pp.y + pr}); });
+    }
+    const nDot = occ.length - occWall0;
     const wy = fr.wallBottomY + vw * 0.056;
-    putLbl('왼쪽 벽', WFS, fr.bx0 + vw * 0.006, wy, 'start', '#2563EB');
+    putLbl('왼쪽 벽', WFS, fr.bx0 + vw * 0.006, wy, 'start', '#2563EB', {boxK: wk});
     let wy2 = wy;
-    let bR = boxAt('오른쪽 벽', WFS, fr.bx1 - vw * 0.006, wy2, 'end');
+    let bR = boxAt('오른쪽 벽', WFS, fr.bx1 - vw * 0.006, wy2, 'end', wk);
     let gR = 0;
-    while (blockersOf(bR, padT).length && gR++ < 5){ wy2 -= WFS * 1.45; bR = boxAt('오른쪽 벽', WFS, fr.bx1 - vw * 0.006, wy2, 'end'); }
-    putLbl('오른쪽 벽', WFS, fr.bx1 - vw * 0.006, wy2, 'end', '#2563EB');
+    while (blockersOf(bR, padT).length && gR++ < 5){ wy2 -= WFS * 1.45; bR = boxAt('오른쪽 벽', WFS, fr.bx1 - vw * 0.006, wy2, 'end', wk); }
+    putLbl('오른쪽 벽', WFS, fr.bx1 - vw * 0.006, wy2, 'end', '#2563EB', {boxK: wk});
+    if (nDot) occ.splice(occWall0, nDot);          // 빌린 점 상자 반환
   }
   if (rblocks.length){
     const a = pts[0], be = pts[pts.length - 1];
@@ -3419,8 +3499,9 @@ function routeCanvasSVG(chain, an){
       ];
       for (let k = 1; k <= 8; k++){ cands.push([it[1], it[2] + vw * 0.048 + k * CFS * 1.35, 'middle']); cands.push([it[1], it[2] - vw * 0.038 - k * CFS * 1.35, 'middle']); }
       let placedAB = false;
+      /* v3.6 ②: A/B 글자는 다른 라벨(벽 이름·치수)과 여유를 조금 더 둔다 (pad × 2.2) */
       for (const c of cands){
-        if (blockersOf(boxAt(it[0], CFS, c[0], c[1], c[2]), padT).length) continue;
+        if (blockersOf(boxAt(it[0], CFS, c[0], c[1], c[2]), padT * 2.2).length) continue;
         putLbl(it[0], CFS, c[0], c[1], c[2], it[3]); placedAB = true; break;
       }
       if (!placedAB) putLbl(it[0], CFS, it[1], it[2] + vw * 0.048, 'middle', it[3]);
@@ -3658,6 +3739,13 @@ function routeCanvasSVG(chain, an){
       });
       vh = Math.max(vh, (yy - gapS + padS) - vy);   // viewBox 아래로 빈 띠 추가 (가로 배율 그대로 — 글자 크기 유지)
     }
+  }
+  /* v3.6 ②: 벽 이름 줄(왼쪽 벽·오른쪽 벽)·A/B 끝 글자가 그림 아래로 잘리지 않게 — 가로 배율(vw)은 그대로 두고 viewBox 아래만 늘린다 */
+  {
+    let needB = 0;
+    occ.forEach(function(o){ if (o && isFinite(o.y1)) needB = Math.max(needB, o.y1); });
+    [pts[0], pts[pts.length - 1]].forEach(function(pp){ if (isFinite(pp.y)) needB = Math.max(needB, pp.y + vw * 0.018); });
+    if (needB > 0 && needB + vw * 0.012 > vy + vh) vh = needB + vw * 0.012 - vy;
   }
   state.canvasVB = {x:vx, y:vy, w:vw, h:vh, step};
 
@@ -6418,15 +6506,16 @@ function bindEvents(){
     if (act === 'undoOutline'){ if (state.outline.length){ state.outline.pop(); store.set(K.outline, JSON.stringify(state.outline)); renderRoute(); } return; }
     if (act === 'clearOutline'){ if (state.outline.length){ state.outline = []; store.set(K.outline, JSON.stringify(state.outline)); renderRoute(); } return; }
     if (act === 'delBlock'){
+      /* v3.6: 막지 않고 1탭에 삭제 + 자동 정리 (굽힘이 한 점에 붙어 180°로 터지는 상태는 만들지 않는다) */
       const b = selectedBlock(); if (!b) return;
-      const bi0 = state.route.indexOf(b);
-      if (b.type === 'straight' && cornerBlock(state.route[bi0 - 1]) && cornerBlock(state.route[bi0 + 1])){
-        toast('이 일자를 지우면 굽힘 두 개가 한 점에 붙어요 — 굽힘을 지우거나 길이를 조정하세요'); return;
-      }
-      pushUndo();
-      state.route = state.route.filter(x => x !== b);
+      const bi0 = state.route.indexOf(b); if (bi0 < 0) return;
+      const plan = planDeleteBlock(state.route, bi0);
+      if (!plan.ok) return;
+      pushUndo();                                   // 어떤 구간을 지우든 직전 스냅샷을 되돌리기 스택에 저장
+      state.route = plan.blocks;
       state.selected = null; state.editUndoPushed = false;
-      commitRoute(); toast('구간을 삭제했어요 (되돌리기 가능)');
+      commitRoute();
+      toast(deleteToastText(plan));
       return;
     }
     if (act === 'stepField'){
