@@ -213,7 +213,7 @@ svg .lbl.end{font-size:calc(19px*var(--fz));font-weight:800;stroke-width:3px}
 .steps button{height:46px;border-radius:10px;background:var(--fill);font-weight:800;font-size:calc(15px*var(--fz))}
 .derived{font-size:calc(14px*var(--fz));color:var(--quiet);font-weight:600;margin-top:7px;line-height:1.5}
 .actionbar{background:#fff;border-radius:var(--r);padding:10px 14px 11px;display:flex;flex-direction:column;gap:6px;min-width:0}
-.blkrow{display:grid;grid-template-columns:repeat(5,1fr);gap:5px}
+.blkrow{display:grid;grid-template-columns:repeat(3,1fr);gap:5px}
 .blk{height:56px;border-radius:11px;background:var(--fill);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1px;font-size:calc(14px*var(--fz));font-weight:800;line-height:1.15}
 .blk svg{width:22px;height:22px}
 .blk:active{background:var(--fill2)}
@@ -242,13 +242,15 @@ svg .lbl.end{font-size:calc(19px*var(--fz));font-weight:800;stroke-width:3px}
 /* v2.9: iPad 가로·데스크톱(≥900px) — Row1 [① 도면 57% | ② 조립·편집 43%] · Row2 [확대 도면·줄자 | 설정·결과] */
 @media (min-width:900px){
   .route-layout{display:flex;flex-direction:column;gap:12px;padding:10px var(--side) calc(16px + env(safe-area-inset-bottom));align-items:stretch}
-  .rt-top,.rt-bottom{display:grid;grid-template-columns:minmax(0,57fr) minmax(0,43fr);gap:12px 14px;align-items:start}
+  /* v3.2 §4-2: 왼쪽(도면→확대 도면→줄자) · 오른쪽(조립·편집→보→요약→작업지시서) 두 컬럼이 따로 흐른다 — 편집기가 길어져도 왼쪽 빈칸 0 */
+  .rt-top{display:grid;grid-template-columns:minmax(0,57fr) minmax(0,43fr);gap:12px 14px;align-items:start}
+  .rt-top .rt-col{display:flex;flex-direction:column;gap:12px;min-width:0;order:0}
   .panel2{display:flex;flex-direction:column;gap:10px;min-width:0;order:0}
-  .rt-bottom .rt-col{display:flex;flex-direction:column;gap:12px;min-width:0;order:0}
   .rt-top .canvas-card{order:0;position:sticky;top:calc(var(--hdr, 74px) + 8px)}
   .rt-col .card{order:0}
   .actionbar{order:0;padding:10px 12px 12px}
   .editor-card{order:0}
+  .panel2 .actionbar{order:0}.panel2 .editor-card{order:0}
   .blk{height:58px;font-size:calc(14px*var(--fz))}
   .blk svg{width:24px;height:24px}
   .dir{height:52px}
@@ -382,7 +384,7 @@ svg .rtxt.blue{fill:#2563EB;font-weight:800}
   #screen-quick{padding-top:10px;padding-bottom:calc(10px + env(safe-area-inset-bottom))}
   #screen-quick .carrybar{position:static;border-top:0;background:transparent;padding:2px var(--side) 6px}
   #screen-quick .carrybar .carry{max-width:420px;height:50px;border-radius:12px;font-size:calc(16px*var(--fz))}
-  #qDiagram svg{max-height:196px;max-width:520px;margin:0 auto}
+  #qDiagram svg{max-height:none;max-width:420px;margin:0 auto}
   #qRuler svg{max-height:120px;max-width:520px;margin:0 auto}
   #routeDiagram svg{max-height:212px;margin:0 auto}
   #routeRuler svg{max-height:186px;margin:0 auto}
@@ -589,8 +591,11 @@ svg .zlbl.hot{animation:dimflash .5s ease-in-out 4}
 .blkrow .blk.ref::after{content:'참고';position:absolute;top:3px;right:3px;font-size:12px;font-weight:800;color:var(--amber-t);background:var(--amber-bg);border-radius:999px;padding:0 5px;line-height:1.5}
 .blkref{display:block;margin-top:4px;font-size:calc(15px*var(--fz));font-weight:800;color:var(--amber-t);line-height:1.35}
 .dirhead{margin-top:3px;font-size:calc(14px*var(--fz));font-weight:800;color:var(--quiet);letter-spacing:-.01em}
-.dirs .dir{height:50px;border-radius:12px;background:#fff;color:var(--key);box-shadow:inset 0 0 0 2px var(--key);font-size:calc(21px*var(--fz))}
+.dirs .dir{height:58px;border-radius:12px;background:#fff;color:var(--key);box-shadow:inset 0 0 0 2px var(--key);font-size:calc(21px*var(--fz));display:flex;flex-direction:column;align-items:center;justify-content:center;gap:0;line-height:1.08;padding:3px 1px 2px}
+.dirs .dir .darr{font-size:calc(20px*var(--fz));line-height:1;font-weight:800}
+.dirs .dir .dword{font-size:calc(14px*var(--fz));font-weight:800;white-space:nowrap;letter-spacing:-.05em}
 .dirs .dir:active{background:var(--fill)}
+.dirhead .dsub{font-weight:700;color:var(--quiet);letter-spacing:-.02em}
 /* Top2-4: 모드 배지 · Top3-1: ⋯ 더 보기 */
 .p2head{flex-wrap:wrap;row-gap:4px}
 .p2head .modebadge{display:inline-flex;align-items:center;padding:3px 10px;border-radius:999px;font-size:calc(14px*var(--fz));font-weight:800;white-space:nowrap;letter-spacing:-.01em}
@@ -609,6 +614,17 @@ svg .zlbl.hot{animation:dimflash .5s ease-in-out 4}
 /* Top2-3: 따라 꺾기 시작 — 항상 눈에 띄는 주황 큰 버튼 · 폰은 하단 고정 바 */
 .guide-start{width:100%;height:56px;border-radius:14px;background:var(--accent);color:#fff;font-size:calc(19px*var(--fz));font-weight:800;display:flex;align-items:center;justify-content:center;gap:6px;white-space:nowrap;flex:none}
 .guide-start:active{background:#C54A08}
+.guide-start:disabled{background:#C6CCD2;color:#fff;box-shadow:none;pointer-events:none}
+/* v3.2: 2D 도면 제목 한 줄 · 90° 진행 방향 문구 · 삭제 버튼 하단 · 내 벤더 실측 링크 */
+.viewcap{font-size:calc(15px*var(--fz));font-weight:800;color:var(--blue);margin:-3px 0 7px;letter-spacing:-.01em;white-space:nowrap}
+.bendflow{background:var(--amber-bg);color:#B93F06;border-radius:12px;padding:9px 12px;font-size:calc(20px*var(--fz));font-weight:800;letter-spacing:-.02em;line-height:1.25;margin:2px 0 4px}
+.ed-foot{margin-top:12px;padding-top:10px;border-top:1px solid var(--line)}
+.ed-del{display:block;width:100%;height:46px;border-radius:12px;background:var(--fill);color:var(--red-t);font-size:calc(15px*var(--fz));font-weight:800;box-shadow:inset 0 0 0 1px var(--line)}
+.measurelink{display:flex;align-items:center;justify-content:space-between;gap:8px;width:100%;min-height:44px;margin-top:8px;padding:0 4px;background:none;color:var(--blue);font-size:calc(15px*var(--fz));font-weight:800;text-decoration:underline;text-underline-offset:3px;text-align:left}
+.measurelink span:last-child{text-decoration:none;font-size:calc(18px*var(--fz))}
+.qmarknote{font-size:calc(14px*var(--fz));font-weight:700;color:var(--text);line-height:1.45;margin-top:7px;background:var(--fill);border-radius:10px;padding:7px 10px}
+.qmarknote b{font-weight:800}
+.tapbox .btn:disabled{opacity:.42;pointer-events:none}
 @media (max-width:899px){
   .guide-start{position:fixed;left:0;right:0;bottom:0;z-index:35;height:calc(58px + env(safe-area-inset-bottom));border-radius:0;padding-bottom:env(safe-area-inset-bottom);box-shadow:0 -4px 14px rgba(0,0,0,.14)}
   #screen-route .route-layout{padding-bottom:calc(86px + env(safe-area-inset-bottom))}
@@ -644,6 +660,49 @@ svg .zlbl.hot{animation:dimflash .5s ease-in-out 4}
   .gbody{grid-template-areas:"who who" "rot rot" "dia rows" "dia hook" "dia tip"}
   .grot{grid-area:rot}
   .ghook{grid-area:hook}
+}
+/* v3.2 ①: 폰(<640px) 방향 화살표 — 글자 병기(아래로(벽))가 잘리지 않게 '(벽)'은 아랫줄로 · 액션바를 조금 조여 고정 바에 안 가리게 */
+@media (max-width:639px){
+  .actionbar{padding:8px 10px 7px;gap:3px}
+  .blkrow .blk{height:56px}
+  .dirhead .dsub{display:none}
+  .dirs{gap:4px}
+  .dirs .dir{height:56px;flex-direction:column;gap:0;padding:2px 0}
+  .dirs .dir .darr{font-size:calc(19px*var(--fz))}
+  .dirs .dir .dword{font-size:calc(14px*var(--fz));letter-spacing:-.06em;line-height:1.12}
+  .dirs .dir .dparen{display:block}
+  .undo{height:56px;align-self:center}
+}
+/* v3.2 ③: 폰(<640px) 따라 꺾기 — 3줄 + 반바퀴 배지 + 왕버튼이 375×812 한 화면에 (스크롤 0) */
+@media (max-width:639px){
+  .ghead{padding:4px 10px}
+  .gcount{font-size:calc(16px*var(--fz))}
+  .gx{width:38px;height:38px;font-size:calc(16px*var(--fz))}
+  .gbody{padding:4px 10px 3px;gap:5px}
+  .gwho{gap:3px 7px}
+  .gwho b{font-size:calc(15px*var(--fz))}
+  .gwho span{font-size:calc(14px*var(--fz));line-height:1.25}
+  .grot{gap:8px;padding:5px 10px}
+  .grot .groti{width:44px;height:34px}
+  .grot-t b{font-size:calc(18px*var(--fz))}
+  .grot.half .grot-t b{font-size:calc(19px*var(--fz))}
+  .grot-t span{font-size:calc(14px*var(--fz));line-height:1.25;margin-top:0}
+  .gdia{padding:2px 2px 4px}
+  .gcap{font-size:calc(14px*var(--fz));padding:0 4px;line-height:1.28}
+  .grows{gap:4px}
+  .grow{gap:7px;padding:5px 8px;border-radius:10px}
+  .grow .gn{width:24px;height:24px;font-size:calc(14px*var(--fz));margin-top:1px}
+  .grow .gh{font-size:calc(14px*var(--fz))}
+  .grow .gm{font-size:calc(17px*var(--fz));line-height:1.25}
+  .grow .gs{font-size:calc(14px*var(--fz));margin-top:1px;line-height:1.28}
+  .ghook{padding:5px 8px;gap:2px}
+  .ghook b{font-size:calc(15px*var(--fz))}
+  .ghook span{font-size:calc(14px*var(--fz));line-height:1.3}
+  .ghook svg{max-height:76px}
+  .gtip{font-size:calc(14px*var(--fz));line-height:1.28}
+  .gfoot{padding:6px 10px calc(8px + env(safe-area-inset-bottom))}
+  .gbtn{height:52px;font-size:calc(18px*var(--fz))}
+  .gbtn.ghost{font-size:calc(16px*var(--fz))}
 }
 </style>
 <link rel="manifest" href="./manifest.json">
@@ -727,6 +786,7 @@ svg .zlbl.hot{animation:dimflash .5s ease-in-out 4}
     <div class="route-layout">
       <!-- v2.9 Row 1: ① 도면 (57%) | ② 조립·편집 (43%) — iPad 첫 화면 스크롤 0 -->
       <div class="rt-top">
+        <div class="rt-col rt-col-left">
         <div class="card canvas-card">
           <div class="p1top">
             <span class="pnum" aria-hidden="true">①</span><span class="p1lab">도면</span>
@@ -735,6 +795,7 @@ svg .zlbl.hot{animation:dimflash .5s ease-in-out 4}
               <button id="view3dBtn" data-act="viewMode" data-val="3d" role="tab">3D 입체</button>
             </div>
           </div>
+          <div class="viewcap" id="view2dCap">옆에서 본 그림 — 위=천장, 아래=바닥</div>
           <div class="ctools" id="ctools">
             <button class="chip" id="btnOutline" data-act="toggleOutline">건물 윤곽 점 찍기</button>
             <button class="chip" data-act="undoOutline">점 취소</button>
@@ -757,52 +818,6 @@ svg .zlbl.hot{animation:dimflash .5s ease-in-out 4}
           <div class="v3note" id="v3note" hidden></div>
           <div class="hint" id="canvasHint"></div>
         </div>
-        <div class="panel2" id="panel2">
-        <div class="actionbar" id="actionbar">
-          <div class="p2head"><span class="pnum" aria-hidden="true">②</span><span class="p2lab">조립 · 편집</span><span class="modebadge bend" id="modeBadge">현장 밴딩 중</span><button type="button" class="morebtn" id="moreBtn" data-act="toggleMore" aria-expanded="false" aria-controls="morePanel">⋯ 더 보기</button></div>
-          <div class="addline"><span class="addcur" id="addEndCur">B끝 뒤에 추가 →</span><span class="morechip" id="moreChip" hidden></span></div>
-          <div class="blkrow">
-            <button class="blk" data-act="add" data-type="straight">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12h18"/><circle cx="4" cy="12" r="1.6" fill="currentColor" stroke="none"/><circle cx="20" cy="12" r="1.6" fill="currentColor" stroke="none"/></svg>
-              <span>일자</span>
-            </button>
-            <button class="blk" data-act="add" data-type="bend90">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 3v11a3 3 0 003 3h12"/><circle cx="6" cy="4" r="1.6" fill="currentColor" stroke="none"/><circle cx="20" cy="17" r="1.6" fill="currentColor" stroke="none"/></svg>
-              <span>90°</span>
-            </button>
-            <button class="blk" data-act="add" data-type="offset">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 18h4l7-12h9"/><circle cx="3" cy="18" r="1.5" fill="currentColor" stroke="none"/><circle cx="21" cy="6" r="1.5" fill="currentColor" stroke="none"/></svg>
-              <span>오프셋</span>
-            </button>
-            <button class="blk" data-act="add" data-type="saddle3">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 18h4l6-12 6 12h4"/><circle cx="3" cy="18" r="1.5" fill="currentColor" stroke="none"/><circle cx="21" cy="18" r="1.5" fill="currentColor" stroke="none"/></svg>
-              <span>3점 새들</span>
-            </button>
-            <button class="blk" data-act="add" data-type="saddle4">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 18h3l3-9h8l3 9h3"/><circle cx="3" cy="18" r="1.5" fill="currentColor" stroke="none"/><circle cx="21" cy="18" r="1.5" fill="currentColor" stroke="none"/></svg>
-              <span>4점 새들</span>
-            </button>
-          </div>
-          <div class="blkref" id="blkRefNote" hidden>부속(엘보) 모드 — 3점 · 4점 새들은 참고용이에요</div>
-          <div class="dirhead">다음 관 방향</div>
-          <div class="dpad">
-            <div class="dirs">
-              <button class="dir" data-act="dir" data-dir="3" aria-label="위쪽으로">↑</button>
-              <button class="dir" data-act="dir" data-dir="0" aria-label="오른쪽으로">→</button>
-              <button class="dir" data-act="dir" data-dir="1" aria-label="아래쪽으로">↓</button>
-              <button class="dir" data-act="dir" data-dir="2" aria-label="왼쪽으로">←</button>
-            </div>
-            <button class="undo" data-act="undo">↶ 되돌리기</button>
-          </div>
-          <div class="morepanel" id="morePanel" hidden></div>
-          <button type="button" class="guide-start" id="guideStart" data-act="openGuide">🪜 따라 꺾기 시작</button>
-        </div>
-        <div class="card editor-card" id="editorCard"></div>
-        </div>
-      </div>
-      <!-- v2.9 Row 2: 확대 도면·절단 줄자 | 천장·보 설정·보/기둥·재료·작업지시서 -->
-      <div class="rt-bottom">
-        <div class="rt-col rt-col-left">
         <div class="card diagram-card">
           <div class="card-h"><span id="diagramTitle">배관 모양 · A끝 → B끝</span>
             <div class="diagram-tools">
@@ -824,6 +839,40 @@ svg .zlbl.hot{animation:dimflash .5s ease-in-out 4}
         </div>
         </div>
         <div class="rt-col rt-col-right">
+        <div class="panel2" id="panel2">
+        <div class="actionbar" id="actionbar">
+          <div class="p2head"><span class="pnum" aria-hidden="true">②</span><span class="p2lab">조립 · 편집</span><span class="modebadge bend" id="modeBadge">현장 밴딩 중</span><button type="button" class="morebtn" id="moreBtn" data-act="toggleMore" aria-expanded="false" aria-controls="morePanel">⋯ 더 보기</button></div>
+          <div class="addline"><span class="addcur" id="addEndCur">B끝 뒤에 추가 →</span><span class="morechip" id="moreChip" hidden></span></div>
+          <div class="blkrow">
+            <button class="blk" data-act="add" data-type="offset">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 18h4l7-12h9"/><circle cx="3" cy="18" r="1.5" fill="currentColor" stroke="none"/><circle cx="21" cy="6" r="1.5" fill="currentColor" stroke="none"/></svg>
+              <span>오프셋</span>
+            </button>
+            <button class="blk" data-act="add" data-type="saddle3">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 18h4l6-12 6 12h4"/><circle cx="3" cy="18" r="1.5" fill="currentColor" stroke="none"/><circle cx="21" cy="18" r="1.5" fill="currentColor" stroke="none"/></svg>
+              <span>3점 새들</span>
+            </button>
+            <button class="blk" data-act="add" data-type="saddle4">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 18h3l3-9h8l3 9h3"/><circle cx="3" cy="18" r="1.5" fill="currentColor" stroke="none"/><circle cx="21" cy="18" r="1.5" fill="currentColor" stroke="none"/></svg>
+              <span>4점 새들</span>
+            </button>
+          </div>
+          <div class="blkref" id="blkRefNote" hidden>부속(엘보) 모드 — 3점 · 4점 새들은 참고용이에요</div>
+          <div class="dirhead">다음 관 방향 <span class="dsub">— 다른 방향을 누르면 90°가 자동으로 꺾여요</span></div>
+          <div class="dpad">
+            <div class="dirs">
+              <button class="dir" data-act="dir" data-dir="3" aria-label="위로"><span class="darr">↑</span><span class="dword">위로</span></button>
+              <button class="dir" data-act="dir" data-dir="0" aria-label="앞으로"><span class="darr">→</span><span class="dword">앞으로</span></button>
+              <button class="dir" data-act="dir" data-dir="1" aria-label="아래로(벽)"><span class="darr">↓</span><span class="dword">아래로<span class="dparen">(벽)</span></span></button>
+              <button class="dir" data-act="dir" data-dir="2" aria-label="뒤로"><span class="darr">←</span><span class="dword">뒤로</span></button>
+            </div>
+            <button class="undo" data-act="undo">↶ 되돌리기</button>
+          </div>
+          <div class="morepanel" id="morePanel" hidden></div>
+          <button type="button" class="guide-start" id="guideStart" data-act="openGuide">🪜 따라 꺾기 시작</button>
+        </div>
+        <div class="card editor-card" id="editorCard"></div>
+        </div>
         <div class="card beam-card" id="beamCard"></div>
         <div class="card obstacle-card" id="obstacleCard"></div>
         <div class="card summary-card" id="summaryCard"></div>
@@ -836,8 +885,8 @@ svg .zlbl.hot{animation:dimflash .5s ease-in-out 4}
 
 <div id="sheet" class="sheet" hidden>
   <div class="sheet-bg" data-act="closeSheet"></div>
-  <div class="sheet-panel" role="dialog" aria-modal="true" aria-label="관 규격 · 내 벤더 공제값">
-    <div class="sheet-head"><b>관 규격 · 내 벤더 공제값</b><button class="xbtn" data-act="closeSheet" aria-label="닫기">✕</button></div>
+  <div class="sheet-panel" role="dialog" aria-modal="true" aria-label="관 규격 · 벤더 빼는 값">
+    <div class="sheet-head"><b>관 규격 · 벤더 빼는 값 (마크용)</b><button class="xbtn" data-act="closeSheet" aria-label="닫기">✕</button></div>
     <div class="sheet-body" id="sheetBody"></div>
   </div>
 </div>
@@ -873,7 +922,14 @@ svg .zlbl.hot{animation:dimflash .5s ease-in-out 4}
 <script>
 'use strict';
 /* =========================================================
-   전선관 배관 계산기 v3.1 — 오프라인 · 카메라 없음 · self-contained
+   전선관 배관 계산기 v3.2 — 오프라인 · 카메라 없음 · self-contained
+   (v3.2: 하크 v3.1 UX 재점검 Top 3 + §4 —
+          ① 옆에서 본 그림 — 위=천장, 아래=바닥 · [일자]·[90°] 버튼 제거 → 방향 화살표 4개(↑ 위로 · → 앞으로 · ↓ 아래로(벽) · ← 뒤로) 하나로 통일 · 모양 버튼 3개(오프셋·3점·4점) ·
+             90° 편집기 '천장 → 아래로(벽) 90°' 진행 방향 문구 · 구간 추가 직후 길이칸 커서 ·
+          ② 빨리 계산: '벤더 빼는 값 (마크용)' / '굽혀서 줄어드는 길이 (절단용)' 이름 분리 · 참고값일 때 굽힘반경 경고 → '내 벤더 실측값 확인하기' 1줄 링크 · 왼쪽 그림 글자 ≥16px ·
+          ③ 폰 375×812 따라 꺾기 3줄 한 화면(컴팩트 도식) · 반바퀴 '관만 뒤집고, 벤더는 늘 같은 방향으로 당기기' · 폰 2D 도면 글자 확대 ·
+          §4 빈 화면(관 0개) 정리 · iPad 왼쪽 빈칸 정리(2단 컬럼) · [삭제] 편집기 하단 이동 · 빨리 계산 따라 꺾기 1곳 ·
+          v3.1 기능 전부 보존)
    (v3.1: 하크 최종 검수 마감 3가지 —
           🪜 따라 꺾기 도식: 꺾기 전 관은 어느 단계든 항상 수평(0°) · ▲ 벤더 화살표는 빨간 선 바로 밑에 고정 ·
           꺾는 방향(주황 점선+화살표)만 각도·위/아래로 · '꺾은 후' 글자 자동 오프셋(겹침 0) ·
@@ -884,7 +940,7 @@ svg .zlbl.hot{animation:dimflash .5s ease-in-out 4}
    ========================================================= */
 
 /* ---------- constants ---------- */
-const APP_VERSION = '3.1';
+const APP_VERSION = '3.2';
 const SPEC_GROUPS = [
   {id:'G', name:'후강(G)', sub:'두꺼운 강관 · 현장 기본', items:['G16','G22','G28','G36']},
   {id:'C', name:'박강(C)', sub:'얇은 강관 · 나사 있음', items:['C19','C25','C31','C39']},
@@ -1441,7 +1497,7 @@ function analyze(chain, ctx){
     }
     if (straight < -0.05){
       const need = Math.ceil(gS.T + gE.T);
-      if (i === 0) issues.push(`A끝 구간이 공제값보다 짧아요 — 최소 ${need}mm 필요 (지금 ${fmt(L)}mm)`);
+      if (i === 0) issues.push(`A끝 구간이 벤더 빼는 값보다 짧아요 — 최소 ${need}mm 필요 (지금 ${fmt(L)}mm)`);
       else if (i === n - 1) issues.push(`B끝 구간이 너무 짧아요 — 최소 ${need}mm 필요 (지금 ${fmt(L)}mm)`);
       else issues.push(`구간이 짧아 굽힘이 겹칩니다 — 최소 ${need}mm 필요 (지금 ${fmt(L)}mm)`);
     }
@@ -1607,14 +1663,21 @@ function markRoles(an){
   return an;
 }
 function fitNoticeHTML(){
-  return `<div class="fitnotice"><b>엘보 치수 공제 준비 중 — 현재는 엘보 개수 집계·참고용</b><span>제조사별 엘보·노멀밴드 길이만큼 직접 빼고 절단하세요. 절단 길이는 현장 밴딩 모드에서 계산합니다.</span></div>`;
+  return `<div class="fitnotice"><b>엘보 치수 빼기 준비 중 — 현재는 엘보 개수 집계·참고용</b><span>제조사별 엘보·노멀밴드 길이만큼 직접 빼고 절단하세요. 절단 길이는 현장 밴딩 모드에서 계산합니다.</span></div>`;
 }
 function radiusNoteHTML(ctx){
+  /* v3.2 ②: 내 벤더 실측값을 넣기 전(참고값)에는 기본 G22 굽힘반경 경고를 띄우지 않는다 — 실제 벤더 R이 아니라 매번 뜨면 무감각해진다.
+     내 벤더 실측값을 저장하면(isRefTU false) 정상 경고 유지 */
+  if (isRefTU(ctx.spec)) return '';
   const sp = SPECS[ctx.spec];
   const R = Math.max(ctx.tu - sp.od / 2, 1);
   const lim = 6 * sp.inner;
   if (R < lim) return `<div class="ambernote">참고: 최소 굽힘반경(내경 6배 = ${fmt(lim)}mm) 미만 가능 — 현장 시방 확인 (현재 R ${fmt1(R)}mm)</div>`;
   return '';
+}
+/* v3.2 ②: 참고값 상태의 1줄 링크 — 누르면 관 규격·내 벤더 설정(실측값 입력)으로 */
+function measureLinkHTML(){
+  return `<button class="measurelink" type="button" data-act="openSheet"><span>내 벤더 실측값 확인하기</span><span>›</span></button>`;
 }
 function tightMarginHTML(mat){
   if (mat.sticks > 0 && mat.leftover < 100) return `<div class="ambernote">여유 100mm 미만 (${fmt(mat.leftover)}mm) — 절단/나사 여유 부족 주의</div>`;
@@ -2789,7 +2852,10 @@ function routeCanvasSVG(chain, an){
   s += '</g>';
 
   // ===== v2.3: 겹침 없는 라벨 배치 (예약 상자 occ 로 충돌 검사) =====
-  const CFS = vw * 0.046, CEFS = vw * 0.042, SFS = vw * 0.040, OFS = vw * 0.036, WFS = vw * 0.036, CLFS = vw * 0.034, BFS = vw * 0.034;
+  /* v3.2 ③: 폰(<640px) 2D 도면 글자 최소 15px(화면 픽셀 기준) — 안 읽히던 '이격 100·보 밑 여유 20·왼쪽/오른쪽 벽·보'를 또렷하게 */
+  const fsFloor = (typeof window !== 'undefined' && typeof window.innerWidth === 'number' && window.innerWidth < 640) ? (15 * vw / Math.max(cw, 1)) : 0;
+  const F = x => Math.max(x, fsFloor);
+  const CFS = F(vw * 0.046), CEFS = F(vw * 0.042), SFS = F(vw * 0.040), OFS = F(vw * 0.036), WFS = F(vw * 0.036), CLFS = F(vw * 0.034), BFS = F(vw * 0.034);
   const occ = [];
   const padT = vw * 0.010;
   const estW = (t, fs) => estLabelUnits(t, fs) * 1.18;
@@ -2983,7 +3049,7 @@ function routeCanvasSVG(chain, an){
     if (from === to) return;
     const ndP = nodeList[bi - 1]; if (!ndP || !ndP.length) return;
     const q = pts[ndP[ndP.length - 1]];
-    const fs = vw * 0.038;
+    const fs = F(vw * 0.038);
     const label = `${guideQuarterDir(from, to) === 'ccw' ? '↺' : '↻'} ¼바퀴 ${PLANES[from]}→${PLANES[to]}`;
     const bww = estW(label, fs) + vw * 0.030, bh = fs * 2.05;
     const bx = Math.max(vx + vw * 0.01, Math.min(vx + vw * 0.99 - bww, q.x - bww / 2));
@@ -3375,6 +3441,7 @@ function renderViewMode(){
   if (b2){ b2.classList.toggle('on', !is3d); b2.setAttribute('aria-selected', !is3d ? 'true' : 'false'); }
   if (b3){ b3.classList.toggle('on', is3d); b3.setAttribute('aria-selected', is3d ? 'true' : 'false'); }
   const ct = $('#ctools'); if (ct) ct.hidden = is3d;
+  const vc = $('#view2dCap'); if (vc) vc.hidden = is3d;
   const w2 = $('#wrap2d'); if (w2) w2.hidden = is3d;
   const w3 = $('#wrap3d'); if (w3) w3.hidden = !is3d;
   const bar = $('#v3bar'); if (bar) bar.hidden = !is3d;
@@ -3527,7 +3594,7 @@ function beamEditorHTML(){
   const gapVal = Math.max(0, Math.round(b.dist - prevDist));
   const it = (plan.items || []).find(x => x.beam && x.beam.id === b.id) || null;
   const isCol = b.kind === 'column';
-  let h = `<div class="ed-head"><b>${pos + 1}번 ${beamKindName(b.kind)}</b><button class="btn ghost sm" data-act="delBeam">삭제</button></div>`;
+  let h = `<div class="ed-head"><b>${pos + 1}번 ${beamKindName(b.kind)}</b></div>`;
   h += `<div class="label">${prev ? '앞 보 앞면에서 거리 (mm)' : 'A끝에서 거리 (mm)'}</div>` +
        `<input id="be-gap" class="num" data-bekey="gap" data-beprev="${prevDist}" type="text" inputmode="numeric" pattern="[0-9]*" autocomplete="off" value="${gapVal}">` +
        `<div class="cap" style="margin-top:4px">${prev ? `= A끝에서 ${fmt0(b.dist)}mm (${pos}번 앞면 ${fmt0(prevDist)} + ${fmt0(gapVal)})` : `A끝에서 ${fmt0(b.dist)}mm`}</div>`;
@@ -3548,6 +3615,7 @@ function beamEditorHTML(){
   const mine = [];
   notes.forEach((n, i) => { if (n && n.id === b.id) mine.push(`${circ(i + 1)} ${n.text}`); });
   if (mine.length) h += `<div class="cap" style="margin-top:5px">이 보 앞면 기준 마크: ${esc(mine.join(' · '))}</div>`;
+  h += `<div class="ed-foot"><button class="ed-del" type="button" data-act="delBeam">이 ${isCol ? '기둥' : '보'} 삭제</button></div>`;
   return h;
 }
 
@@ -3586,11 +3654,13 @@ function obstacleCardHTML(plan){
   const totalPlan = plan && plan.base ? Math.round(chainPlanTotal(plan.base)) : 0;
   const tap = state.tapAlong != null ? Math.round(state.tapAlong) : Math.round(totalPlan / 2 / 10) * 10;
   const tapIsUser = state.tapAlong != null;
+  const noRoute = !state.route.length;   // v3.2 §4-1: 관이 없으면 보 추가 비활성 + 'A끝에서 0mm' 숨김
   let h = `<div class="card-h"><span>천장 보 · 기둥</span><span class="cap">관 길 위 장애물${beams.length ? ' ' + beams.length + '개' : ''}</span></div>`;
-  h += `<div class="tapbox"><div class="taphead">${tapIsUser ? '배관 길에서 톡 한 지점' : '배관 가운데 지점'} <b>A끝에서 ${fmt0(tap)}mm</b></div>` +
-       `<div class="btnrow"><button class="btn sm" data-act="addBeamAt" data-kind="beam">+ 천장 보 추가</button>` +
-       `<button class="btn ghost sm" data-act="addBeamAt" data-kind="column">+ 기둥 추가</button></div>` +
-       `<div class="cap" style="margin-top:6px">모눈 위 <b>배관 길을 톡</b> 하면 그 지점 기준으로 바뀝니다 · 입력은 거리·폭·깊이(춤) 3칸 · 여유 ${fmt0(state.beam.clearance)}mm 자동</div></div>`;
+  h += `<div class="tapbox">` +
+       (noRoute ? `<div class="taphead">배관을 먼저 놓으면 보 위치가 정해져요</div>` : `<div class="taphead">${tapIsUser ? '배관 길에서 톡 한 지점' : '배관 가운데 지점'} <b>A끝에서 ${fmt0(tap)}mm</b></div>`) +
+       `<div class="btnrow"><button class="btn sm" data-act="addBeamAt" data-kind="beam"${noRoute ? ' disabled' : ''}>+ 천장 보 추가</button>` +
+       `<button class="btn ghost sm" data-act="addBeamAt" data-kind="column"${noRoute ? ' disabled' : ''}>+ 기둥 추가</button></div>` +
+       `<div class="cap" style="margin-top:6px">${noRoute ? '방향 버튼으로 배관을 먼저 놓아 주세요' : `모눈 위 <b>배관 길을 톡</b> 하면 그 지점 기준으로 바뀝니다 · 입력은 거리·폭·깊이(춤) 3칸 · 여유 ${fmt0(state.beam.clearance)}mm 자동`}</div></div>`;
   if (beams.length){
     h += `<div class="bmlist">` + beams.map((b, i) => {
       const it = (plan.items || []).find(x => x.beam && x.beam.id === b.id) || null;
@@ -3628,6 +3698,7 @@ function beamPlanSummaryHTML(plan){
 
 /* ---------- v2.6: 보 추가 · 선택 · 삭제 · 각도 · 대안 선택 (상태 변경) ---------- */
 function addBeamAt(kind){
+  if (!state.route.length){ toast('먼저 방향 버튼으로 배관을 놓아 주세요'); return; }   // v3.2 §4-1
   const plan = getBeamPlan();
   const totalPlan = plan.base ? Math.round(chainPlanTotal(plan.base)) : 0;
   const dist = state.tapAlong != null ? clamp(Math.round(state.tapAlong), 0, totalPlan) : Math.round(totalPlan / 2 / 10) * 10;
@@ -3777,7 +3848,7 @@ function renderHome(){
     <div class="card">
       <div class="card-h"><span>현재 설정</span><span class="cap">${state.mode === 'bend' ? '현장 밴딩' : '부속(엘보) 조립'}</span></div>
       <div class="kv"><span>관 규격</span><b>${sp.label}<em>외경 ${sp.od.toFixed(1)}mm</em></b></div>
-      <div class="kv"><span>내 벤더 공제값</span><b>${fmt0(tu)}mm<em>${isRef ? '참고값' : '내 실측값'}</em></b></div>
+      <div class="kv"><span>벤더 빼는 값 (마크용)</span><b>${fmt0(tu)}mm<em>${isRef ? '참고값' : '내 실측값'}</em></b></div>
       <div class="kv"><span>정척 길이</span><b>${fmt(state.stick)}mm</b></div>
     </div>
     <div class="card">
@@ -3785,10 +3856,10 @@ function renderHome(){
       <ol class="howto">
         <li><b>빨리 계산</b> — 단발 90°·오프셋·새들의 절단 길이와 마크 위치</li>
         <li><b>길 만들기</b> — 모눈에 구간을 붙여 전체 길이·정척 본수·작업지시서 1장</li>
-        <li>규격·공제값·정척은 <b>후강 G22</b> / <b>내 벤더</b>에서 바꿔 저장</li>
+        <li>규격·벤더 빼는 값·정척은 <b>후강 G22</b> / <b>내 벤더</b>에서 바꿔 저장</li>
       </ol>
     </div>`;
-  $('#homeFoot').textContent = `${sp.label} · 공제값 ${fmt0(tu)}mm${isRef ? '(참고값)' : ''} · 정척 ${fmt(state.stick)}mm · 시방서 270° 기준 (현장 확인) · v${APP_VERSION}`;
+  $('#homeFoot').textContent = `${sp.label} · 벤더 빼는 값 ${fmt0(tu)}mm${isRef ? '(참고값)' : ''} · 정척 ${fmt(state.stick)}mm · 시방서 270° 기준 (현장 확인) · v${APP_VERSION}`;
   updateA2hsTip();
   updateFontBtn();
 }
@@ -3827,7 +3898,7 @@ function marksHTML(an, plan){
   if (!an.marks || !an.marks.length) return '';
   const fit = state.mode === 'fit';
   const notes = markBeamNotes(an, plan || state.beamPlan);
-  let h = `<div class="cap" style="margin-top:9px">${fit ? '참고 위치 — 관 끝(A)에서 누적 mm (엘보 공제 전)' : '마크 위치 = 벤더 화살표(앞쪽 기준선) — 관 끝(A)에서 누적 mm'}${notes ? ' · 보 앞면에서 ±○mm 병기' : ''}</div>`;
+  let h = `<div class="cap" style="margin-top:9px">${fit ? '참고 위치 — 관 끝(A)에서 누적 mm (엘보 치수 빼기 전)' : '마크 위치 = 벤더 화살표(앞쪽 기준선) — 관 끝(A)에서 누적 mm'}${notes ? ' · 보 앞면에서 ±○mm 병기' : ''}</div>`;
   h += `<div class="marks">` + an.marks.map((m, i) => `<span class="mk"><i>${m.label || circ(i + 1)}</i>${m.roleText ? `<em>${m.roleText}</em>` : ''}<b>${fmt(m.pos)} mm</b>${notes && notes[i] ? `<em class="mkb">${esc(notes[i].text)}</em>` : ''}</span>`).join('') + `</div>`;
   const c = an.marks.find(m => m.role === 's3C'), l = an.marks.find(m => m.role === 's3L'), r = an.marks.find(m => m.role === 's3R');
   if (c && l && r && c.obsCenter != null){
@@ -3855,7 +3926,7 @@ function renderQuickInputs(){
     h += `<div class="card-h"><span>90° 꺾기</span><span class="cap">A끝 → 모서리 → B끝</span></div>`;
     h += qField('L1', 'A끝 ~ 모서리 (mm)', v.L1, true);
     h += qField('L2', '모서리 ~ B끝 (mm)', v.L2, true);
-    h += `<div class="cap">한 번의 90° 굽힘 — 두 변 길이의 합에서 공제값(테이크업)을 한 번 뺍니다.</div>`;
+    h += `<div class="cap">한 번의 90° 굽힘 — 두 변 길이의 합에서 굽혀서 줄어드는 길이(절단용)를 한 번 뺍니다.</div>`;
     if (state.mode === 'fit') h += `<div class="stdnote" style="margin-top:6px">90° 엘보 — 기성품 엘보로 바로 맞출 수 있습니다.</div>`;
   } else {
     const names = {off:'오프셋 (두 번 굽힘)', s3:'3점 새들 (보·관 넘기)', s4:'4점 새들 (보 감싸 넘기)'};
@@ -3898,23 +3969,24 @@ function renderQuickResults(){
   const fit = state.mode === 'fit';
   const sp = SPECS[state.spec];
   const R = Math.max(ctx.tu - sp.od / 2, 1);
-  const resLabel = fit ? '참고 합계 (엘보 공제 전)' : '절단 길이';
+  const resLabel = fit ? '참고 합계 (엘보 치수 빼기 전)' : '절단 길이';
 
   const secPrec = [], secRef = [], fitRows = [];
 
   if (!fit){
     if (t === '90'){
       const g90 = bendGeom(90, ctx, 'stub90');
-      secPrec.push(['계산식', `${fmt(v.L1)} + ${fmt(v.L2)} − 공제 ${fmt(g90.BD)}`]);
-      secPrec.push(['굽힘 공제 (1회)', `−${fmt(g90.BD)}mm`]);
-      secPrec.push(['굽힘 시작 마크 ①', `A끝에서 ${fmt(an.marks[0].pos)}mm (= ${fmt(v.L1)} − ${fmt(g90.T)})`]);
+      secPrec.push(['계산식', `${fmt(v.L1)} + ${fmt(v.L2)} − 굽혀서 줄어드는 길이 ${fmt(g90.BD)} = ${fmt(an.total)}mm`]);
+      secPrec.push(['굽혀서 줄어드는 길이 (절단용, 1회)', `−${fmt(g90.BD)}mm`]);
+      secPrec.push(['벤더 빼는 값 (마크용)', `${fmt(ctx.tu)}mm — 관 끝에서 굽힘 시작 마크(벤더 화살표)까지`]);
+      secPrec.push(['굽힘 시작 마크 ①', `A끝에서 ${fmt(an.marks[0].pos)}mm (= ${fmt(v.L1)} − 벤더 빼는 값 ${fmt(g90.T)})`]);
     } else if (t === 'off'){
       const g = offGeom(v.H, v.ang), th = bendGeom(v.ang, ctx, 'cl');
       const travel = an.marks.length > 1 ? an.marks[1].pos - an.marks[0].pos : 0;
       secPrec.push(['①→② 마크 이동 (중심선 R)', `${fmt1(travel)} mm`]);
       secPrec.push(['경사 길이 D', `${fmt(g.D)} mm (H ÷ sin ${v.ang}°)`]);
       secPrec.push(['당김(shrink)', `${fmt(g.shrink)} mm (H × tan ${v.ang / 2}°)`]);
-      secPrec.push(['굽힘 공제 (2회)', `−${fmtBD(th.BD * 2)} mm`]);
+      secPrec.push(['굽혀서 줄어드는 길이 (절단용, 2회)', `−${fmtBD(th.BD * 2)} mm`]);
       secRef.push([`배수 × ${fmtMult(fieldMult(v.ang))} (1 ÷ sin ${v.ang}°)`, `${fmt(v.H)} × ${fmtMult(fieldMult(v.ang))} = ${fmt(g.D)} mm`]);
     } else if (t === 's3'){
       const g = offGeom(v.H, v.ang);
@@ -3940,7 +4012,7 @@ function renderQuickResults(){
       secPrec.push(['경사 마크 이동 (①→② · ③→④)', `${fmt1(travelSide)} mm`]);
       secPrec.push(['상단 마크 이동 (②→③)', `${fmt1(travelTop)} mm`]);
       secPrec.push(['당김(shrink)', `${fmt(g.shrink * 2)} mm (2 × H × tan ${v.ang / 2}°)`]);
-      secPrec.push(['굽힘 공제 (4회)', `−${fmtBD(th.BD * 4)} mm`]);
+      secPrec.push(['굽혀서 줄어드는 길이 (절단용, 4회)', `−${fmtBD(th.BD * 4)} mm`]);
       secRef.push([`경사 ${v.ang}° × ${fmtMult(fieldMult(v.ang))} (1 ÷ sin ${v.ang}°)`, `${fmt(v.H)} × ${fmtMult(fieldMult(v.ang))} = ${fmt(g.D)} mm`]);
       secRef.push(['상단 폭 W', `${fmt(v.W)} mm`]);
     }
@@ -3950,7 +4022,7 @@ function renderQuickResults(){
     if (t === 'off') fitRows.push(['경사 길이 D', `${fmt(offGeom(v.H, v.ang).D)}mm`]);
     if (t === 's3') fitRows.push(['경사 d × 2', `${fmt(offGeom(v.H, v.ang).D * 2)}mm`]);
     if (t === 's4') fitRows.push(['경사 d × 2', `${fmt(offGeom(v.H, v.ang).D * 2)}mm`]);
-    fitRows.push(['굽힘 공제', '없음 — 구간 길이를 그대로 더한 참고값']);
+    fitRows.push(['굽혀서 줄어드는 길이', '없음 — 구간 길이를 그대로 더한 참고값']);
   }
 
   let h = `<div class="card-h"><span>결과</span><span class="cap">${fit ? '부속(엘보) 조립' : '현장 밴딩'} · v${APP_VERSION}</span></div>`;
@@ -3971,7 +4043,7 @@ function renderQuickResults(){
       <div class="cell"><span>정척 ${fmt(state.stick)}mm</span><b>${mat.sticks}본</b></div>
       <div class="cell"><span>커플링</span><b>${mat.couplings}개</b></div>
       <div class="cell"><span>마지막 자투리</span><b>${fmt(mat.leftover)}mm</b></div>
-      <div class="cell"><span>${fit ? '엘보' : '굽힘 공제 합계'}</span><b>${fit ? an.bends.length + '개' : '−' + fmt(an.bdSum) + 'mm'}</b></div>
+      <div class="cell"><span>${fit ? '엘보' : '굽혀서 줄어드는 길이'}</span><b>${fit ? an.bends.length + '개' : '−' + fmt(an.bdSum) + 'mm'}</b></div>
     </div>`;
   h += `<div class="angbadge ${angSt}"><span>누적 굽힘 각도 ${fmt0(an.angleSum)}°</span><b>${angleLabel(angSt)}</b></div>`;
   h += `<div class="angnote ${angSt === 'r' ? 'r' : ''}">${angleLabelLong(angSt)} · 현장 시방서 기준 270° 기준 (현장 확인)${angSt === 'r' ? ' — 270° 초과(풀박스 검토)' : ''}</div>`;
@@ -3980,17 +4052,23 @@ function renderQuickResults(){
   h += issuesHTML(blockIssues(blocks).concat(an.issues));
   h += spliceWarnHTML(an);
   if (isRef){
-    h += `<button class="refnote" data-act="openSheet"><span>공제값 ${fmt0(ctx.tu)}mm · <b>참고값</b> 사용 중 · 내 벤더로 1회 실측 필수</span><span>›</span></button>`;
+    h += measureLinkHTML();
   } else {
-    h += `<div class="cap" style="margin-top:8px">내 벤더 공제값 ${fmt0(ctx.tu)}mm 적용 중 (${sp.label})${fit ? '' : ' · 90°는 공제값, 그 외 각도는 중심선 R 기준'}</div>`;
+    h += `<div class="cap" style="margin-top:8px">벤더 빼는 값 ${fmt0(ctx.tu)}mm 적용 중 (${sp.label})${fit ? '' : ' · 90°는 벤더 빼는 값, 그 외 각도는 중심선 R 기준'}</div>`;
   }
   $('#qSummary').innerHTML = h;
 
   $('#qDiagram').innerHTML = `<div class="card-h"><span>배관 모양 · A끝 → B끝</span><span class="cap">그림 비율 아님</span></div>` +
     shapeSVG(chain, an, ctx) +
     `<div class="legend"><span class="lg-a">A끝</span><span class="lg-b">B끝</span></div>`;
+  /* v3.2 ②: 줄자에도 두 이름을 그대로 — 마크 ① = A끝~모서리 − 벤더 빼는 값 / 절단 길이 = 합 − 굽혀서 줄어드는 길이 */
+  let qNote = '';
+  if (!fit && t === '90' && an.marks.length){
+    const bd90 = bendGeom(90, ctx, 'stub90').BD;
+    qNote = `<div class="qmarknote">마크 ① = A끝~모서리 ${fmt(v.L1)} − <b>벤더 빼는 값(마크용)</b> ${fmt(ctx.tu)} = <b>${fmt(an.marks[0].pos)}mm</b><br>절단 길이 = ${fmt(v.L1)} + ${fmt(v.L2)} − <b>굽혀서 줄어드는 길이(절단용)</b> ${fmt(bd90)} = <b>${fmt(an.total)}mm</b></div>`;
+  }
   $('#qRuler').innerHTML = `<div class="card-h"><span>${fit ? '절단 참고 줄자' : '곧은 관 마킹 줄자'}</span><button type="button" class="gbtn-inline" data-act="openGuide">🪜 따라 꺾기</button></div>` +
-    rulerSVG(an) + marksHTML(an) + stickMarksHTML(an);
+    rulerSVG(an) + marksHTML(an) + (qNote ? qNote : '') + stickMarksHTML(an);
 }
 
 /* =========================================================
@@ -4109,9 +4187,19 @@ function planeSelectorHTML(b){
       ${['ceiling', 'wall', 'floor'].map(p => `<button class="${cur === p ? 'on' : ''}" data-act="setPlane" data-val="${p}">${PLANES[p]}</button>`).join('')}
     </div>`;
 }
+/* v3.2 ①: 90° 편집기 진행 방향 문구 — '설치 평면: 천장 · 우회전' 대신 실제 가는 방향 (예: 천장 → 아래로(벽) 90°) */
+const DIR_WORD = ['앞으로', '아래로(벽)', '뒤로', '위로'];
+function bendFlowText(b, dIn, dOut){
+  const inLbl = (dIn === 0 || dIn === 2) ? PLANES[blockPlane(b)] : DIR_WORD[dIn];
+  return `${inLbl} → ${DIR_WORD[dOut]} 90°`;
+}
+/* v3.2 §4-3: [삭제] 버튼은 제목 옆 대신 편집기 맨 아래에 (장갑 오터치 방지) */
+function edDeleteHTML(){
+  return `<div class="ed-foot"><button class="ed-del" type="button" data-act="delBlock">이 구간 삭제</button></div>`;
+}
 function editorHeadHTML(b, idx, title){
   const tr = transitionInto(state.route, idx - 1);
-  let h = `<div class="ed-head"><b>구간 ${idx} · ${title} ${planePillHTML(b.plane)}</b><button class="btn ghost sm" data-act="delBlock">삭제</button></div>`;
+  let h = `<div class="ed-head"><b>구간 ${idx} · ${title} ${planePillHTML(b.plane)}</b></div>`;
   h += planeSelectorHTML(b);
   /* v2.8: 벽·바닥 구간이면 띄움 값을 알려 준다 (3D 위치에 반영) */
   const pl = blockPlane(b);
@@ -4161,7 +4249,7 @@ function derivedTextFor(b){
   if (isS4 && !s4Flat) derived = `경사 마크 이동 ${fmt1(mv)}mm · 상단 ${fmt1(th.A + hw.W - 2 * th.T)}mm · 당김 ${fmt(g.shrink * 2)}mm · 현장 배수 ×${fmtMult(fieldMult(b.ang))} = ${fmt(g.D)}mm`;
   if (s4Flat) derived = '파이프가 보 밑을 그대로 통과(꺾임 불필요) — 꺾임 없는 일자 구간';
   if (state.mode === 'bend' && !s4Flat){
-    derived += isS4 ? ` · 굽힘 공제 4×${fmtBD(th.BD)}` : isS3 ? ` · 굽힘 공제 ${fmtBD(th.BD * 2 + th2.BD)}` : ` · 굽힘 공제 2×${fmtBD(th.BD)}`;
+    derived += isS4 ? ` · 굽혀서 줄어드는 길이 4×${fmtBD(th.BD)}` : isS3 ? ` · 굽혀서 줄어드는 길이 ${fmtBD(th.BD * 2 + th2.BD)}` : ` · 굽혀서 줄어드는 길이 2×${fmtBD(th.BD)}`;
   } else if (state.mode !== 'bend'){
     derived += ` · 엘보 ${isS4 ? 4 : isS3 ? 3 : 2}개 (참고용)`;
   }
@@ -4205,17 +4293,26 @@ function editorHTML(){
         <button data-act="stepField" data-field="len" data-delta="-10">−10</button>
         <button data-act="stepField" data-field="len" data-delta="10">+10</button>
         <button data-act="stepField" data-field="len" data-delta="100">+100</button>
-      </div>`;
+      </div>` + edDeleteHTML();
   }
   if (b.type === 'bend90'){
-    return editorHeadHTML(b, idx, '90° 굽힘') + `
-      <div class="label">꺾는 방향 (진행 방향 기준)</div>
+    const dIn = dirAfter(state.route.slice(0, Math.max(0, idx - 1)), state.startDir);
+    const dOut = dirAfter(state.route.slice(0, idx), state.startDir);
+    const flow = bendFlowText(b, dIn, dOut);
+    const trB = transitionInto(state.route, idx - 1);
+    let h = `<div class="ed-head"><b>구간 ${idx} · 90° 굽힘 ${planePillHTML(b.plane)}</b></div>`;
+    h += `<div class="bendflow">${esc(flow)}</div>`;
+    if (trB) h += quarterTurnHTML(trB.from, trB.to);
+    h += `<div class="label">꺾는 방향 — 지금 방향에서 어느 쪽으로 돌까요?</div>
       <div class="segs">
-        <button class="${b.turn === 'L' ? 'on' : ''}" data-act="setTurn" data-val="L">↺ 좌회전</button>
-        <button class="${b.turn === 'R' ? 'on' : ''}" data-act="setTurn" data-val="R">↻ 우회전</button>
+        <button class="${b.turn === 'L' ? 'on' : ''}" data-act="setTurn" data-val="L">↺ 왼쪽으로 → ${DIR_WORD[(dIn + 3) % 4]}</button>
+        <button class="${b.turn === 'R' ? 'on' : ''}" data-act="setTurn" data-val="R">↻ 오른쪽으로 → ${DIR_WORD[(dIn + 1) % 4]}</button>
       </div>
-      ${fitMode ? `<div class="stdnote" style="margin-top:8px">90° 엘보 — 기성품 엘보로 바로 맞출 수 있습니다.</div>` : ''}
-      <div class="derived">다음 구간은 [일자]나 방향 버튼(↑→↓←)으로 이어서 놓으세요.</div>`;
+      ${fitMode ? `<div class="stdnote" style="margin-top:8px">90° 엘보 — 기성품 엘보로 바로 맞출 수 있습니다.</div>` : ''}`;
+    h += planeSelectorHTML(b);
+    h += `<div class="derived">다음 구간은 방향 버튼(↑ 위로 · → 앞으로 · ↓ 아래로(벽) · ← 뒤로)으로 이어서 놓으세요 — 다른 방향을 누르면 90°가 자동으로 꺾이고, 같은 방향은 일자로 이어져요.</div>`;
+    h += edDeleteHTML();
+    return h;
   }
   const isOff = b.type === 'offset', isS3 = b.type === 'saddle3', isS4 = b.type === 'saddle4';
   const title = isOff ? '오프셋' : isS3 ? '3점 새들' : '4점 새들';
@@ -4264,6 +4361,7 @@ function editorHTML(){
         <button class="${b.side === 'R' ? 'on' : ''}" data-act="setSide" data-val="R">${sideLabel(dirHere, 'R')}</button>
       </div>`;
   h += `<div class="derived" id="edDerived">${derived}</div>`;
+  h += edDeleteHTML();
   return h;
 }
 
@@ -4324,12 +4422,12 @@ function summaryHTML(chain, an){
   const fit = state.mode === 'fit';
   let h = `<div class="card-h"><span>재료 · 요약</span><span class="cap">${fit ? '부속(엘보) 조립' : '현장 밴딩'} · ${SPECS[state.spec].label} · v${APP_VERSION}</span></div>`;
   if (fit) h += fitNoticeHTML();
-  h += `<div class="totalrow"><div><span class="cap">${fit ? '참고 합계 (엘보 공제 전)' : '총 필요 길이'}</span><div class="res-num">${fmt(an.total)}<span class="res-unit">mm</span></div></div></div>`;
+  h += `<div class="totalrow"><div><span class="cap">${fit ? '참고 합계 (엘보 치수 빼기 전)' : '총 필요 길이'}</span><div class="res-num">${fmt(an.total)}<span class="res-unit">mm</span></div></div></div>`;
   h += `<div class="sg">
       <div class="cell"><span>정척 ${fmt(state.stick)}mm</span><b>${mat.sticks}본</b></div>
       <div class="cell"><span>커플링</span><b>${mat.couplings}개</b></div>
       <div class="cell"><span>마지막 자투리</span><b>${fmt(mat.leftover)}mm</b></div>
-      <div class="cell"><span>${state.mode === 'bend' ? '굽힘 공제 합계' : '엘보'}</span><b>${state.mode === 'bend' ? '−' + fmt(an.bdSum) + 'mm' : an.bends.length + '개'}</b></div>
+      <div class="cell"><span>${state.mode === 'bend' ? '굽혀서 줄어드는 길이' : '엘보'}</span><b>${state.mode === 'bend' ? '−' + fmt(an.bdSum) + 'mm' : an.bends.length + '개'}</b></div>
     </div>`;
   h += `<div class="angbadge ${angSt}"><span>누적 굽힘 각도 ${fmt0(an.angleSum)}°</span><b>${angleLabel(angSt)}</b></div>`;
   h += `<div class="angnote ${angSt === 'r' ? 'r' : ''}">${angleLabelLong(angSt)} · 현장 시방서 기준 270° 기준 (현장 확인)${angSt === 'r' ? ' — 270° 초과(풀박스 검토)' : ''}</div>`;
@@ -4346,7 +4444,8 @@ function summaryHTML(chain, an){
       if (tr) h += quarterTurnHTML(tr.from, tr.to, ` · 구간 ${i}→${i + 1}`);
     });
   }
-  h += `<div class="cap" style="margin-top:6px">커플링은 정척 이음매 기준(박스 커넥터·부싱 제외) · 공제값 ${fmt0(ctx.tu)}mm ${isRefTU(state.spec) ? '(참고값)' : '(내 실측값)'} · 굽힘 반경 R ${fmt1(Math.max(ctx.tu - SPECS[state.spec].od / 2, 1))}mm</div>`;
+  h += `<div class="cap" style="margin-top:6px">커플링은 정척 이음매 기준(박스 커넥터·부싱 제외) · 벤더 빼는 값 ${fmt0(ctx.tu)}mm ${isRefTU(state.spec) ? '(참고값)' : '(내 실측값)'} · 굽힘 반경 R ${fmt1(Math.max(ctx.tu - SPECS[state.spec].od / 2, 1))}mm</div>`;
+  if (isRefTU(state.spec)) h += measureLinkHTML();
   h += issuesHTML(allIssues);
   h += spliceWarnHTML(an);
   h += `<details class="closure" id="closureBox"${state.closureOpen ? ' open' : ''}>
@@ -4409,6 +4508,12 @@ function renderDiagram(chain, an, ctx){
   }
 }
 
+/* v3.2 §4-1: 빈 화면(관 0개)에서는 [🪜 따라 꺾기 시작]을 흐리게·비활성 */
+function syncActionbarState(){
+  const empty = !state.route.length;
+  const gs = $('#guideStart');
+  if (gs){ gs.disabled = empty; gs.setAttribute('aria-disabled', empty ? 'true' : 'false'); }
+}
 function renderRoute(){
   const ctx = ctxNow();
   const plan = computeBeamPlan();
@@ -4422,6 +4527,7 @@ function renderRoute(){
   $('#rulerTitle').textContent = state.mode === 'bend' ? '곧은 관 마킹 줄자' : '절단 줄자';
   refreshBeamCard();
   syncModeUI();
+  syncActionbarState();
   refreshMorePanel();
   syncAddEndUI();
   updateCard($('#obstacleCard'), obstacleCardHTML(plan));
@@ -4452,7 +4558,7 @@ function renderRoute(){
    ========================================================= */
 function renderSheet(){
   const spId = state.spec, sp = SPECS[spId], tu = getTU(spId), ref = sp.tuRef, isRef = isRefTU(spId);
-  let h = `<p class="sheet-note">KS C 8401 강제 전선관 — 외경은 표준값, 기본 공제값은 <b>일반 참고값</b>입니다. 내 벤더로 90° 1회 실측한 값으로 덮어쓰세요.</p>`;
+  let h = `<p class="sheet-note">KS C 8401 강제 전선관 — 외경은 표준값, 기본 벤더 빼는 값은 <b>일반 참고값</b>입니다. 내 벤더로 90° 1회 실측한 값으로 덮어쓰세요.</p>`;
   SPEC_GROUPS.forEach(g => {
     h += `<div class="sg-title">${g.name}<span>${g.sub}</span></div><div class="specgrid">`;
     g.items.forEach(id => {
@@ -4464,9 +4570,9 @@ function renderSheet(){
   });
   h += `<div class="cap">더 큰 관 규격(G42 · G54 · C51 이상)은 추후 업데이트 예정입니다.</div>`;
   h += `<div class="box">
-      <div class="box-t">내 벤더 공제값 (90° 테이크업) — ${sp.label}</div>
+      <div class="box-t">벤더 빼는 값 (마크용 · 90° 테이크업) — ${sp.label}</div>
       <div class="tu-row">
-        <input id="tuInput" class="num" type="text" inputmode="numeric" pattern="[0-9]*" autocomplete="off" value="${Math.round(tu)}" aria-label="내 벤더 공제값 mm">
+        <input id="tuInput" class="num" type="text" inputmode="numeric" pattern="[0-9]*" autocomplete="off" value="${Math.round(tu)}" aria-label="벤더 빼는 값 mm">
         <span class="unit">mm</span>
         <button class="btn sm" data-act="saveTU">저장</button>
       </div>
@@ -4505,7 +4611,7 @@ function renderSheet(){
     </div>
     <div class="box">
       <div class="box-t">설정 백업 · 복원</div>
-      <div class="cap">내 벤더 공제값(규격별)·정척을 텍스트로 복사해 두면 브라우저 저장값이 지워져도 되살릴 수 있어요.</div>
+      <div class="cap">벤더 빼는 값(규격별)·정척을 텍스트로 복사해 두면 브라우저 저장값이 지워져도 되살릴 수 있어요.</div>
       <div class="btnrow">
         <button class="btn ghost sm" data-act="backupCopy">설정 복사(백업)</button>
         <button class="btn ghost sm" data-act="restoreOpen">설정 붙여넣기(복원)</button>
@@ -4514,12 +4620,12 @@ function renderSheet(){
       <button id="restoreExec" class="btn sm" data-act="restoreExec" hidden>복원 실행</button>
     </div>
     <div class="help">
-      <b>공제값(TU)이란?</b> 90°로 굽힐 때 관 끝에서 굽힘 시작 마크(화살표)까지의 거리입니다.<br>
-      스텁 높이 H → <b>마크 위치 = H − 공제값</b>. 굽힘 반경 R = 공제값 − 외경/2.<br>
-      90° 굽힘은 공제값 그대로, 오프셋·새들(90° 외 각도)은 <b>중심선 R 기준</b> T = R·tan(θ/2), 호 A = R·θ.<br>
+      <b>벤더 빼는 값(TU · 마크용)이란?</b> 90°로 굽힐 때 관 끝에서 굽힘 시작 마크(화살표)까지의 거리입니다. 절단 길이에서 빼는 <b>굽혀서 줄어드는 길이</b>와는 다른 값입니다.<br>
+      스텁 높이 H → <b>마크 위치 = H − 벤더 빼는 값</b>. 굽힘 반경 R = 벤더 빼는 값 − 외경/2.<br>
+      90° 굽힘은 벤더 빼는 값 그대로, 오프셋·새들(90° 외 각도)은 <b>중심선 R 기준</b> T = R·tan(θ/2), 호 A = R·θ.<br>
       현장 배수(1 ÷ sin θ)는 참고값으로 함께 표시합니다. 마크는 <b>벤더 화살표 ▲(앞쪽 기준선)</b>에 맞춥니다.<br>
       제조사마다 화살표 ▲ · 노치 · 기호 모양이 조금씩 다르니, <b>내 벤더의 화살표 위치</b>를 기준으로 맞추세요.<br>
-      부속(엘보) 모드는 엘보 치수 공제 준비 중이라 개수 집계·참고용입니다.
+      부속(엘보) 모드는 엘보 치수 빼기 준비 중이라 개수 집계·참고용입니다.
     </div>
     <div class="verline">전선관 배관 계산기 v${APP_VERSION} · 오프라인 · 카메라 없음 · 외부 전송 없음</div>`;
   const sb = $('#sheetBody');
@@ -4540,10 +4646,10 @@ function parseDigits(str){ const d = String(str == null ? '' : str).replace(/[^0
 function saveTUFromInput(){
   const el = $('#tuInput'); if (!el) return;
   const v = parseDigits(el.value);
-  if (!(v >= 5 && v <= 2000)){ toast('공제값은 5~2000mm 사이로 입력하세요'); return; }
+  if (!(v >= 5 && v <= 2000)){ toast('벤더 빼는 값은 5~2000mm 사이로 입력하세요'); return; }
   store.set(K.tu(state.spec), String(v));
   renderSheet(); refreshBehind();
-  toast(`${SPECS[state.spec].label} 내 벤더 공제값 ${fmt0(v)}mm 저장`);
+  toast(`${SPECS[state.spec].label} 벤더 빼는 값 ${fmt0(v)}mm 저장`);
 }
 function saveStickFromInput(){
   const el = $('#stickInput'); if (!el) return;
@@ -4635,7 +4741,7 @@ function makeReportCanvas(){
   g.textAlign = 'left';
   y += 46;
   g.fillStyle = '#565D67'; g.font = font(23, 600);
-  y = wrapCanvasText(g, `${state.mode === 'bend' ? '현장 밴딩' : '부속(엘보) 조립'} · ${sp.label} (외경 ${sp.od.toFixed(1)}mm) · ${isRefTU(state.spec) ? '참고값' : '내 실측값'} 공제값 ${fmt0(ctx.tu)}mm · 정척 ${fmt(state.stick)}mm · 이음매 여유 ±${fmt(state.spliceMargin)}mm`, M, y, W - 2*M, 32);
+  y = wrapCanvasText(g, `${state.mode === 'bend' ? '현장 밴딩' : '부속(엘보) 조립'} · ${sp.label} (외경 ${sp.od.toFixed(1)}mm) · ${isRefTU(state.spec) ? '참고값' : '내 실측값'} 벤더 빼는 값 ${fmt0(ctx.tu)}mm · 정척 ${fmt(state.stick)}mm · 이음매 여유 ±${fmt(state.spliceMargin)}mm`, M, y, W - 2*M, 32);
   y += 10;
   g.fillStyle = '#111214'; g.font = font(24, 700);
   y = wrapCanvasText(g, planP.derivedBlocks.map(b => blockDesc(b) + ' [' + PLANES[blockPlane(b)] + ']').join('  →  ') || '(구간 없음)', M, y, W - 2*M, 34);
@@ -4667,7 +4773,7 @@ function makeReportCanvas(){
   if (state.mode === 'fit'){
     y += 40;
     g.fillStyle = '#8A4A05'; g.font = font(24, 800);
-    y = wrapCanvasText(g, '엘보 치수 공제 준비 중 — 참고용 합계입니다. 제조사별 엘보·노멀밴드 길이만큼 직접 빼고 절단하세요.', M, y - 8, W - 2*M, 32);
+    y = wrapCanvasText(g, '엘보 치수 빼기 준비 중 — 참고용 합계입니다. 제조사별 엘보·노멀밴드 길이만큼 직접 빼고 절단하세요.', M, y - 8, W - 2*M, 32);
   }
   /* v2.4: 메모 강조 — 배관 도면 바로 위에 포인트 색 배지 + 큰 글씨 (메모가 있을 때만) */
   const memo = String(state.memo || '').trim();
@@ -5017,7 +5123,7 @@ function makeReportCanvas(){
   const angColor = angSt === 'r' ? '#A31D13' : angSt === 'a' ? '#8A4A05' : '#146435';
   g.fillStyle = '#EEF1F4'; roundRectPath(g, M, y, W - 2*M, 132, 18); g.fill();
   g.fillStyle = '#565D67'; g.font = font(23, 700); g.textAlign = 'left';
-  g.fillText(state.mode === 'fit' ? '참고 합계 (엘보 공제 전)' : '총 필요 길이', M + 24, y + 42);
+  g.fillText(state.mode === 'fit' ? '참고 합계 (엘보 치수 빼기 전)' : '총 필요 길이', M + 24, y + 42);
   g.fillStyle = '#111214'; g.font = font(64, 800);
   const totalStr = fmt(an.total);
   g.fillText(totalStr, M + 24, y + 108);
@@ -5025,7 +5131,7 @@ function makeReportCanvas(){
   g.font = font(30, 700); g.fillStyle = '#565D67';
   g.fillText('mm', M + 24 + wTotal + 10, y + 108);
   g.textAlign = 'right'; g.font = font(24, 700);
-  g.fillText(state.mode === 'bend' ? `굽힘 공제 합계 −${fmt(an.bdSum)}mm` : `엘보 ${an.bends.length}개 · 공제 없음`, W - M - 24, y + 108);
+  g.fillText(state.mode === 'bend' ? `굽혀서 줄어드는 길이 −${fmt(an.bdSum)}mm` : `엘보 ${an.bends.length}개 · 빼는 값 없음`, W - M - 24, y + 108);
   g.textAlign = 'left';
   y += 132 + 14;
   const gap = 14, cw = (W - 2*M - gap * 3) / 4, ch = 120;
@@ -5046,7 +5152,7 @@ function makeReportCanvas(){
   });
   y += ch + 12;
   g.fillStyle = '#565D67'; g.font = font(21, 600);
-  y = wrapCanvasText(g, `현장 시방서 기준 270° 기준 (현장 확인)${angSt === 'r' ? ' — 270° 초과(풀박스 검토)' : ''} · 공제값 ${fmt0(ctx.tu)}mm ${isRefTU(state.spec) ? '(참고값)' : '(내 실측값)'} · 굽힘 반경 R ${fmt1(Math.max(ctx.tu - sp.od / 2, 1))}mm`, M, y + 20, W - 2*M, 30);
+  y = wrapCanvasText(g, `현장 시방서 기준 270° 기준 (현장 확인)${angSt === 'r' ? ' — 270° 초과(풀박스 검토)' : ''} · 벤더 빼는 값 ${fmt0(ctx.tu)}mm ${isRefTU(state.spec) ? '(참고값)' : '(내 실측값)'} · 굽힘 반경 R ${fmt1(Math.max(ctx.tu - sp.od / 2, 1))}mm`, M, y + 20, W - 2*M, 30);
   y += 26;
 
   // issues
@@ -5202,11 +5308,11 @@ function appendBlock(type){
 function appendBlockCore(type){
   const r = state.route, last = lastBlock();
   if (type === 'straight'){
-    if (last && last.type === 'straight'){ state.selected = last.id; renderRoute(); return; }
+    if (last && last.type === 'straight'){ state.selected = last.id; renderRoute(); focusEditorLen(); return; }
     pushUndo();
     const b = addStraightRaw(1000);
     state.selected = b.id; state.editUndoPushed = false;
-    commitRoute();
+    commitRoute(); focusEditorLen();
     return;
   }
   if (type === 'bend90' && last && last.type === 'bend90'){ toast('이미 90° 굽힘이 있어요 — 다음 구간을 먼저 놓으세요'); return; }
@@ -5227,13 +5333,22 @@ function tapDir(D){
   if (addEndIsA()){ appendAtAddEnd(function(){ tapDirCore(D); }); return; }
   tapDirCore(D);
 }
+/* v3.2 ①: 구간을 새로 놓으면 바로 길이칸에 커서(숫자 키패드) — 화면이 튀지 않게 preventScroll */
+function focusEditorLen(){
+  try {
+    const el = $('#ed-len');
+    if (!el) return;
+    try { el.focus({preventScroll:true}); } catch(e){ el.focus(); }
+    if (el.select) el.select();
+  } catch(e){}
+}
 function tapDirCore(D){
   const r = state.route;
   if (!r.length){
     pushUndo(); state.startDir = D;
     const b = {id:newId(), type:'straight', len:1000, plane:'ceiling'};
     r.push(b); state.selected = b.id; state.editUndoPushed = false;
-    commitRoute(); return;
+    commitRoute(); focusEditorLen(); return;
   }
   const last = r[r.length - 1];
   const dOut = curDir();
@@ -5243,17 +5358,17 @@ function tapDirCore(D){
       pushUndo(); r.pop(); state.selected = null; commitRoute(); toast('대기 중인 90° 굽힘을 취소했어요'); return;
     }
     if (D === dOut){
-      pushUndo(); const b = addStraightRaw(1000); state.selected = b.id; state.editUndoPushed = false; commitRoute(); return;
+      pushUndo(); const b = addStraightRaw(1000); state.selected = b.id; state.editUndoPushed = false; commitRoute(); focusEditorLen(); return;
     }
     const rel = (D - dIn + 4) % 4;
     if (rel === 1 || rel === 3){
       pushUndo(); last.turn = (last.turn === 'R' ? 'L' : 'R');
-      const b = addStraightRaw(1000); state.selected = b.id; state.editUndoPushed = false; commitRoute(); return;
+      const b = addStraightRaw(1000); state.selected = b.id; state.editUndoPushed = false; commitRoute(); focusEditorLen(); return;
     }
     toast('180° 반대 방향은 90° 두 번으로 꺾어 주세요'); return;
   }
   if (D === dOut){
-    pushUndo(); const b = addStraightRaw(1000); state.selected = b.id; state.editUndoPushed = false; commitRoute(); return;
+    pushUndo(); const b = addStraightRaw(1000); state.selected = b.id; state.editUndoPushed = false; commitRoute(); focusEditorLen(); return;
   }
   const diff = (D - dOut + 4) % 4;
   if (diff === 1 || diff === 3){
@@ -5262,7 +5377,7 @@ function tapDirCore(D){
     if (tailNeedsSeparator(r)){ addStraightRaw(500); toast('겹침 방지용 일자 500mm를 사이에 넣었어요'); }
     r.push({id:newId(), type:'bend90', turn: diff === 1 ? 'R' : 'L', plane:'ceiling'});
     const b = addStraightRaw(1000); state.selected = b.id; state.editUndoPushed = false;
-    commitRoute(); return;
+    commitRoute(); focusEditorLen(); return;
   }
   toast('180° 반대 방향은 90° 두 번으로 꺾어 주세요');
 }
@@ -5859,9 +5974,9 @@ function restoreExec(){
     store.set(K.roomGap, JSON.stringify(state.roomGap));
     gapOk = true;
   }
-  if (!n && !stickOk && !marginOk && !beamsOk && !gapOk){ toast('복원할 공제값·정척·이음매 여유·보·띄움이 없어요'); return; }
+  if (!n && !stickOk && !marginOk && !beamsOk && !gapOk){ toast('복원할 벤더 빼는 값·정척·이음매 여유·보·띄움이 없어요'); return; }
   renderSheet(); refreshBehind();
-  toast('설정을 복원했어요 (공제값 ' + n + '개' + (stickOk ? ' · 정척' : '') + (marginOk ? ' · 이음매 여유' : '') + (beamsOk ? ' · 천장 보 ' + beamsOk + '개' : '') + (gapOk ? ' · 벽·바닥 띄움' : '') + ')');
+  toast('설정을 복원했어요 (벤더 빼는 값 ' + n + '개' + (stickOk ? ' · 정척' : '') + (marginOk ? ' · 이음매 여유' : '') + (beamsOk ? ' · 천장 보 ' + beamsOk + '개' : '') + (gapOk ? ' · 벽·바닥 띄움' : '') + ')');
 }
 
 /* =========================================================
@@ -6085,7 +6200,7 @@ function guideRotHTML(st){
     return `<div class="grot quarter">${guideRotIconSVG('quarter', ccw)}<div class="grot-t"><b>${ccw ? '↺ 왼쪽(반시계방향)' : '↻ 오른쪽(시계방향)'} ¼바퀴(90°)</b><span>관 돌리기 — ${esc(guidePlaneShort(st.quarterFrom))} → ${esc(guidePlaneShort(st.plane))} 평면</span></div></div>`;
   }
   if (k === 'half'){
-    return `<div class="grot half">${guideRotIconSVG('half')}<div class="grot-t"><b>⟲ 관 반바퀴(180°) 돌리기</b><span>앞 굽힘 반대쪽 — 관을 뒤집어 끼우세요</span></div></div>`;
+    return `<div class="grot half">${guideRotIconSVG('half')}<div class="grot-t"><b>⟲ 관 반바퀴(180°) 돌리기</b><span>앞 굽힘 반대쪽 — 관만 뒤집고, 벤더는 늘 같은 방향으로 당기기</span></div></div>`;
   }
   /* v3.1: 새 정척 관의 첫 굽힘 — 앞 관과 비교하지 않고 리셋 */
   if (st.newStick && st.dirRel === 'first' && (st.stickIdx || 1) > 1){
@@ -6197,14 +6312,18 @@ function guideBendUp(st){
 /* 단계별 SVG 도식 — 위: 전체 배관 미니맵(지금 꺾는 곳 빨간 점) · 아래: 꺾기 전(항상 수평인 회색 관 + 빨간 선 + 빨간 선 바로 밑 ▲)
    → 꺾은 후(주황 점선 화살표 — 각도·위/아래로만 바뀜) · '꺾은 후' 글자는 겹치지 않는 자리로 자동 오프셋 (v3.1) */
 function guideStepSVG(st, G){
-  const W = 340, H = 236;
+  /* v3.2 ③: 폰(<640px)은 컴팩트 도식 — 미니맵·도식 높이를 줄여 3줄이 375×812 한 화면에 (스크롤 0) */
+  const CMP = (typeof window !== 'undefined' && typeof window.innerWidth === 'number' && window.innerWidth < 640);
+  const W = 340, H = CMP ? 208 : 236;
+  const PIPE_Y = CMP ? 126 : 152;
+  const MMB = CMP ? 44 : 56;           // 미니맵이 차지하는 위쪽 높이 (라벨 금지 경계)
   const pts = (G.chain && G.chain.pts) || [];
   let s = `<svg viewBox="0 0 ${W} ${H}" class="gsvg" role="img" aria-label="따라 꺾기 도식 ${st.i}단계">`;
   /* ---- 전체 배관 미니맵 ---- */
   if (pts.length >= 2){
     let x0 = 1e9, x1 = -1e9, y0 = 1e9, y1 = -1e9;
     pts.forEach(p => { x0 = Math.min(x0, p.x); x1 = Math.max(x1, p.x); y0 = Math.min(y0, p.y); y1 = Math.max(y1, p.y); });
-    const bw = W - 44, bh = 36, ox0 = 12, oy0 = 8;
+    const bw = W - 44, bh = CMP ? 24 : 36, ox0 = 12, oy0 = 8;
     const sc = Math.min(bw / Math.max(x1 - x0, 1), bh / Math.max(y1 - y0, 1));
     const mx = ox0 + (bw - (x1 - x0) * sc) / 2 - x0 * sc;
     const my = oy0 + (bh - (y1 - y0) * sc) / 2 - y0 * sc;
@@ -6219,7 +6338,7 @@ function guideStepSVG(st, G){
     s += `<text x="${W - 12}" y="${bh + 11}" text-anchor="end" font-size="11" font-weight="700" fill="#6B7280">전체 중 지금 위치 ●</text>`;
   }
   /* ---- 꺾기 전(항상 수평 0°) → 꺾은 후(주황 점선 + 화살표) ---- */
-  const PIPE_Y = 152, CX = 170;
+  const CX = 170;
   const C = {x: CX, y: PIPE_Y};
   const up = guideBendUp(st);
   const sgn = up ? -1 : 1;                                   // 화면 y: 위 = −
@@ -6230,7 +6349,7 @@ function guideStepSVG(st, G){
   const tip = {x: C.x + dv.x * L2, y: C.y + dv.y * L2};
   const dMark = clamp(18 + (Number(st.T) || 0) * 0.30, 22, 46);
   const Pm = {x: C.x - dMark, y: PIPE_Y};
-  const hw = 19;
+  const hw = CMP ? 17 : 19;
   /* 꺾기 전 직진 방향(연한 점선) — 수평 기준선 */
   s += `<line data-k="straightRef" x1="${C.x}" y1="${PIPE_Y}" x2="${(C.x + 34).toFixed(1)}" y2="${PIPE_Y}" stroke="#B8C0C9" stroke-width="6" stroke-linecap="round" stroke-dasharray="2 9"/>`;
   /* 꺾기 전 관 — 어느 단계든 항상 수평 */
@@ -6249,7 +6368,7 @@ function guideStepSVG(st, G){
   /* 빨간 선 — 수평 관 위에 수직으로 (관 끝에서 dMark mm 앞) */
   s += `<line data-k="redMark" x1="${Pm.x.toFixed(1)}" y1="${(Pm.y - hw).toFixed(1)}" x2="${Pm.x.toFixed(1)}" y2="${(Pm.y + hw).toFixed(1)}" stroke="#C9281C" stroke-width="5.5" stroke-linecap="round"/>`;
   /* ▲ 벤더 화살표 — 빨간 선 바로 밑에 딱 붙여 항상 같은 자리 */
-  const arrY = Pm.y + hw + 3 + 17;
+  const arrY = Pm.y + hw + 3 + (CMP ? 16 : 17);
   s += `<text data-k="benderArrow" x="${Pm.x.toFixed(1)}" y="${arrY.toFixed(1)}" text-anchor="middle" font-size="23" font-weight="800" fill="#E2570C">▲</text>`;
   /* '꺾기 전' — 수평 관 왼쪽 위 (항상 같은 자리) */
   const fs1 = 13, txtBefore = '꺾기 전';
@@ -6258,7 +6377,7 @@ function guideStepSVG(st, G){
   const fs2 = 13, afterTxt = `꺾은 후 ${up ? '↑' : '↓'} ${guideAngTxt(st.ang)}°`;
   const tw2 = guideTextW(afterTxt, fs2), tw1 = guideTextW(txtBefore, fs1);
   const obsRects = [
-    {x0: 0, y0: 0, x1: W, y1: 56},                                    // 미니맵 자리
+    {x0: 0, y0: 0, x1: W, y1: MMB},                                   // 미니맵 자리
     {x0: 30, y0: PIPE_Y - 7, x1: C.x + 6, y1: PIPE_Y + 7},            // 꺾기 전 관
     {x0: C.x - 2, y0: PIPE_Y - 5, x1: C.x + 36, y1: PIPE_Y + 5},      // 직진 기준 점선
     {x0: Pm.x - 4, y0: Pm.y - hw - 3, x1: Pm.x + 4, y1: Pm.y + hw + 3},   // 빨간 선
@@ -6280,7 +6399,7 @@ function guideStepSVG(st, G){
     let pen = ci * 0.5;
     if (r.x0 < 6) pen += (6 - r.x0) * 4;
     if (r.x1 > W - 6) pen += (r.x1 - (W - 6)) * 4;
-    if (r.y0 < 58) pen += (58 - r.y0) * 4;
+    if (r.y0 < MMB + 2) pen += (MMB + 2 - r.y0) * 4;
     if (r.y1 > H - 4) pen += (r.y1 - (H - 4)) * 4;
     obsRects.forEach(o => { if (guideRectHit(r, o, 2)) pen += 1000; });
     if (guideSegHitRect(C, tip, r, 7, 20)) pen += 1000;          // 주황 점선
