@@ -109,9 +109,9 @@ svg{display:block}
 .dl .row b{font-weight:700;text-align:right;flex:0 0 auto;white-space:nowrap}
 .totalrow{display:flex;align-items:flex-end;justify-content:space-between;gap:10px}
 .totalrow .cap{display:block;margin-bottom:2px}
-svg .lbl{font-size:calc(16px*var(--fz));font-weight:700;fill:#111214;paint-order:stroke;stroke:#fff;stroke-width:3.5px;stroke-linejoin:round}
-svg .lbl.big{font-size:calc(17px*var(--fz));font-weight:800}
-svg .lbl.end{font-size:calc(15px*var(--fz));font-weight:800;stroke-width:3px}
+svg .lbl{font-size:calc(19px*var(--fz));font-weight:700;fill:#111214;paint-order:stroke;stroke:#fff;stroke-width:3.5px;stroke-linejoin:round}
+svg .lbl.big{font-size:calc(19px*var(--fz));font-weight:800}
+svg .lbl.end{font-size:calc(19px*var(--fz));font-weight:800;stroke-width:3px}
 
 /* ---------- home ---------- */
 #screen-home{display:flex;flex-direction:column;gap:10px;padding:12px var(--side) calc(10px + env(safe-area-inset-bottom));min-height:calc(100dvh - var(--hdr, 102px));width:100%;max-width:min(100%, 1400px);margin:0 auto}
@@ -319,13 +319,13 @@ html.bigfont{--fz:1.18}
 .btnrow .btn{flex:1 1 140px}
 .verline{text-align:center;color:var(--quiet);font-size:calc(14px*var(--fz));font-weight:600;padding:4px 0 2px}
 .mk em{font-style:normal;color:var(--quiet);font-weight:700;font-size:calc(14px*var(--fz))}
-svg .rtxt{font-size:calc(16px*var(--fz));font-weight:800}
+svg .rtxt{font-size:calc(19px*var(--fz));font-weight:800}
 svg .rtxt.end{font-size:calc(15px*var(--fz))}
 svg .rtxt.note{font-size:calc(15px*var(--fz));font-weight:700;fill:#565D67}
 svg .rtxt.ref{font-size:calc(14px*var(--fz));font-weight:700;fill:#565D67}
 svg .rtxt.splice{font-size:calc(14px*var(--fz));font-weight:700;fill:#7A818B}
 svg .rtxt.splice.bad{fill:#8A4A05}
-svg .obslbl{font-size:calc(14px*var(--fz));font-weight:700;fill:#7A818B;paint-order:stroke;stroke:#fff;stroke-width:3px;stroke-linejoin:round}
+svg .obslbl{font-size:calc(16px*var(--fz));font-weight:700;fill:#7A818B;paint-order:stroke;stroke:#fff;stroke-width:3px;stroke-linejoin:round}
 svg .rtxt.blue{fill:#2563EB;font-weight:800}
 /* ---------- v2.2: 천장 · 보 설정 카드 ---------- */
 .beam-grid{display:grid;grid-template-columns:1fr 1fr;gap:8px;align-items:end}
@@ -579,6 +579,72 @@ svg .zlbl.hot{animation:dimflash .5s ease-in-out 4}
   .gfoot{padding:10px 16px 12px}
   .gdia{margin-top:2px}
 }
+
+/* ---------- v3.0: 하크 UX Top 3 ---------- */
+/* Top2-1: 모양 버튼 = 주 버튼(진한 카드) · 방향 버튼 = 흰 바탕 + 진한 테두리(보조) */
+.blkrow .blk{height:64px;border-radius:12px;background:var(--key);color:#fff;font-size:calc(15px*var(--fz));font-weight:800;gap:2px;box-shadow:inset 0 0 0 1.5px var(--key)}
+.blkrow .blk svg{width:26px;height:26px}
+.blkrow .blk:active{background:#33373D}
+.blkrow .blk.ref{position:relative;background:var(--fill);color:var(--text);box-shadow:inset 0 0 0 1.5px var(--line)}
+.blkrow .blk.ref::after{content:'참고';position:absolute;top:3px;right:3px;font-size:12px;font-weight:800;color:var(--amber-t);background:var(--amber-bg);border-radius:999px;padding:0 5px;line-height:1.5}
+.blkref{display:block;margin-top:4px;font-size:calc(15px*var(--fz));font-weight:800;color:var(--amber-t);line-height:1.35}
+.dirhead{margin-top:3px;font-size:calc(14px*var(--fz));font-weight:800;color:var(--quiet);letter-spacing:-.01em}
+.dirs .dir{height:50px;border-radius:12px;background:#fff;color:var(--key);box-shadow:inset 0 0 0 2px var(--key);font-size:calc(21px*var(--fz))}
+.dirs .dir:active{background:var(--fill)}
+/* Top2-4: 모드 배지 · Top3-1: ⋯ 더 보기 */
+.p2head{flex-wrap:wrap;row-gap:4px}
+.p2head .modebadge{display:inline-flex;align-items:center;padding:3px 10px;border-radius:999px;font-size:calc(14px*var(--fz));font-weight:800;white-space:nowrap;letter-spacing:-.01em}
+.modebadge.bend{background:#E7EEFC;color:#123A8C}
+.modebadge.fit{background:var(--amber-bg);color:var(--amber-t)}
+.p2head .morebtn{margin-left:auto;height:40px;padding:0 12px;border-radius:999px;background:var(--fill);font-size:calc(14px*var(--fz));font-weight:800;white-space:nowrap;display:inline-flex;align-items:center;gap:4px;flex:none}
+.p2head .morebtn.on{background:var(--key);color:#fff}
+.addline{display:flex;align-items:center;justify-content:space-between;gap:8px;min-width:0;min-height:22px}
+.addcur{font-size:calc(15px*var(--fz));font-weight:800;color:var(--quiet);white-space:nowrap}
+.morechip{display:inline-flex;align-items:center;padding:3px 10px;border-radius:999px;background:var(--amber-bg);color:var(--amber-t);font-size:calc(14px*var(--fz));font-weight:800;white-space:nowrap}
+.morepanel{padding:10px;border-radius:12px;background:#F7F8FA;box-shadow:inset 0 0 0 1px var(--line);display:flex;flex-direction:column;gap:8px}
+.morepanel .more-t{font-size:calc(14px*var(--fz));font-weight:800;color:var(--quiet)}
+.morepanel .v3gap{display:flex;align-items:center;gap:6px;font-size:calc(15px*var(--fz));font-weight:800;color:var(--text);flex-wrap:wrap}
+.morepanel .v3gap .num{width:96px;height:44px;font-size:calc(18px*var(--fz));padding:0 8px;background:#fff}
+.morepanel .rgbox{margin-top:0;border-top:0;padding-top:0}
+/* Top2-3: 따라 꺾기 시작 — 항상 눈에 띄는 주황 큰 버튼 · 폰은 하단 고정 바 */
+.guide-start{width:100%;height:56px;border-radius:14px;background:var(--accent);color:#fff;font-size:calc(19px*var(--fz));font-weight:800;display:flex;align-items:center;justify-content:center;gap:6px;white-space:nowrap;flex:none}
+.guide-start:active{background:#C54A08}
+@media (max-width:899px){
+  .guide-start{position:fixed;left:0;right:0;bottom:0;z-index:35;height:calc(58px + env(safe-area-inset-bottom));border-radius:0;padding-bottom:env(safe-area-inset-bottom);box-shadow:0 -4px 14px rgba(0,0,0,.14)}
+  #screen-route .route-layout{padding-bottom:calc(86px + env(safe-area-inset-bottom))}
+}
+/* Top2-2: 오른쪽 빈칸 1줄 진행 가이드 */
+.ed-empty .ed-guide{margin-top:6px;font-size:calc(16px*var(--fz));font-weight:800;color:var(--text);line-height:1.35;letter-spacing:-.03em;white-space:nowrap}
+@media (max-width:400px){ .ed-empty .ed-guide{font-size:calc(15px*var(--fz));letter-spacing:-.06em} }
+@media (max-width:340px){ .ed-empty .ed-guide{white-space:normal;line-height:1.3} }
+/* Top3-2: 천장·보 설정 단일 기준 문구(칩 없음) */
+.beamsum-s{font-size:calc(15px*var(--fz));color:var(--text);font-weight:700;line-height:1.35}
+/* Top3-3: 회색 설명문 대신 검정 1줄 */
+.hint{font-size:calc(15px*var(--fz));color:var(--text);font-weight:700;line-height:1.4}
+/* Top3-4: 2D 배관 모양 카드 폭 가득 크게 */
+#routeDiagram svg{width:100%;max-height:none;margin:0 auto}
+@media (min-width:900px){ #routeDiagram svg{max-height:none} }
+/* Top3-5: 선택 확대 비활성(구간 선택 시 확대)도 또렷하게 */
+.dtoggle button.dim{opacity:1;background:#fff;color:var(--key);box-shadow:inset 0 0 0 1.5px var(--line)}
+/* Top1: 따라 꺾기 — 관 돌리기 큰 배지 + 그림 · 90° 갈고리 그림 */
+.grot{display:flex;align-items:center;gap:10px;border-radius:12px;padding:8px 12px;line-height:1.25}
+.grot.same{background:var(--fill);color:var(--text)}
+.grot.quarter{background:var(--amber-bg);border:2px solid #E3B566;color:var(--amber-t)}
+.grot.half{background:#FFF1E2;border:2.5px solid var(--accent);color:#B93F06}
+.grot .groti{width:58px;height:44px;flex:none}
+.grot-t{min-width:0}
+.grot-t b{display:block;font-size:calc(20px*var(--fz));font-weight:800;letter-spacing:-.02em}
+.grot.half .grot-t b{font-size:calc(22px*var(--fz))}
+.grot-t span{display:block;font-size:calc(15px*var(--fz));font-weight:800;margin-top:1px}
+.ghook{display:flex;flex-direction:column;gap:4px;background:#FFF1E2;border-radius:12px;padding:8px 10px}
+.ghook svg{width:100%;height:auto;display:block}
+.ghook b{display:block;font-size:calc(18px*var(--fz));font-weight:800;color:#B93F06;line-height:1.3}
+.ghook span{display:block;font-size:calc(15px*var(--fz));font-weight:700;color:var(--text);line-height:1.35}
+@media (min-width:768px){
+  .gbody{grid-template-areas:"who who" "rot rot" "dia rows" "dia hook" "dia tip"}
+  .grot{grid-area:rot}
+  .ghook{grid-area:hook}
+}
 </style>
 <link rel="manifest" href="./manifest.json">
 <link rel="icon" href="./icon.svg" type="image/svg+xml">
@@ -596,10 +662,6 @@ svg .zlbl.hot{animation:dimflash .5s ease-in-out 4}
       <svg viewBox="0 0 24 24" width="23" height="23" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"/></svg>
     </button>
     <h1 id="screenTitle" class="tb-title">전선관 배관 계산기</h1>
-    <span class="badge">
-      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l7 3v5c0 4.6-3 8.2-7 10-4-1.8-7-5.4-7-10V6z"/><path d="M9 12l2 2 4-4"/></svg>
-      오프라인 · 카메라 없음
-    </span>
   </div>
   <div class="tb-right">
     <div class="modeswitch" role="tablist" aria-label="계산 모드">
@@ -674,7 +736,6 @@ svg .zlbl.hot{animation:dimflash .5s ease-in-out 4}
             </div>
           </div>
           <div class="ctools" id="ctools">
-            <button class="chip guide" id="btnGuide" data-act="openGuide">🪜 따라 꺾기</button>
             <button class="chip" id="btnOutline" data-act="toggleOutline">건물 윤곽 점 찍기</button>
             <button class="chip" data-act="undoOutline">점 취소</button>
             <button class="chip" data-act="clearOutline">윤곽 지우기</button>
@@ -692,19 +753,14 @@ svg .zlbl.hot{animation:dimflash .5s ease-in-out 4}
               <button class="chip" data-act="v3preset" data-val="top">위</button>
               <button class="chip on" data-act="v3preset" data-val="iso">비스듬히</button>
             </div>
-            <label class="v3gap">벽(뒤)에서 거리 <input id="v3-wallGap" class="num" type="text" inputmode="numeric" pattern="[0-9]*" autocomplete="off" value="500" aria-label="뒤 벽에서 거리 mm"> mm</label>
           </div>
           <div class="v3note" id="v3note" hidden></div>
           <div class="hint" id="canvasHint"></div>
         </div>
         <div class="panel2" id="panel2">
         <div class="actionbar" id="actionbar">
-          <div class="p2head"><span class="pnum" aria-hidden="true">②</span><span class="p2lab">조립 · 편집</span><span class="p2cap">방향·구간 편집</span></div>
-          <div class="addend" role="tablist" aria-label="이어 붙이는 끝">
-            <button type="button" class="ae" role="tab" data-act="addEnd" data-val="A" aria-selected="false">← A끝 앞에 추가</button>
-            <button type="button" class="ae on" role="tab" data-act="addEnd" data-val="B" aria-selected="true">B끝 뒤에 추가 →</button>
-            <button type="button" class="aeflip" data-act="flipAB" aria-label="A끝과 B끝 뒤집기 (A↔B)"><span class="fl-long">⇄ A↔B 뒤집기</span><span class="fl-short" aria-hidden="true">⇄ 뒤집기</span></button>
-          </div>
+          <div class="p2head"><span class="pnum" aria-hidden="true">②</span><span class="p2lab">조립 · 편집</span><span class="modebadge bend" id="modeBadge">현장 밴딩 중</span><button type="button" class="morebtn" id="moreBtn" data-act="toggleMore" aria-expanded="false" aria-controls="morePanel">⋯ 더 보기</button></div>
+          <div class="addline"><span class="addcur" id="addEndCur">B끝 뒤에 추가 →</span><span class="morechip" id="moreChip" hidden></span></div>
           <div class="blkrow">
             <button class="blk" data-act="add" data-type="straight">
               <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12h18"/><circle cx="4" cy="12" r="1.6" fill="currentColor" stroke="none"/><circle cx="20" cy="12" r="1.6" fill="currentColor" stroke="none"/></svg>
@@ -727,6 +783,8 @@ svg .zlbl.hot{animation:dimflash .5s ease-in-out 4}
               <span>4점 새들</span>
             </button>
           </div>
+          <div class="blkref" id="blkRefNote" hidden>부속(엘보) 모드 — 3점 · 4점 새들은 참고용이에요</div>
+          <div class="dirhead">다음 관 방향</div>
           <div class="dpad">
             <div class="dirs">
               <button class="dir" data-act="dir" data-dir="3" aria-label="위쪽으로">↑</button>
@@ -736,6 +794,8 @@ svg .zlbl.hot{animation:dimflash .5s ease-in-out 4}
             </div>
             <button class="undo" data-act="undo">↶ 되돌리기</button>
           </div>
+          <div class="morepanel" id="morePanel" hidden></div>
+          <button type="button" class="guide-start" id="guideStart" data-act="openGuide">🪜 따라 꺾기 시작</button>
         </div>
         <div class="card editor-card" id="editorCard"></div>
         </div>
@@ -758,7 +818,7 @@ svg .zlbl.hot{animation:dimflash .5s ease-in-out 4}
         </div>
         <div class="card ruler-card">
           <div class="card-h"><span id="rulerTitle">곧은 관 마킹 줄자</span>
-            <span class="ruler-tools"><span class="cap">A끝 빨강 → B끝 파랑</span><button type="button" class="gbtn-inline" data-act="openGuide">🪜 따라 꺾기</button></span>
+            <span class="ruler-tools"><span class="cap">A끝 빨강 → B끝 파랑</span></span>
           </div>
           <div id="routeRuler"></div>
         </div>
@@ -813,15 +873,18 @@ svg .zlbl.hot{animation:dimflash .5s ease-in-out 4}
 <script>
 'use strict';
 /* =========================================================
-   전선관 배관 계산기 v2.9 — 오프라인 · 카메라 없음 · self-contained
-   (v2.9: 한 화면 UX 재배치 — ① 도면(57%) + ② 조립·편집(43%: 끝 선택·일자/굽힘/새들·방향·되돌리기·구간 편집)을
-          iPad 가로 첫 화면에 나란히 고정(스크롤 0) · 모바일도 ① 도면 바로 아래 ② 버튼 ·
-          천장·보 설정은 1줄 요약 접이식(기본 접힘 · H/W 요약 칩) + 펼치면 기존 5칸·벽·바닥 띄움 그대로 ·
-          v2.8 [A끝 앞에 추가]/[B끝 뒤에 추가]/[⇄ A↔B 뒤집기] · 🪜 따라 꺾기 모두 보존)
+   전선관 배관 계산기 v3.0 — 오프라인 · 카메라 없음 · self-contained
+   (v3.0: 하크 UX Top 3 전면 반영 —
+          🪜 따라 꺾기: 손에 든 관 기준 '관 돌리기' 배지(관 그대로 / ↻ ¼바퀴 / ⟲ 반바퀴 180° 주황 강조) ·
+          꺾기 방향에 앞 굽힘 같은 쪽·반대쪽 + 천장/벽/바닥 면 병기 · 90° 관 끝=벤더 갈고리 그림 ·
+          별표 기호 제거 → 벤더 화살표 ▲ · 지금 관 끝에서 ○○mm · 3점 새들 가운데는 두 배 각도 ·
+          첫 화면: 모양 버튼 주 버튼화 + 다음 관 방향(흰 바탕 테두리) + 진행 가이드 1줄 + 따라 꺾기 시작 고정 + 모드 배지 ·
+          ⋯ 더 보기 접이식(벽·바닥 띄움·A끝 앞에·뒤집기·3D 벽 거리) · 천장·보 설정 단일 기준 문구 ·
+          배관 모양 확대 · 3D A/B 큰 글자 원)
    ========================================================= */
 
 /* ---------- constants ---------- */
-const APP_VERSION = '2.9';
+const APP_VERSION = '3.0';
 const SPEC_GROUPS = [
   {id:'G', name:'후강(G)', sub:'두꺼운 강관 · 현장 기본', items:['G16','G22','G28','G36']},
   {id:'C', name:'박강(C)', sub:'얇은 강관 · 나사 있음', items:['C19','C25','C31','C39']},
@@ -1109,6 +1172,7 @@ const state = {
   roomGap: loadRoomGap(),                             // 벽~파이프 띄움 · 바닥~파이프 띄움 (mm)
   roomGapOpen: false,                                 // [벽·바닥 띄움 설정] 펼침 여부
   beamOpen: false,                                    // v2.9: [천장 · 보 설정] 펼침 여부 (기본 = 1줄 요약 접힘)
+  moreOpen: false,                                    // v3.0: [⋯ 더 보기] 펼침 여부 (기본 접힘 · 저장 안 함)
   guide: null                                         // 🪜 따라 꺾기 상태 {steps, idx, ...}
 };
 (function initRoute(){
@@ -2061,10 +2125,10 @@ function shapeSVG(chain, an, ctx){
     minY = Math.min(minY, fr.ceilingY - (fr.bx1 - fr.bx0) * 0.08);
     maxY = Math.max(maxY, fr.wallBottomY);
   }
-  const W = 360, padX = 44, padT = fr ? 64 : 42, padB = fr ? 70 : 72;
+  const W = 360, padX = 30, padT = fr ? 64 : 42, padB = fr ? 70 : 72;   // v3.0: 카드 폭 80%+ 채우게 패딩 축소
   const spanX = Math.max(maxX - minX, 1), spanY = Math.max(maxY - minY, 1);
   const availW = W - padX * 2;
-  let scale = Math.min(availW / spanX, 190 / spanY, 0.9);
+  let scale = Math.min(availW / spanX, 230 / spanY, 0.9);   // v3.0: 더 크게
   if (!(scale > 0)) scale = 0.1;
   const usedW = spanX * scale, usedH = spanY * scale;
   const offX = padX + (availW - usedW) / 2;
@@ -2281,11 +2345,11 @@ function rulerSVG(an){
     const px = xAt(m.pos);
     const label = m.label || circ(mi + 1);
     const txt = `${label} ${fmt(m.pos)}`;
-    const g = placeIn(markBoxes, txt, 16 * fsz, px, 3);
+    const g = placeIn(markBoxes, txt, 19 * fsz, px, 4);   // v3.0: .rtxt 19px 기준 겹침 방지
     return {px, pos: m.pos, label, txt, x: g.x, anchor: g.anchor, lv: g.lv};
   });
   const markRows = Math.max(1, markBoxes.reduce((mx, b) => Math.max(mx, b.lv + 1), 0));
-  let yNext = 70 + markRows * 22;
+  let yNext = 70 + markRows * 24;
 
   const refBoxes = [];
   const refItems = refs.map(r => {
@@ -2295,7 +2359,7 @@ function rulerSVG(an){
   });
   const refRows = refBoxes.reduce((mx, b) => Math.max(mx, b.lv + 1), 0);
   const refY = refRows ? yNext : 0;
-  if (refRows) yNext += refRows * 22;
+  if (refRows) yNext += refRows * 24;
 
   const spliceBoxes = [];
   const sItems = splices.map(p => {
@@ -2331,11 +2395,11 @@ function rulerSVG(an){
   items.forEach(it => {
     s += `<line x1="${it.px.toFixed(1)}" y1="${yBar - 12}" x2="${it.px.toFixed(1)}" y2="${yBar + 12}" stroke="#E2570C" stroke-width="2.4"/>`;
     s += `<circle cx="${it.px.toFixed(1)}" cy="${yBar}" r="3.4" fill="#fff" stroke="#E2570C" stroke-width="2"/>`;
-    s += `<text x="${it.x.toFixed(1)}" y="${70 + it.lv * 22}" text-anchor="${it.anchor}" class="rtxt" fill="#111214">${esc(it.txt)}</text>`;
+    s += `<text x="${it.x.toFixed(1)}" y="${70 + it.lv * 24}" text-anchor="${it.anchor}" class="rtxt" fill="#111214">${esc(it.txt)}</text>`;
   });
   if (!marks.length) s += `<text x="${W/2}" y="76" text-anchor="middle" class="rtxt note">굽힘 마크 없음 — 일자 구간만 있습니다</text>`;
   refItems.forEach(r => {
-    s += `<text x="${r.x.toFixed(1)}" y="${refY + r.lv * 22}" text-anchor="${r.anchor}" class="rtxt ref">${esc(r.txt)}</text>`;
+    s += `<text x="${r.x.toFixed(1)}" y="${refY + r.lv * 24}" text-anchor="${r.anchor}" class="rtxt ref">${esc(r.txt)}</text>`;
   });
   sItems.forEach(it => {
     s += `<text x="${it.x.toFixed(1)}" y="${spliceY + it.lv * 20}" text-anchor="${it.anchor}" class="rtxt splice${it.bad ? ' bad' : ''}">${esc(it.txt)}</text>`;
@@ -3224,11 +3288,24 @@ function draw3D(chain){
       g.beginPath(); g.moveTo(sp[i-1].x, sp[i-1].y); g.lineTo(sp[i].x, sp[i].y); g.stroke();
     }
     const pa = sp[0], pb = sp[sp.length - 1];
-    g.beginPath(); g.arc(pa.x, pa.y, 6.5, 0, Math.PI*2); g.fillStyle = '#C9281C'; g.fill(); g.strokeStyle = '#fff'; g.lineWidth = 2; g.stroke();
-    g.beginPath(); g.arc(pb.x, pb.y, 6.5, 0, Math.PI*2); g.fillStyle = '#1D4ED8'; g.fill(); g.stroke();
+    /* v3.0: 작은 색 점 대신 큰 글자 원 — A 빨강 / B 파랑 (주황 관에 안 묻히게 흰 테두리) */
+    const endCircle = function(q, letter, col){
+      const R = 14;
+      g.beginPath(); g.arc(q.x, q.y, R, 0, Math.PI*2); g.fillStyle = col; g.fill();
+      g.lineWidth = 3; g.strokeStyle = '#fff'; g.stroke();
+      g.lineWidth = 1.5; g.strokeStyle = 'rgba(17,18,20,.35)'; g.beginPath(); g.arc(q.x, q.y, R + 1.5, 0, Math.PI*2); g.stroke();
+      g.font = '800 18px Pretendard, -apple-system, "Noto Sans KR", sans-serif';
+      g.textAlign = 'center'; g.textBaseline = 'middle';
+      g.fillStyle = '#fff'; g.fillText(letter, q.x, q.y + 1);
+      g.textBaseline = 'alphabetic';
+      placedBoxes.push({x0: q.x - R - 2, y0: q.y - R - 2, x1: q.x + R + 2, y1: q.y + R + 2});
+      labels.push(letter);
+    };
+    endCircle(pa, 'A', '#C9281C');
+    endCircle(pb, 'B', '#1D4ED8');
     const aRight = pa.x > cw * 0.68, bRight = pb.x > cw * 0.68;
-    putLabel('A끝', pa.x + (aRight ? -12 : 12), pa.y - 10, {align: aRight ? 'right' : 'left', color: '#C9281C'});
-    putLabel('B끝', pb.x + (bRight ? -12 : 12), pb.y - 10, {align: bRight ? 'right' : 'left', color: '#1D4ED8'});
+    putLabel('A끝', pa.x + (aRight ? -20 : 20), pa.y - 12, {align: aRight ? 'right' : 'left', color: '#C9281C'});
+    putLabel('B끝', pb.x + (bRight ? -20 : 20), pb.y - 12, {align: bRight ? 'right' : 'left', color: '#1D4ED8'});
     // 벽·바닥 평면 구간 글자 (천장 구간은 천장판 라벨 1개로 통일 — 중복 '천장' 없음)
     const runs = [];
     chain.spans.forEach(spn => {
@@ -3302,6 +3379,7 @@ function renderViewMode(){
   const bar = $('#v3bar'); if (bar) bar.hidden = !is3d;
   const note = $('#v3note'); if (note) note.hidden = !is3d;
   if (typeof syncV3Chips === 'function') syncV3Chips();
+  updateMoreBadge();
 }
 
 /* v2.5: 도면 크게 보기 전체 화면 모달 — 지금 보고 있는 도식(선택 구간 확대 또는 전체)을 화면 가득 */
@@ -3640,6 +3718,7 @@ function updateVars(){
 }
 function renderHeader(){
   document.body.dataset.screen = state.screen;
+  syncModeUI();
   $('#screenTitle').textContent = state.screen === 'home' ? '전선관 배관 계산기' : (state.screen === 'quick' ? '빨리 계산' : '길 만들기');
   $('#backBtn').hidden = state.screen === 'home';
   $$('.modeswitch button').forEach(b => { const on = b.dataset.mode === state.mode; b.classList.toggle('on', on); b.setAttribute('aria-selected', on ? 'true' : 'false'); });
@@ -3648,6 +3727,48 @@ function renderHeader(){
   $('#screen-home').hidden = state.screen !== 'home';
   $('#screen-quick').hidden = state.screen !== 'quick';
   $('#screen-route').hidden = state.screen !== 'route';
+}
+/* v3.0: ② 제목 옆 모드 배지(현장 밴딩 중 / 부속(엘보) 모드) · 부속 모드에서 3점·4점 새들은 참고 표시 */
+function syncModeUI(){
+  const fit = state.mode === 'fit';
+  const mb = $('#modeBadge');
+  if (mb){ mb.textContent = fit ? '부속(엘보) 모드' : '현장 밴딩 중'; mb.className = 'modebadge ' + (fit ? 'fit' : 'bend'); }
+  $$('.blkrow .blk[data-type="saddle3"], .blkrow .blk[data-type="saddle4"]').forEach(function(b){ b.classList.toggle('ref', fit); });
+  const br = $('#blkRefNote'); if (br) br.hidden = !fit;
+  const ac = $('#addEndCur'); if (ac) ac.textContent = state.addEnd === 'A' ? '← A끝 앞에 추가' : 'B끝 뒤에 추가 →';
+}
+/* v3.0: ⋯ 더 보기 — 고급 기능 한 곳에 (A끝 앞에 추가 · ⇄ A↔B 뒤집기 · 3D 벽(뒤)에서 거리 · 벽·바닥 띄움) */
+function morePanelHTML(){
+  const rg = state.roomGap || ROOMGAP_DEFAULT;
+  let h = `<div class="more-t">고급 기능</div>` +
+    `<div class="addend" role="tablist" aria-label="이어 붙이는 끝">` +
+      `<button type="button" class="ae${state.addEnd === 'A' ? ' on' : ''}" role="tab" data-act="addEnd" data-val="A" aria-selected="${state.addEnd === 'A' ? 'true' : 'false'}">← A끝 앞에 추가</button>` +
+      `<button type="button" class="ae${state.addEnd !== 'A' ? ' on' : ''}" role="tab" data-act="addEnd" data-val="B" aria-selected="${state.addEnd !== 'A' ? 'true' : 'false'}">B끝 뒤에 추가 →</button>` +
+      `<button type="button" class="aeflip" data-act="flipAB" aria-label="A끝과 B끝 뒤집기 (A↔B)"><span class="fl-long">⇄ A↔B 뒤집기</span><span class="fl-short" aria-hidden="true">⇄ 뒤집기</span></button>` +
+    `</div>` +
+    `<div id="more3dWrap"><label class="v3gap">3D 벽(뒤)에서 거리 <input id="v3-wallGap" class="num" type="text" inputmode="numeric" pattern="[0-9]*" autocomplete="off" value="${state.wallGap}" aria-label="뒤 벽에서 거리 mm"> mm</label></div>` +
+    roomGapHTML();
+  return h;
+}
+function updateMoreBadge(){
+  const rg = state.roomGap || ROOMGAP_DEFAULT;
+  const chip = $('#moreChip');
+  if (chip){
+    const has = (Number(rg.wall) || 0) > 0 || (Number(rg.floor) || 0) > 0;
+    chip.hidden = !has;
+    chip.textContent = has ? `벽 띄움 ${fmt0(rg.wall)} · 바닥 띄움 ${fmt0(rg.floor)}` : '';
+  }
+  const ac = $('#addEndCur'); if (ac) ac.textContent = state.addEnd === 'A' ? '← A끝 앞에 추가' : 'B끝 뒤에 추가 →';
+  const wrap3d = $('#more3dWrap'); if (wrap3d) wrap3d.hidden = !state.view3d;
+}
+function refreshMorePanel(){
+  const mp = $('#morePanel'); if (!mp) return;
+  const open = !!state.moreOpen;
+  mp.hidden = !open;
+  const btn = $('#moreBtn'); if (btn){ btn.classList.toggle('on', open); btn.setAttribute('aria-expanded', open ? 'true' : 'false'); }
+  const ae = document.activeElement;
+  if (open && !(ae && mp.contains(ae) && (ae.tagName === 'INPUT' || ae.tagName === 'TEXTAREA'))) mp.innerHTML = morePanelHTML();
+  updateMoreBadge();
 }
 function renderHome(){
   const sp = SPECS[state.spec], tu = getTU(state.spec), isRef = isRefTU(state.spec);
@@ -3747,14 +3868,14 @@ function renderQuickInputs(){
     }
     const fitMode = state.mode === 'fit';
     const aOpts = angleOptions(t);
-    h += `<div class="label">${t === 's3' ? '바깥 굽힘 각도 (가운데 = 2×)' : '굽힘 각도'}${fitMode ? ' — 기성품 45° · 90°' : ''}</div>`;
+    h += `<div class="label">${t === 's3' ? '바깥 굽힘 각도 (가운데는 두 배)' : '굽힘 각도'}${fitMode ? ' — 기성품 45° · 90°' : ''}</div>`;
     h += `<div class="presets${fitMode ? ' withtag' : ''}${aOpts.length <= 5 ? ' five' : ''}">` + aOpts.map(a => `<button class="${v.ang === a ? 'on' : ''}" data-act="qang" data-ang="${a}">${a}°${fitMode && isStdElbow(a) ? '<span class="stdtag">기성품</span>' : ''}</button>`).join('') + `</div>`;
     if (fitMode){
       const std = t === 's3' ? (isStdElbow(v.ang) && isStdElbow(v.ang * 2)) : isStdElbow(v.ang);
       h += `<div class="stdnote">기성품 엘보는 <b>45° · 90°</b>입니다. 그 밖의 각도는 <b>특수 엘보 필요 · 현장 확인</b>하세요.</div>`;
       if (!std) h += `<div class="ambernote">${v.ang}°는 기성품 엘보가 아닙니다 — <b>특수 엘보 필요 · 현장 확인</b></div>`;
     }
-    if (t === 's3') h += `<div class="cap" style="margin:-3px 0 10px">가운데 굽힘 각도 = 바깥 각도 × 2 → 지금 <b>${v.ang * 2}°</b></div>`;
+    if (t === 's3') h += `<div class="cap" style="margin:-3px 0 10px">가운데는 두 배 각도(<b>${v.ang * 2}°</b>)</div>`;
     h += `<div class="qf2">${qField('L1', 'A끝 ~ 첫 굽힘 (mm)', v.L1, false)}${qField('L2', '마지막 굽힘 ~ B끝 (mm)', v.L2, false)}</div>`;
   }
   $('#qInputs').innerHTML = h;
@@ -3915,20 +4036,19 @@ function roomGapHTML(){
     h += `<div class="rgbody"><div class="beam-grid">` +
       `<label><span class="label">벽~파이프 띄움 (mm)</span><input id="rg-wall" class="num" data-rgkey="wall" type="text" inputmode="numeric" pattern="[0-9]*" autocomplete="off" value="${rg.wall}"></label>` +
       `<label><span class="label">바닥~파이프 띄움 (mm)</span><input id="rg-floor" class="num" data-rgkey="floor" type="text" inputmode="numeric" pattern="[0-9]*" autocomplete="off" value="${rg.floor}"></label>` +
-      `</div><div class="cap" style="margin-top:5px">기본 0mm = 벽·바닥에 딱 붙음. <b>벽</b> 구간은 벽(뒤)에서 이만큼 떨어져, <b>바닥</b> 구간은 바닥에서 이만큼 떠서 3D에 보입니다.</div>` +
+      `</div><div class="cap" style="margin-top:5px;color:var(--text);font-weight:700">기본 0mm = 벽·바닥에 딱 붙음 · 3D에 반영</div>` +
       `<div class="cap" style="margin-top:3px">${roomGapCalcText()}</div></div>`;
   }
   h += `</div>`;
   return h;
 }
-/* v2.9: 접혀 있을 때 보여 주는 1줄 요약 — 천장 이격 · 보 높이×폭 · 여유(밑/옆) */
+/* v3.0: 천장·보 설정 단일 기준 문구 — 보 높이·폭 → 꺾임 H·W 를 한 줄에 (숫자 충돌 방지) */
 function beamSummaryText(){
   const bm = state.beam;
-  return `천장 이격 ${fmt0(bm.pipeOffset)} · 보 ${fmt0(bm.beamHeight)}×${fmt0(bm.beamWidth)} · 여유 ${fmt0(bm.clearance)}/${fmt0(bm.sideClearance || 0)}`;
+  return `보 높이 ${fmt0(bm.beamHeight)} · 폭 ${fmt0(bm.beamWidth)} → 꺾임 H ${fmt0(beamH())} · W ${fmt0(beamW())} · 이격 ${fmt0(bm.pipeOffset)} · 여유 ${fmt0(bm.clearance)}/${fmt0(bm.sideClearance || 0)}`;
 }
-/* v2.9: 실시간 자동 계산 H·W 요약 칩 (접혀 있어도 항상 보임) */
 function beamHWChipText(){
-  return `H ${fmt0(beamH())} · W ${fmt0(beamW())}`;
+  return `→ 꺾임 H ${fmt0(beamH())} · W ${fmt0(beamW())}`;
 }
 function beamCardHTML(){
   const bm = state.beam;
@@ -3937,7 +4057,7 @@ function beamCardHTML(){
   const f = (key, label) => `<label><span class="label">${label}</span><input id="bm-${key}" class="num" data-bkey="${key}" type="text" inputmode="numeric" pattern="[0-9]*" autocomplete="off" value="${bm[key]}"></label>`;
   let h = `<button type="button" class="beamsum" id="beamSumBtn" data-act="toggleBeamSet" aria-expanded="${open ? 'true' : 'false'}" aria-controls="beamBody">` +
     `<span class="beamsum-t"><b>천장 · 보 설정</b></span>` +
-    `<span class="beamsum-r"><span class="hwchip" id="beamHWChip">${beamHWChipText()}</span><span class="bs-caret">${open ? '▴' : '▾'}</span></span>` +
+    `<span class="beamsum-r"><span class="bs-caret">${open ? '▴' : '▾'}</span></span>` +
     `<span class="beamsum-s" id="beamSumTxt">${beamSummaryText()}</span>` +
     `</button>`;
   h += `<div class="beam-body" id="beamBody"${open ? '' : ' hidden'}>` +
@@ -3948,12 +4068,10 @@ function beamCardHTML(){
       ${f('clearance', '보~파이프 밑 여유 (mm)')}
       ${f('sideClearance', '보 옆 띄움 (좌·우 각 mm)')}
     </div>
-    <div class="cap" style="margin-top:5px"><b>보 옆 띄움</b>: 예) 보 옆에서 20~50mm씩 띄우기 — 보 양옆으로 각각 이만큼 띄운 폭으로 새들을 만듭니다. 지금 값이 ${fmt0(bm.sideClearance || 0)}mm면 <b>보 폭 ${fmt0(bm.beamWidth)} + 옆 띄움 ${fmt0(bm.sideClearance || 0)}×2 = ${fmt0(W)}mm</b> 로 꺾습니다.</div>
+    <div class="cap" style="margin-top:5px">보 폭 ${fmt0(bm.beamWidth)} + 옆 띄움 ${fmt0(bm.sideClearance || 0)}×2 = <b>${fmt0(W)}mm</b></div>
     <div id="beamBadge">${beamBadgeHTML()}</div>
-    <div class="cap" style="margin-top:6px">천장 줄에 맞붙은 보 밑으로 파이프가 지나가도록 4점 새들의 깊이·폭을 자동 계산하는 <b>기본값</b>입니다 (옆 띄움은 보 양쪽으로 각각 더해집니다). 보가 구간마다 다르면 모눈에서 그 4점 새들을 탭해 그 구간만 따로 고치세요. 이 값은 이 기기에 저장됩니다.</div>` +
+    <div class="cap" style="margin-top:5px;color:var(--text);font-weight:700">4점 새들 자동 계산 기본값 · 이 기기에 저장</div>` +
     `</div>`;
-  /* 벽·바닥 띄움 설정은 접혀 있어도 바로 보이게 그대로 둔다 (v2.8 유지) */
-  h += roomGapHTML();
   return h;
 }
 function updateBeamBadge(){
@@ -3962,6 +4080,7 @@ function updateBeamBadge(){
   /* v2.9: 입력 중에도 1줄 요약·H/W 칩 실시간 갱신 */
   const st = $('#beamSumTxt'); if (st) st.textContent = beamSummaryText();
   const hw = $('#beamHWChip'); if (hw) hw.textContent = beamHWChipText();
+  updateMoreBadge();
 }
 function refreshBeamCard(){
   const bc = $('#beamCard'); if (!bc) return;
@@ -4070,7 +4189,7 @@ function editorHTML(){
   }
   const b = selectedBlock();
   if (!b){
-    return `<div class="ed-empty"><b>구간을 선택하세요</b><span>모눈 위 배관을 탭하면 길이·각도를 고칠 수 있어요. 고른 구간은 아래 [배관 모양]에서 크게 확대해 보여 줍니다. 아래 버튼으로 일자·굽힘·새들을 파이프 끝에 이어 붙입니다.</span></div>`;
+    return `<div class="ed-empty"><b>구간을 선택하세요</b><div class="ed-guide">① 모양 고르기 → ② 방향 → ③ 길이 → ④ 따라 꺾기</div></div>`;
   }
   const idx = state.route.indexOf(b) + 1;
   const fitMode = state.mode === 'fit';
@@ -4127,13 +4246,13 @@ function editorHTML(){
     h += `</div>`;
     if (isS4) h += `<div class="cap" style="margin-top:5px">보에 닿지 않게 여유(+20~30mm)를 더해 입력하세요</div>`;
   }
-  h += `<div class="label" style="margin-top:9px">${isS3 ? '바깥 굽힘 각도 (가운데 = 2×)' : '굽힘 각도'}${fitMode ? ' — 기성품 45° · 90°' : ''}</div>`;
+  h += `<div class="label" style="margin-top:9px">${isS3 ? '바깥 굽힘 각도 (가운데는 두 배)' : '굽힘 각도'}${fitMode ? ' — 기성품 45° · 90°' : ''}</div>`;
   const aOpts = angleOptions(b.type);
   h += `<div class="presets${fitMode ? ' withtag' : ''}${aOpts.length <= 5 ? ' five' : ''}">` + aOpts.map(a => {
     const std = fitMode && isStdElbow(a);
     return `<button class="${b.ang === a ? 'on' : ''}" data-act="setAng" data-ang="${a}">${a}°${std ? '<span class="stdtag">기성품</span>' : ''}</button>`;
   }).join('') + `</div>`;
-  if (isS3) h += `<div class="cap" style="margin:-3px 0 10px">가운데 굽힘 각도 = 바깥 각도 × 2 → 지금 <b>${b.ang * 2}°</b></div>`;
+  if (isS3) h += `<div class="cap" style="margin:-3px 0 10px">가운데는 두 배 각도(<b>${b.ang * 2}°</b>)</div>`;
   if (fitMode) h += fitAngleHTML(b);
   const dirHere = dirAfter(state.route.slice(0, Math.max(0, idx - 1)), state.startDir);
   h += `<div class="label">넘기는 방향 (화면 기준)</div>
@@ -4245,7 +4364,7 @@ function reportHTML(chain, an){
   return `<div class="card-h"><span>작업지시서</span><span class="cap">PNG 1장 · 카톡 공유</span></div>
     <input id="memoInput" class="report-memo" type="text" maxlength="80" placeholder="메모 (위치·현장·반장 등)" value="${esc(state.memo)}" autocomplete="off">
     <button id="savePng" class="btn report-btn" type="button" data-act="savePng">작업지시서 이미지 공유/저장</button>
-    <div class="cap" style="margin-top:7px;line-height:1.45">아이폰·아이패드는 공유 시트(사진 저장·카톡)로 바로 넘깁니다. 공유 시트가 안 뜨면 미리보기 화면이 열리니 이미지를 길게 눌러 '사진에 저장' 후 카톡으로 보내세요.</div>`;
+    <div class="cap" style="margin-top:7px;line-height:1.45;color:var(--text);font-weight:700">아이폰·아이패드는 공유 시트로 사진 저장 · 카톡 전송</div>`;
 }
 
 /* v2.4: 배관 모양 카드 — [전체 보기] / [선택 확대]. 고른 구간이 없으면 자동으로 전체 보기 */
@@ -4269,7 +4388,9 @@ function renderDiagram(chain, an, ctx){
   if (dFull){ dFull.classList.toggle('on', !zoom); dFull.setAttribute('aria-selected', !zoom ? 'true' : 'false'); }
   if (dSel){
     dSel.classList.toggle('on', zoom); dSel.setAttribute('aria-selected', zoom ? 'true' : 'false');
-    dSel.classList.toggle('dim', !zoom && state.diagZoom && state.route.length > 0);   // 아직 고른 구간 없음 — 흐리게
+    const noSel = !zoom && state.diagZoom && state.route.length > 0;   // 아직 고른 구간 없음 — '구간 선택 시 확대' 로 또렷하게
+    dSel.classList.toggle('dim', noSel);
+    dSel.textContent = noSel ? '구간 선택 시 확대' : '선택 확대';
   }
   const ttl = $('#diagramTitle'), lg = $('#diagramLegendTxt'), box = $('#routeDiagram');
   if (!box) return;
@@ -4277,11 +4398,11 @@ function renderDiagram(chain, an, ctx){
     box.innerHTML = blockZoomHTML(chain, an, ctx, bi);
     const nm = selBeamObj ? `${beamIdxOf(selBeamObj.id)}번 ${beamKindName(selBeamObj.kind)}` : routeBlockTitle(sel);
     if (ttl) ttl.textContent = `선택 구간 확대 · ${nm}`;
-    if (lg) lg.textContent = '왼쪽 도식(실제 비율 1:1 · 치수선) · 오른쪽 수치 (넓은 화면 2:1) · [크게 보기]로 전체 화면 · 다른 구간을 탭하거나 같은 곳을 다시 탭하면 해제';
+    if (lg) lg.textContent = '왼쪽 도식 · 오른쪽 수치 · [크게 보기] 전체 화면';
   } else {
     box.innerHTML = shapeSVG(chain, an, ctx);
     if (ttl) ttl.textContent = '배관 모양 · A끝 → B끝';
-    if (lg) lg.textContent = '● 굽힘 시작 마크 ① ② ③ (A끝 기준 누적 mm)' + (state.diagZoom && !sel && !state.selBeam && state.route.length ? ' · 배관을 탭하면 해당 구간만 크게 확대됩니다' : '') + ' · [크게 보기] 전체 화면';
+    if (lg) lg.textContent = '● 굽힘 시작 마크 (A끝 기준 누적 mm)' + (state.diagZoom && !sel && !state.selBeam && state.route.length ? ' · 배관을 탭하면 그 구간만 확대' : '');
   }
 }
 
@@ -4297,6 +4418,8 @@ function renderRoute(){
   $('#routeRuler').innerHTML = rulerSVG(an) + marksHTML(an, plan) + stickMarksHTML(an, plan);
   $('#rulerTitle').textContent = state.mode === 'bend' ? '곧은 관 마킹 줄자' : '절단 줄자';
   refreshBeamCard();
+  syncModeUI();
+  refreshMorePanel();
   syncAddEndUI();
   updateCard($('#obstacleCard'), obstacleCardHTML(plan));
   updateCard($('#editorCard'), editorHTML());
@@ -4311,12 +4434,12 @@ function renderRoute(){
     }
   });
   $('#canvasHint').textContent = state.view3d
-    ? '3D 입체 보기 — 고정 시점 [앞][옆][위][비스듬히] · 치수 편집은 [2D 편집]에서 그대로'
+    ? '3D 입체 보기 — 시점 [앞][옆][위][비스듬히] · 편집은 [2D 편집]'
     : (state.outlineMode
-    ? '윤곽 찍기 모드 — 모눈 교차점을 톡톡 탭해 벽·보 윤곽을 그리세요(파란 점선 · 배관 계산과 무관). 다시 누르면 해제.'
+    ? '윤곽 찍기 — 모눈 교점을 탭하세요 (계산과 무관)'
     : (state.route.length
-        ? '배관을 탭해 구간 선택 · 모눈 위 배관 길을 톡 하면 그 지점에 [천장 보 · 기둥 추가] · 아래 [일자][90°][오프셋][3점 새들][4점 새들] 또는 방향(↑→↓←)으로 이어 붙입니다.'
-        : '빈 모눈 — 방향(↑→↓←)을 누르면 그 방향으로 첫 일자 구간이 놓입니다.'));
+        ? '배관을 탭하면 구간 편집 · 모양 버튼으로 이어 붙이기'
+        : '모양을 고르거나 방향(→)을 눌러 첫 구간을 놓으세요'));
   updateVars();
   scheduleReportCache();
 }
@@ -4391,7 +4514,8 @@ function renderSheet(){
       <b>공제값(TU)이란?</b> 90°로 굽힐 때 관 끝에서 굽힘 시작 마크(화살표)까지의 거리입니다.<br>
       스텁 높이 H → <b>마크 위치 = H − 공제값</b>. 굽힘 반경 R = 공제값 − 외경/2.<br>
       90° 굽힘은 공제값 그대로, 오프셋·새들(90° 외 각도)은 <b>중심선 R 기준</b> T = R·tan(θ/2), 호 A = R·θ.<br>
-      현장 배수(1 ÷ sin θ)는 참고값으로 함께 표시합니다. 마크는 <b>벤더 화살표(앞쪽 기준선)</b>에 맞춥니다.<br>
+      현장 배수(1 ÷ sin θ)는 참고값으로 함께 표시합니다. 마크는 <b>벤더 화살표 ▲(앞쪽 기준선)</b>에 맞춥니다.<br>
+      제조사마다 화살표 ▲ · 노치 · 기호 모양이 조금씩 다르니, <b>내 벤더의 화살표 위치</b>를 기준으로 맞추세요.<br>
       부속(엘보) 모드는 엘보 치수 공제 준비 중이라 개수 집계·참고용입니다.
     </div>
     <div class="verline">전선관 배관 계산기 v${APP_VERSION} · 오프라인 · 카메라 없음 · 외부 전송 없음</div>`;
@@ -4966,6 +5090,7 @@ function setAddEnd(v){
   if (state.addEnd === nv) return;
   state.addEnd = nv; store.set(K.addEnd, nv);
   syncAddEndUI();
+  refreshMorePanel();
   toast(nv === 'A' ? '지금부터 [A끝 앞에 추가] — 새 구간이 A끝 쪽에 붙어요' : '지금부터 [B끝 뒤에 추가] — 새 구간이 B끝 쪽에 붙어요');
 }
 function syncAddEndUI(){
@@ -5218,12 +5343,13 @@ function bindEvents(){
       const p = sanitizePlane(el.dataset.val);
       if (blockPlane(b) === p) return;
       pushUndo(); b.plane = p; state.editUndoPushed = false;
-      if (p !== 'ceiling') state.roomGapOpen = true;   // v2.8: 벽·바닥 구간을 고르면 [벽·바닥 띄움 설정]이 자동으로 펼쳐진다
+      if (p !== 'ceiling'){ state.roomGapOpen = true; state.moreOpen = true; }   // v2.8: 벽·바닥 구간을 고르면 [벽·바닥 띄움 설정] 자동 펼침 (v3.0 ⋯ 더 보기 안)
       commitRoute(); return;
     }
     if (act === 'addEnd'){ setAddEnd(el.dataset.val); return; }
     if (act === 'flipAB'){ flipRouteAB(); return; }
     if (act === 'toggleRoomGap'){ state.roomGapOpen = !state.roomGapOpen; renderRoute(); return; }
+    if (act === 'toggleMore'){ state.moreOpen = !state.moreOpen; refreshMorePanel(); return; }
     if (act === 'toggleBeamSet'){ state.beamOpen = !state.beamOpen; renderRoute(); return; }
     if (act === 'openGuide'){ guideOpen(); return; }
     if (act === 'closeGuide'){ guideClose(); return; }
@@ -5374,7 +5500,7 @@ function bindEvents(){
       } else {
         const nextSel = (state.selected === id) ? null : id;   // v2.4: 같은 구간을 다시 탭하면 선택 해제 → 배관 모양은 자동 전체 보기
         state.selected = nextSel; state.selBeam = null; state.editUndoPushed = false;
-        if (nextSel){ const sb0 = state.route.find(x => x.id === nextSel); if (sb0 && blockPlane(sb0) !== 'ceiling') state.roomGapOpen = true; }   // v2.8: 벽·바닥 구간 선택 → 띄움 설정 자동 펼침
+        if (nextSel){ const sb0 = state.route.find(x => x.id === nextSel); if (sb0 && blockPlane(sb0) !== 'ceiling'){ state.roomGapOpen = true; state.moreOpen = true; } }   // v2.8: 벽·바닥 구간 선택 → 띄움 설정 자동 펼침 (v3.0 ⋯ 더 보기 안)
       }
       renderRoute();
     } else if (state.selected || state.selBeam || tapChanged){
@@ -5510,7 +5636,7 @@ function bindEvents(){
     if (t.dataset && t.dataset.bkey && t.value === '') refreshBeamCard();
     if (t.dataset && t.dataset.rgkey){
       store.set(K.roomGap, JSON.stringify(state.roomGap));
-      setTimeout(function(){ const ae2 = document.activeElement; if (!ae2 || !ae2.dataset || !ae2.dataset.rgkey) refreshBeamCard(); if (state.view3d) flush3DNow(); }, 70);
+      setTimeout(function(){ const ae2 = document.activeElement; if (!ae2 || !ae2.dataset || !ae2.dataset.rgkey){ refreshBeamCard(); refreshMorePanel(); } if (state.view3d) flush3DNow(); }, 70);
     }
     if (t.dataset && t.dataset.bekey){ state.editUndoPushed = false; if (t.value === '') renderRoute(); }
     if (t.dataset && t.dataset.qkey && t.value === '') renderQuickInputs();
@@ -5743,6 +5869,8 @@ function restoreExec(){
    ========================================================= */
 const GUIDE_ARROW = {'아래로':'↓', '위로':'↑', '오른쪽으로':'→', '왼쪽으로':'←'};
 function guideAngTxt(a){ const r = Math.round((Number(a) || 0) * 10) / 10; return String(r); }   // 22.5° 처럼 소수 각도 그대로
+function guidePlaneName(p){ return p === 'wall' ? '벽 면' : p === 'floor' ? '바닥 면' : '천장 면'; }
+function guidePlaneShort(p){ return p === 'wall' ? '벽' : p === 'floor' ? '바닥' : '천장'; }
 
 function guideSource(){
   if (state.screen === 'quick'){
@@ -5793,6 +5921,13 @@ function guideBlockName(b){
   if (b.virtual && b.beamRef) return blockZoomTitle(b);
   return routeBlockTitle(b);
 }
+/* v3.0: 회전 방향 — 앞 굽힘과 비교해 관을 어떻게 돌려 끼우는지
+   · none(첫 굽힘) / same(관 그대로) / half(⟲ 반바퀴 180° — 앞 굽힘 반대쪽) / quarter(↻ ¼바퀴 90° — 평면 전환) */
+function guideRotKind(quarter, i, sign, prevSign){
+  if (quarter) return 'quarter';
+  if (i === 0) return 'none';
+  return (sign !== prevSign) ? 'half' : 'same';
+}
 /* 현재 경로 → 단계 목록 (줄자 마크 순서 = A끝부터 실제 작업 순서) */
 function guideStepsFor(src){
   const ctx = src.ctx, blocks = src.blocks || [], chain = src.chain, an = src.an, plan = src.plan || null;
@@ -5816,13 +5951,14 @@ function guideStepsFor(src){
   });
   const startDir = (src.startDir == null) ? state.startDir : src.startDir;
   const out = [];
-  let prevPlane = null;
+  let prevPlane = null, prevSign = 0;
   marks.forEach((m, i) => {
     const ns = nodeSpan[m.node];
     const block = ns ? ns.block : null;
     const bi = ns ? ns.bi : 0;
     const uv = guideBendUV(chain, blocks, startDir, m.node, block, bi);
     const word = guideDirWord(uv.u, uv.v);
+    const sign = ((uv.u.x * uv.v.y - uv.u.y * uv.v.x) >= 0) ? 1 : -1;   // 화면 기준 굽힘 회전 방향
     const plane = blockPlane(block);
     const ang = Number(m.angle) || 0;
     const g = bendGeom(ang, ctx, m.kind);
@@ -5831,6 +5967,9 @@ function guideStepsFor(src){
     const st = stickOf[i] || null;
     const isS3 = !!(block && block.type === 'saddle3');
     const qFrom = prevPlane || 'ceiling';
+    const quarter = (prevPlane ? prevPlane !== plane : plane !== 'ceiling');
+    const rot = guideRotKind(quarter, i, sign, prevSign);
+    const dirRel = (i === 0) ? 'first' : (sign === prevSign ? 'same' : 'opp');
     out.push({
       i: i + 1, total: marks.length, mi: i,
       node: m.node,
@@ -5838,7 +5977,7 @@ function guideStepsFor(src){
       pos: m.pos, ang: ang, kind: m.kind || 'cl', arc: m.arc || 0,
       blockType: block ? block.type : '', blockName: guideBlockName(block), blockNo: (bi < 0 ? 0 : bi + 1),
       baseAng: block && Number(block.ang) ? Number(block.ang) : null,
-      plane: plane, prevPlane: qFrom, quarter: (prevPlane ? prevPlane !== plane : plane !== 'ceiling'), quarterFrom: qFrom,
+      plane: plane, prevPlane: qFrom, quarter: quarter, quarterFrom: qFrom, rot: rot, dirRel: dirRel, sign: sign,
       word: word, u: uv.u, v: uv.v, T: T, R: R,
       stickIdx: st ? st.idx : 1, stickLocal: st ? st.local : m.pos,
       beamNote: (notes && notes[i]) ? notes[i].text : '',
@@ -5846,7 +5985,7 @@ function guideStepsFor(src){
       isS3C: !!(isS3 && m.role === 's3C'),
       fit: fit
     });
-    prevPlane = plane;
+    prevPlane = plane; prevSign = sign;
   });
   return out;
 }
@@ -5887,6 +6026,54 @@ function renderGuide(){
   if (prev) prev.disabled = (G.idx === 0);
   if (next) next.textContent = (G.idx === n - 1) ? '완료 · 줄자로 돌아가기' : '다음 →';
 }
+/* v3.0: 관 돌리기 그림 — 관 끝 단면에 갈고리(▲)가 어느 쪽에 걸리는지 + 회전 화살표 */
+function guideRotIconSVG(kind){
+  let s = `<svg class="groti" viewBox="0 0 64 48" role="img" aria-hidden="true">`;
+  s += `<circle cx="26" cy="24" r="14" fill="#fff" stroke="#475569" stroke-width="3"/>`;
+  s += `<circle cx="26" cy="24" r="4.5" fill="#EEF1F4" stroke="#94A3B8" stroke-width="1.5"/>`;
+  if (kind === 'half'){
+    s += `<circle cx="26" cy="10" r="4" fill="#B9C2CC"/>`;
+    s += `<circle cx="26" cy="38" r="4.6" fill="#E2570C" stroke="#fff" stroke-width="1.5"/>`;
+    s += `<path d="M46 7 A 22 22 0 1 1 34 43" fill="none" stroke="#E2570C" stroke-width="3.6" stroke-linecap="round"/>`;
+    s += `<polygon points="34,43 25,41 32,33" fill="#E2570C"/>`;
+  } else if (kind === 'quarter'){
+    s += `<circle cx="26" cy="10" r="4" fill="#B9C2CC"/>`;
+    s += `<circle cx="40" cy="24" r="4.6" fill="#E2570C" stroke="#fff" stroke-width="1.5"/>`;
+    s += `<path d="M40 8 A 20 20 0 0 1 50 26" fill="none" stroke="#E2570C" stroke-width="3.6" stroke-linecap="round"/>`;
+    s += `<polygon points="50,26 45,18 54,17" fill="#E2570C"/>`;
+  } else {
+    s += `<circle cx="26" cy="10" r="4.6" fill="#E2570C" stroke="#fff" stroke-width="1.5"/>`;
+    s += `<path d="M40 14 l6 6 l-6 6" fill="none" stroke="#475569" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/>`;
+  }
+  s += `</svg>`;
+  return s;
+}
+function guideRotHTML(st){
+  const k = st.rot || 'none';
+  if (k === 'quarter'){
+    return `<div class="grot quarter">${guideRotIconSVG('quarter')}<div class="grot-t"><b>↻ 관 ¼바퀴(90°) 돌리기</b><span>${esc(guidePlaneShort(st.quarterFrom))} → ${esc(guidePlaneShort(st.plane))} 평면</span></div></div>`;
+  }
+  if (k === 'half'){
+    return `<div class="grot half">${guideRotIconSVG('half')}<div class="grot-t"><b>⟲ 관 반바퀴(180°) 돌리기</b><span>앞 굽힘 반대쪽 — 관을 뒤집어 끼우세요</span></div></div>`;
+  }
+  const sub = (st.dirRel === 'first') ? '첫 굽힘 — 끼운 방향 그대로' : '앞 굽힘과 같은 쪽';
+  return `<div class="grot same">${guideRotIconSVG('same')}<div class="grot-t"><b>관 그대로</b><span>${sub}</span></div></div>`;
+}
+/* v3.0: 90° 굽힘 — 관 끝(짧은 쪽) = 벤더 갈고리(후크) 쪽 도식 */
+function guideHookSVG(){
+  return `<svg viewBox="0 0 340 120" role="img" aria-label="90도 굽힘은 관 끝 짧은 쪽이 벤더 갈고리 쪽">` +
+    `<text x="6" y="17" font-size="16" font-weight="800" fill="#334155">벤더 갈고리(후크)</text>` +
+    `<path d="M150 28 C72 28 72 98 150 98" fill="none" stroke="#475569" stroke-width="13" stroke-linecap="round"/>` +
+    `<path d="M118 80 L118 56 Q118 42 132 42 L304 42" fill="none" stroke="#E2570C" stroke-width="11" stroke-linecap="round" stroke-linejoin="round"/>` +
+    `<circle cx="118" cy="80" r="8" fill="#E2570C" stroke="#fff" stroke-width="2"/>` +
+    `<text x="118" y="115" text-anchor="middle" font-size="16" font-weight="800" fill="#B93F06">관 끝(짧은 쪽)</text>` +
+    `<text x="304" y="33" text-anchor="end" font-size="16" font-weight="800" fill="#334155">긴 쪽</text>` +
+    `</svg>`;
+}
+function guideHookHTML(st){
+  if (!(st.kind === 'stub90' || st.blockType === 'bend90')) return '';
+  return `<div class="ghook">${guideHookSVG()}<div class="ghook-t"><b>관 끝(짧은 쪽) = 벤더 갈고리(후크) 쪽</b><span>짧은 끝을 갈고리 안에 걸고, 긴 쪽을 당겨 90°로 굽혀요</span></div></div>`;
+}
 function guideRowHTML(no, head, mainHtml, sub){
   return `<div class="grow g${no}"><span class="gn">${no}</span><div class="gc"><b class="gh">${esc(head)}</b>` +
     `<span class="gm">${mainHtml}</span>${sub ? `<em class="gs">${esc(sub)}</em>` : ''}</div></div>`;
@@ -5894,47 +6081,52 @@ function guideRowHTML(no, head, mainHtml, sub){
 function guideStepHTML(st, G){
   const fit = !!st.fit;
   const title = fit ? '🪜 엘보 끼우는 순서' : '🪜 따라 꺾기';
-  /* 1) 선 긋기 */
+  const relTxt = (st.dirRel === 'opp') ? '앞 굽힘 반대쪽' : (st.dirRel === 'same' ? '앞 굽힘과 같은 쪽' : '첫 굽힘');
+  const planeTxt = guidePlaneName(st.plane);
+  const local = (st.stickLocal != null) ? st.stickLocal : st.pos;
+  /* 1) 선 긋기 — 지금 관 끝에서 ○○mm (A끝 누적은 보조) */
+  const whereTxt = (st.stickIdx > 1)
+    ? ('지금 <b>' + st.stickIdx + '번 관 끝에서 ' + fmt(local) + 'mm</b>')
+    : ('지금 <b>관 끝에서 ' + fmt(local) + 'mm</b>');
   const sub1 = [];
+  sub1.push('A끝 누적 ' + fmt(st.pos) + 'mm');
   if (st.beamNote) sub1.push(st.beamNote);
-  if (st.stickIdx > 1) sub1.push(st.stickIdx + '번 관 끝에서 ' + fmt(st.stickLocal) + 'mm');
-  if (st.isS3C && st.obsCenter != null) sub1.push('가운데 굽힘 자리 (장애물 중심 ' + fmt0(st.obsCenter) + 'mm 참고)');
-  const main1 = 'A끝에서 <b>' + fmt(st.pos) + 'mm</b>에 빨간 선 긋기';
-  /* 2) 벤더 맞추기 / 엘보 끼우기 */
+  if (st.isS3C && st.obsCenter != null) sub1.push('장애물 중심 ' + fmt0(st.obsCenter) + 'mm 참고');
+  const main1 = whereTxt + '에 빨간 선 긋기';
+  /* 2) 벤더 맞추기 / 엘보 끼우기 — 벤더 화살표 ▲ */
   let main2 = '', sub2 = '';
   if (fit){
     main2 = guideAngTxt(st.ang) + '° 엘보를 빨간 선 자리에 대고 끼우기';
     sub2 = isStdElbow(st.ang) ? ('기성품 ' + guideAngTxt(st.ang) + '° 엘보') : '45°·90° 기성품이 아님 — 특수 엘보 필요 · 현장 확인';
   } else if (st.kind === 'stub90'){
-    main2 = '벤더 화살표(★)를 빨간 선에 딱 맞추기';
-    sub2 = '관을 벤더에 끼우고 화살표가 선 위에 오게';
+    main2 = '벤더 화살표 ▲를 빨간 선에 딱 맞추기';
+    sub2 = '관을 벤더에 끼우고 ▲가 선 위에 오게';
   } else if (st.isS3C){
-    main2 = '벤더 화살표(★)를 빨간 선에 맞추기';
-    sub2 = '가운데 굽힘 = 바깥 각도 ' + guideAngTxt(st.baseAng || (st.ang / 2)) + '° × 2 = ' + guideAngTxt(st.ang) + '°';
+    main2 = '벤더 화살표 ▲를 빨간 선에 맞추기';
+    sub2 = '가운데는 두 배 각도(' + guideAngTxt(st.ang) + '°)';
   } else {
-    main2 = '벤더 화살표(★)를 빨간 선에 맞추기';
+    main2 = '벤더 화살표 ▲를 빨간 선에 맞추기';
     sub2 = '굽힘 시작 자리 기준 · 굽힘 반경 R ' + fmt1(st.R) + 'mm';
   }
-  /* 3) 꺾기 방향 */
+  /* 3) 꺾기 방향 — 화면 방향 + 앞 굽힘 같은 쪽/반대쪽 + 천장/벽/바닥 면 */
   const arrow = GUIDE_ARROW[st.word] || '';
-  const main3 = fit
-    ? ('<b class="gdir">' + st.word + ' ' + guideAngTxt(st.ang) + '°</b>로 꺾이는 엘보 끼우기')
-    : ('<b class="gdir">' + st.word + ' ' + guideAngTxt(st.ang) + '°</b> 천천히 꺾기');
-  const sub3 = fit ? '엘보가 꺾여 나가는 쪽을 화면 방향으로 확인' : (st.kind === 'stub90' ? '90° 가 될 때까지 천천히 — 조금씩 돌려 가며 맞추기' : '눈금(각도)을 보며 천천히 — 한 번에 꺾지 않기');
-  const qtr = st.quarter ? `<div class="gqtr">↻ 관 ¼바퀴(90°) 돌리기 — ${PLANES[st.quarterFrom]} → ${PLANES[st.plane]} 평면</div>` : '';
+  const main3 = '<b class="gdir">' + st.word + ' ' + guideAngTxt(st.ang) + '°</b> — ' + relTxt + ' · ' + planeTxt;
+  const sub3 = fit ? '엘보가 꺾여 나가는 쪽을 화면 방향으로 확인' : (st.kind === 'stub90' ? '90°가 될 때까지 천천히 — 조금씩 돌려 가며 맞추기' : '눈금(각도)을 보며 천천히 — 한 번에 꺾지 않기');
   const tip = fit
     ? '※ 엘보 제조사마다 끼우는 깊이가 달라요 — 처음 1번은 실제 엘보로 맞춰 보세요.'
     : '※ 실제 벤더마다 공제값이 조금 다르니, 처음 1번은 내 벤더 실측값을 확인하세요.';
-  return `<div class="gwho"><b>${title}</b><span>줄자 마크 <b>${esc(st.label)}</b>${st.role ? ' (' + esc(st.role) + ')' : ''} · ${esc(st.blockName || '')} · ${guideAngTxt(st.ang)}° ${esc(st.word)}</span></div>` +
-    `<div class="gdia">${guideStepSVG(st, G)}<div class="gcap">빨간 선 = A끝에서 ${fmt(st.pos)}mm · ★ = 벤더 화살표 자리 · 주황 점선(꺾은 후) = ${esc(st.word)} ${arrow} ${guideAngTxt(st.ang)}°</div></div>` +
+  return `<div class="gwho"><b>${title}</b><span>줄자 마크 <b>${esc(st.label)}</b>${st.role ? ' (' + esc(st.role) + ')' : ''} · ${esc(st.blockName || '')} · ${guideAngTxt(st.ang)}° ${esc(st.word)} · ${planeTxt}</span></div>` +
+    guideRotHTML(st) +
+    `<div class="gdia">${guideStepSVG(st, G)}<div class="gcap">빨간 선 = 지금 관 끝에서 ${fmt(local)}mm (A끝 누적 ${fmt(st.pos)}mm) · ▲ = 벤더 화살표 자리 · 주황 점선(꺾은 후) = ${esc(st.word)} ${arrow} ${guideAngTxt(st.ang)}°</div></div>` +
     `<div class="grows">` +
       guideRowHTML(1, '선 긋기', main1, sub1.join(' · ')) +
       guideRowHTML(2, fit ? '엘보 끼우기' : '벤더 맞추기', main2, sub2) +
       guideRowHTML(3, fit ? '방향 확인' : '꺾기 방향', main3, sub3) +
-    `</div>` + qtr +
+    `</div>` +
+    guideHookHTML(st) +
     `<div class="gtip">${esc(tip)}</div>`;
 }
-/* 단계별 SVG 도식 — 위: 전체 배관 미니맵(지금 꺾는 곳 빨간 점) · 아래: 꺾기 전(회색 관 + 빨간 선 + ★) → 꺾은 후(주황 점선 화살표) */
+/* 단계별 SVG 도식 — 위: 전체 배관 미니맵(지금 꺾는 곳 빨간 점) · 아래: 꺾기 전(회색 관 + 빨간 선 + ▲) → 꺾은 후(주황 점선 화살표) */
 function guideStepSVG(st, G){
   const W = 340, H = 236;
   const pts = (G.chain && G.chain.pts) || [];
@@ -5987,10 +6179,10 @@ function guideStepSVG(st, G){
   }
   /* 빨간 선 (이번에 그을 선) */
   s += `<line x1="${(Pm.x - n1.x * hw).toFixed(1)}" y1="${(Pm.y - n1.y * hw).toFixed(1)}" x2="${(Pm.x + n1.x * hw).toFixed(1)}" y2="${(Pm.y + n1.y * hw).toFixed(1)}" stroke="#C9281C" stroke-width="5.5" stroke-linecap="round"/>`;
-  /* ★ 벤더 화살표 자리 — 빨간 선 바깥쪽 */
+  /* ▲ 벤더 화살표 자리 — 빨간 선 바깥쪽 */
   const ps = {x: Pm.x + awayU.x * (hw + 17), y: Pm.y + awayU.y * (hw + 17)};
-  s += `<text x="${ps.x.toFixed(1)}" y="${(ps.y + 8).toFixed(1)}" text-anchor="middle" font-size="22" font-weight="800" fill="#E2570C">★</text>`;
-  /* '꺾기 전' — 꺾기 전 관의 시작 끝 바깥(★·빨간 선과 떨어진 자리) */
+  s += `<text x="${ps.x.toFixed(1)}" y="${(ps.y + 8).toFixed(1)}" text-anchor="middle" font-size="23" font-weight="800" fill="#E2570C">▲</text>`;
+  /* '꺾기 전' — 꺾기 전 관의 시작 끝 바깥(▲·빨간 선과 떨어진 자리) */
   const lp1 = {x: A0.x + awayU.x * 15, y: A0.y + awayU.y * 15 + 4};
   const anc1 = (u.x > 0.2) ? 'end' : (u.x < -0.2 ? 'start' : 'middle');
   s += `<text x="${lp1.x.toFixed(1)}" y="${lp1.y.toFixed(1)}" text-anchor="${anc1}" font-size="13" font-weight="800" fill="#475569">꺾기 전</text>`;
