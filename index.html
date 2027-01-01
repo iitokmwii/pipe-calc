@@ -379,6 +379,7 @@ svg .rtxt.blue{fill:#2563EB;font-weight:800}
 .dtoggle{display:inline-flex;background:var(--fill);border-radius:999px;padding:2px;flex:none}
 .dtoggle button{height:40px;padding:0 10px;border-radius:999px;font-size:calc(14px*var(--fz));font-weight:800;color:var(--quiet);white-space:nowrap}
 .dtoggle button.on{background:var(--key);color:#fff}
+.dtoggle button.dim{opacity:.42}
 .diagram-card .card-h{flex-wrap:wrap;row-gap:6px}
 svg .zlbl{font-size:calc(23px*var(--fz));font-weight:800;fill:#111214;paint-order:stroke;stroke:#fff;stroke-width:4px;stroke-linejoin:round}
 svg .zlbl.sm{font-size:calc(20px*var(--fz));font-weight:800;fill:#565D67;paint-order:stroke;stroke:#fff;stroke-width:3.5px;stroke-linejoin:round}
@@ -699,14 +700,15 @@ svg .zlbl.hot{animation:dimflash .5s ease-in-out 4}
 <script>
 'use strict';
 /* =========================================================
-   전선관 배관 계산기 v2.6 — 오프라인 · 카메라 없음 · self-contained
-   (v2.6: 길 만들기 [천장 보 · 기둥 추가] — 길 위 지점 톡 → 거리·폭·깊이(춤) 3칸 · 교차 판정(폭÷sinθ·겹침 금지·물림 길이 경고) ·
-          보 2개/누적 270° 이상 대안 비교(새들 각각 vs 한꺼번에 내리기) · 마크에 '가까운 보 앞면에서 ±○mm' 병기 ·
-          선택 구간 확대 좌 2/3 도식 : 우 1/3 수치 · 3D 고정 시점 4개[앞][옆][위][비스듬히] + 천장 보 갈색/기둥 회색/관 주황)
+   전선관 배관 계산기 v2.7 — 오프라인 · 카메라 없음 · self-contained
+   (v2.7: 3D 4시점 좌표축 재정립 — 2D y → 높이 Z(천장 기준선에서 아래로) · 깊이 = 벽(뒤)에서 wallGap 평면 ·
+          4점 새들·3점 새들·오프셋의 깊이 H 가 수직으로 내려가 보 밑을 지난다(관통 0) · [위] 직선 · [앞] 2D와 1:1 ·
+          천장 보 갈색(앞쪽은 옅게) · [옆] 정투영 단면 · 라벨 겹침 0 · 건물 윤곽 시작점 초록 원 + '시작' ·
+          구간 미선택 시 [전체 보기] 표시 + 안내 · 짧은 H(50mm) 확대 도식 라벨 겹침 0)
    ========================================================= */
 
 /* ---------- constants ---------- */
-const APP_VERSION = '2.6';
+const APP_VERSION = '2.7';
 const SPEC_GROUPS = [
   {id:'G', name:'후강(G)', sub:'두꺼운 강관 · 현장 기본', items:['G16','G22','G28','G36']},
   {id:'C', name:'박강(C)', sub:'얇은 강관 · 나사 있음', items:['C19','C25','C31','C39']},
@@ -2302,9 +2304,7 @@ function blockZoomSVG(chain, an, ctx, bi){
     maxTy = Math.max(maxTy, y + fs * 0.3);
     body += `<text x="${x.toFixed(1)}" y="${y.toFixed(1)}" text-anchor="${anchor || 'middle'}" class="${cls}"${color ? ` style="fill:${color}"` : ''}>${esc(txt)}</text>`;
   };
-  if (ceilBeam && ceilYy != null){
-    putText('천장', ZF.lbl, W - padR - 2, ceilYy - 6, 'zlbl blue', '#2563EB', 'end');
-  }
+  let ceilLblTodo = (ceilBeam && ceilYy != null);   // v2.7: 다른 치수 글자가 다 놓인 뒤 빈 자리에 놓는다
   /* v2.6 (IMG_9542): 치수선(화살표) — 보 폭 · 깊이(춤)/튀어나옴 · 밑 여유 를 실제 비율 그대로 */
   const dimColor = '#1D4ED8';
   const hotC = '#C2410C';                       // v2.6 (IMG_9543): 입력칸에 포커스한 치수 강조 색
@@ -2359,8 +2359,20 @@ function blockZoomSVG(chain, an, ctx, bi){
       const fsC = ZF.sm;
       const wC = estLabelUnits(cTxt, fsC) * 1.05;
       const yC = (y1s + dp) / 2 + fsC * 0.34;
-      if ((xc + 6 + wC) <= (W - padR)) putText(cTxt, fsC, xc + 6, yC, cCls, cCol, 'start');
-      else putText(cTxt, fsC, xc - 6, yC, cCls, cCol, 'end');
+      const gapC = dp - y1s;
+      /* v2.7: H 가 짧아 틈(밑 여유)이 좁으면(50mm 등) 글자가 보·관에 붙으므로 — 틈 안 → 관 아래 빈 줄 순서로 자리를 찾는다 */
+      const candC = [];
+      if (gapC >= fsC * 1.75){
+        if ((xc + 6 + wC) <= (W - padR)) candC.push([xc + 6, yC, 'start']);
+        if ((xc - 6 - wC) >= padL * 0.4) candC.push([xc - 6, yC, 'end']);
+      }
+      for (let k = 0; k < 6; k++) candC.push([clamp((x0s + x1s) / 2, padL, W - padR), dp + fsC * 1.05 + k * fsC * 1.3, 'middle']);
+      let placedC = false;
+      for (const c of candC){
+        if (hitZ(mkBoxZ(cTxt, fsC, c[0], c[1], c[2]), 2)) continue;
+        putText(cTxt, fsC, c[0], c[1], cCls, cCol, c[2]); placedC = true; break;
+      }
+      if (!placedC){ const c0 = candC[0]; putText(cTxt, fsC, c0[0], c0[1], cCls, cCol, c0[2]); }
     }
     // v2.6 (IMG_9543): 옆 띄움 — 보 좌·우로 띄운 가로 치수선(보 치수와 구분되는 청록색) + '← 옆 띄움 ○ →'
     const scSide = Number(o.sideClearance) || 0;
@@ -2377,9 +2389,28 @@ function blockZoomSVG(chain, an, ctx, bi){
         arrowLine(x1s + 1, ySideA, xBP - 1, ySideA, scCol);
       }
       const sTxt = `← 옆 띄움 ${fmt0(scSide)} →`;
-      putText(sTxt, ZF.sm, clamp((x0s + x1s) / 2, padL, W - padR), dipYs + ZF.sm * 1.18, 'zlbl' + (AD === 'side' ? ' hot' : ''), scCol, 'middle');
+      /* v2.7: 밑 여유 글자가 관 아래로 내려오면 그 아래 빈 줄에 — 겹치면 더 아래 줄로 */
+      let placedS2 = false;
+      for (let k = 0; k < 6 && !placedS2; k++){
+        const yy = dipYs + ZF.sm * 1.18 + k * ZF.sm * 1.3;
+        const xx = clamp((x0s + x1s) / 2, padL, W - padR);
+        if (hitZ(mkBoxZ(sTxt, ZF.sm, xx, yy, 'middle'), 2)) continue;
+        putText(sTxt, ZF.sm, xx, yy, 'zlbl' + (AD === 'side' ? ' hot' : ''), scCol, 'middle'); placedS2 = true;
+      }
+      if (!placedS2) putText(sTxt, ZF.sm, clamp((x0s + x1s) / 2, padL, W - padR), dipYs + ZF.sm * 1.18, 'zlbl' + (AD === 'side' ? ' hot' : ''), scCol, 'middle');
     }
   });
+  // v2.7: '천장' 라벨 — 보 폭 치수선·글자와 겹치지 않는 자리에 (왼쪽 위 → 오른쪽 위 → 점선 아래)
+  if (ceilLblTodo && ceilYy != null){
+    const fsL = ZF.lbl;
+    const candsL = [[padL - 4, ceilYy - 7, 'end'], [W - padR - 2, ceilYy - 7, 'end'], [W - padR - 2, ceilYy + fsL + 2, 'end'], [padL - 4, ceilYy + fsL + 2, 'end'], [W - padR - 2, ceilYy - fsL - 14, 'end']];
+    let doneL = false;
+    for (const c of candsL){
+      if (hitZ(mkBoxZ('천장', fsL, c[0], c[1], c[2]), 2)) continue;
+      putText('천장', fsL, c[0], c[1], 'zlbl blue', '#2563EB', c[2]); doneL = true; break;
+    }
+    if (!doneL) putText('천장', fsL, W - padR - 2, ceilYy - 7, 'zlbl blue', '#2563EB', 'end');
+  }
   // 마크 번호 — 점 옆에, 서로 겹치면 자리를 옮긴다
   const myMarks = (an.marks || []).filter(m => markNodeIds.indexOf(m.node) >= 0);
   const cxm = zpts.reduce((sm, p) => sm + X(p.x), 0) / zpts.length;
@@ -2475,7 +2506,7 @@ function routeCanvasSVG(chain, an){
     const op = outline.map(p => p.x.toFixed(1) + ',' + p.y.toFixed(1)).join(' ');
     if (outline.length > 1)
       s += `<polyline points="${op}" fill="none" stroke="#2563EB" stroke-width="${(vw*0.006).toFixed(2)}" stroke-dasharray="${(vw*0.014).toFixed(2)} ${(vw*0.010).toFixed(2)}" stroke-linejoin="round" stroke-linecap="round"/>`;
-    outline.forEach(p => { s += `<circle cx="${p.x}" cy="${p.y}" r="${(vw*0.007).toFixed(2)}" fill="#2563EB"/>`; });
+    outline.forEach((p, i) => { if (i > 0) s += `<circle cx="${p.x}" cy="${p.y}" r="${(vw*0.007).toFixed(2)}" fill="#2563EB"/>`; });   // v2.7: 첫 점(시작)은 아래 라벨 단계에서 큼직한 초록 원으로
   }
   // grid dots when outline mode is on
   if (state.outlineMode){
@@ -2619,6 +2650,29 @@ function routeCanvasSVG(chain, an){
       if (!placedAB) putLbl(it[0], CFS, it[1], it[2] + vw * 0.048, 'middle', it[3]);
     });
   }
+  // v2.7 (IMG_9549): 건물 윤곽 첫 점 = 시작점 — 큼직한 초록 원 + '시작' 라벨 (이후 점은 파란 점)
+  if (outline.length){
+    const p0 = outline[0];
+    const r0 = vw * 0.020;
+    s += `<circle cx="${p0.x}" cy="${p0.y}" r="${r0.toFixed(2)}" fill="#16A34A" stroke="#fff" stroke-width="${(vw*0.007).toFixed(2)}"/>`;
+    s += `<circle cx="${p0.x}" cy="${p0.y}" r="${(r0 * 0.30).toFixed(2)}" fill="#fff"/>`;
+    const fsS = CFS;
+    const candsS = [
+      [p0.x + r0 + vw * 0.010, p0.y + fsS * 0.32, 'start'], [p0.x - r0 - vw * 0.010, p0.y + fsS * 0.32, 'end'],
+      [p0.x, p0.y - r0 - vw * 0.010, 'middle'], [p0.x, p0.y + r0 + fsS * 1.05, 'middle'],
+      [p0.x + r0 + vw * 0.010, p0.y - fsS * 0.9, 'start'], [p0.x - r0 - vw * 0.010, p0.y - fsS * 0.9, 'end'],
+      [p0.x + r0 + vw * 0.010, p0.y + fsS * 1.5, 'start'], [p0.x - r0 - vw * 0.010, p0.y + fsS * 1.5, 'end']
+    ];
+    let placedS = null;
+    for (const c of candsS){
+      const bxS = boxAt('시작', fsS, c[0], c[1], c[2]);
+      if (bxS.x0 < vx + vw * 0.012 || bxS.x1 > vx + vw * 0.988) continue;   // 그림 밖으로 잘리지 않게
+      if (blockersOf(bxS, padT).length) continue;
+      placedS = c; break;
+    }
+    if (!placedS) placedS = candsS[0];
+    putLbl('시작', fsS, placedS[0], placedS[1], placedS[2], '#15803D');
+  }
 
   // 3) 일자 구간 길이 — 관 옆 빈 줄. 자리가 없으면 관을 따라 조금씩 옮기며 빈 곳을 찾는다 (겹침 0)
   straightLbls.forEach(L => {
@@ -2744,20 +2798,23 @@ function routeCanvasSVG(chain, an){
 }
 
 /* =========================================================
-   v2.5: 3D 입체 보기 (순수 Canvas 등각투영 — 외부 라이브러리 0 · 오프라인 100%)
-   건물 외곽 박스(반투명 천장 슬래브 + 뒤·좌·우 벽) + 천장에 붙은 보 입체 박스 +
-   A끝(빨강) → B끝(파랑) 입체 파이프 경로(천장/벽/바닥 평면 이동 반영). 보기 전용.
+   v2.5: 3D 입체 보기 (순수 Canvas — 외부 라이브러리 0 · 오프라인 100%)
+   v2.7: 2D 도면을 그대로 입체로 세운다.
+     2D x → 좌우(X) · 2D y → 높이(Z, 천장 기준선에서 아래로) · 깊이(Y) = 벽(뒤)에서 wallGap mm 안쪽 한 평면.
+     → [앞] 보기는 2D 도면과 1:1 · [위] 보기에서 새들·오프셋은 직선 · 아래로 꺾인 구간은 수직 강하.
+     → 4점 새들·3점 새들·오프셋의 '깊이 H' 는 2D y 가 아니라 3D 수직(Z)으로 내려가 보 밑을 지난다.
    ========================================================= */
 const V3 = {
   ceilingH: 2800,   // 건물 천장 높이 (보기용 기준 mm)
-  wallZ: 1400,      // 벽 설치 파이프 높이 (보기용 기준)
-  floorZ: 120       // 바닥 설치 파이프 높이 (보기용 기준)
+  wallZ: 1400,      // (v2.5 기준값 — 호환용)
+  floorZ: 120,      // (v2.5 기준값 — 호환용)
+  depthMin: 2400    // v2.7: 방 깊이 최소값 — [옆] 보기 최소 표시 폭 확보(가로 30% 이상) · 벽(뒤)에서 파이프까지 거리가 이보다 작아도 방은 이만큼 깊다
 };
 function v3Preset(v){
   const d = Math.PI / 180;
   state.v3.view = (v === 'front' || v === 'side' || v === 'top') ? v : 'iso';
   if (v === 'front'){ state.v3.yaw = 0; state.v3.elev = 6 * d; state.v3.zoom = 1; }
-  else if (v === 'side'){ state.v3.yaw = 90 * d; state.v3.elev = 8 * d; state.v3.zoom = 1; }
+  else if (v === 'side'){ state.v3.yaw = 90 * d; state.v3.elev = 0; state.v3.zoom = 1; }   // v2.7: 옆 보기는 정투영 단면(elev 0) — 좌우 벽에 가리지 않는다
   else if (v === 'top'){ state.v3.yaw = 0; state.v3.elev = 88 * d; state.v3.zoom = 1; }
   else { state.v3.yaw = -28 * d; state.v3.elev = 26 * d; state.v3.zoom = 1; }
 }
@@ -2780,53 +2837,51 @@ function v3PlaneZ(p){
   if (p === 'floor') return V3.floorZ;
   return Hc - off;
 }
+/* v2.7: 3D 높이 기준 — 2D y=0(파이프 기준선)의 높이 = 천장 − 천장~파이프 이격 */
+function v3BaseZ(){
+  const Hc = V3.ceilingH;
+  const off = clamp(Number(state.beam && state.beam.pipeOffset) || 0, 0, Hc - 100);
+  return Hc - off;
+}
+/* 벽(뒤)에서 파이프까지 거리(깊이 mm) — 파이프는 늘 벽(뒤)과 나란한 이 평면 위에 있다 */
+function v3PipeDepth(){ return clamp(Number(state.wallGap) || 0, 0, 5000); }
+function v3RoomDepth(){ return Math.max(V3.depthMin, v3PipeDepth()); }
+/* 2D 점 (x, y) → 3D (x, 깊이, 높이). 2D 화면 아래쪽(y+) = 건물 아래쪽(z−) */
+function v3Map(x, y){
+  const z = v3BaseZ() - (Number(y) || 0);
+  return {x: Number(x) || 0, y: v3PipeDepth(), z: clamp(z, 0, V3.ceilingH)};
+}
 function v3BuildPipe(chain){
-  const pts = chain.pts || [];
-  const nodeList = {}, blockOf = {};
-  chain.spans.forEach(sp => {
-    if (sp.type === 'stub'){ if (nodeList[sp.forBi]) nodeList[sp.forBi].push(sp.nodes[1]); return; }
-    nodeList[sp.bi] = sp.nodes.slice();
-    if (sp.block) blockOf[sp.bi] = sp.block;
-  });
+  const pts = (chain && chain.pts) ? chain.pts : [];
   const out = [];
-  Object.keys(nodeList).map(Number).sort((a, b) => a - b).forEach(bi => {
-    const b = blockOf[bi] || state.route[bi] || {};
-    const nd = nodeList[bi];
-    if (!nd || !nd.length) return;
-    const z = v3PlaneZ(blockPlane(b));
-    const p0 = pts[nd[0]];
-    if (!p0) return;
-    if (!out.length){ out.push({x:p0.x, y:p0.y, z}); }
-    else {
-      const last = out[out.length - 1];
-      if (Math.abs(last.z - z) > 1){
-        // 평면 전환(관 ¼바퀴): 같은 자리에서 수직으로 내려가거나 올라간다
-        if (Math.hypot(last.x - p0.x, last.y - p0.y) > 1) out.push({x:p0.x, y:p0.y, z:last.z});
-        out.push({x:p0.x, y:p0.y, z});
-      } else if (Math.hypot(last.x - p0.x, last.y - p0.y) > 1){
-        out.push({x:p0.x, y:p0.y, z});
-      }
-    }
-    for (let k = 1; k < nd.length; k++){
-      const p = pts[nd[k]];
-      if (p) out.push({x:p.x, y:p.y, z});
-    }
-  });
-  return out;
+  for (let i = 0; i < pts.length; i++){
+    const p = pts[i];
+    if (!p || !isFinite(p.x) || !isFinite(p.y)) continue;
+    const q = v3Map(p.x, p.y);
+    const last = out[out.length - 1];
+    if (last && Math.abs(last.x - q.x) < 0.01 && Math.abs(last.z - q.z) < 0.01) continue;   // 굽힘 끝의 같은 점(중복) 생략
+    out.push(q);
+  }
+  return out.length >= 2 ? out : [];
 }
 function v3Bounds(chain){
   const pts = (chain.pts && chain.pts.length) ? chain.pts : [{x:0, y:0}];
-  let x0 = 1e9, x1 = -1e9, y0 = 1e9, y1 = -1e9;
-  pts.forEach(p => { x0 = Math.min(x0, p.x); x1 = Math.max(x1, p.x); y0 = Math.min(y0, p.y); y1 = Math.max(y1, p.y); });
-  chain.obstacles.filter(o => o.kind === 'beam').forEach(o => { x0 = Math.min(x0, o.x0); x1 = Math.max(x1, o.x1); });
-  const span = Math.max(x1 - x0, y1 - y0, 1000);
-  const pad = Math.max(span * 0.12, 300);
-  const gap = clamp(Number(state.wallGap) || 0, 0, 5000);
-  return {x0: x0 - pad, x1: x1 + pad, y0: y0 - gap, y1: y1 + pad, gap};
+  let x0 = 1e9, x1 = -1e9;
+  pts.forEach(p => { x0 = Math.min(x0, p.x); x1 = Math.max(x1, p.x); });
+  ((chain && chain.obstacles) || []).filter(o => o.kind === 'beam').forEach(o => {
+    if (isFinite(o.x0)) x0 = Math.min(x0, o.x0);
+    if (isFinite(o.x1)) x1 = Math.max(x1, o.x1);
+  });
+  (state.outline || []).forEach(p => { if (isFinite(p.x)){ x0 = Math.min(x0, p.x); x1 = Math.max(x1, p.x); } });
+  const span = Math.max(x1 - x0, 1000);
+  const pad = Math.max(span * 0.10, 260);
+  const Hc = V3.ceilingH;
+  const gap = v3PipeDepth();
+  return {x0: x0 - pad, x1: x1 + pad, y0: 0, y1: v3RoomDepth(), z0: 0, z1: Hc, gap, yPipe: gap};
 }
 function v3Projector(bounds, cw, ch, v3){
-  const Hc = V3.ceilingH;
-  const cx = (bounds.x0 + bounds.x1) / 2, cy = (bounds.y0 + bounds.y1) / 2, cz = Hc / 2;
+  const z0 = (bounds.z0 == null) ? 0 : bounds.z0, z1 = (bounds.z1 == null) ? V3.ceilingH : bounds.z1;
+  const cx = (bounds.x0 + bounds.x1) / 2, cy = (bounds.y0 + bounds.y1) / 2, cz = (z0 + z1) / 2;
   const ca = Math.cos(v3.yaw), sa = Math.sin(v3.yaw), ce = Math.cos(v3.elev), se = Math.sin(v3.elev);
   const rot = p => {
     const dx = p.x - cx, dy = p.y - cy, dz = p.z - cz;
@@ -2835,7 +2890,7 @@ function v3Projector(bounds, cw, ch, v3){
     return {sx: rx, sy: ry * se - dz * ce, depth: ry * ce + dz * se};
   };
   let mnx = 1e9, mxx = -1e9, mny = 1e9, mxy = -1e9;
-  [bounds.x0, bounds.x1].forEach(x => [bounds.y0, bounds.y1].forEach(y => [0, Hc].forEach(z => {
+  [bounds.x0, bounds.x1].forEach(x => [bounds.y0, bounds.y1].forEach(y => [z0, z1].forEach(z => {
     const c = rot({x, y, z});
     mnx = Math.min(mnx, c.sx); mxx = Math.max(mxx, c.sx); mny = Math.min(mny, c.sy); mxy = Math.max(mxy, c.sy);
   })));
@@ -2854,7 +2909,7 @@ function draw3D(chain){
   const wrap = $('#wrap3d'); if (!wrap) return;
   const cw = Math.max(260, wrap.clientWidth || 340);
   const ch = Math.round(cw >= 480 ? Math.min(400, Math.max(280, cw * 0.46)) : Math.max(260, Math.min(350, cw * 0.76)));
-  const dpr = Math.min((window.devicePixelRatio || 1), 2.5);   // v2.6: 레티나 선명도 (devicePixelRatio 반영) · 입력이 멈추면 1회만 다시 그림
+  const dpr = Math.min((window.devicePixelRatio || 1), 2.5);   // v2.6: 레티나 선명도 · 입력이 멈추면 1회만 다시 그림
   cv.style.height = ch + 'px';
   cv.width = Math.round(cw * dpr); cv.height = Math.round(ch * dpr);
   const g = cv.getContext('2d'); if (!g) return;
@@ -2879,12 +2934,16 @@ function draw3D(chain){
       if (stroke){ g.strokeStyle = stroke; g.lineWidth = lw || 1.4; g.lineJoin = 'round'; g.setLineDash(dash || []); g.stroke(); g.setLineDash([]); }
     }});
   };
-  const {x0, x1, y0, y1} = bounds;
-  // 바닥 + 외곽 벽 3면 + 반투명 천장판
+  const {x0, x1, y0, y1} = bounds;          // y0 = 뒤 벽(0) · y1 = 방 깊이 · 파이프는 y = bounds.yPipe
+  const yP = bounds.yPipe;                  // 파이프가 놓인 깊이 평면 (벽(뒤)에서 wallGap)
+  // 바닥 + 뒤 벽 + 좌우 벽 + 반투명 천장판
   quad([{x:x0,y:y0,z:0},{x:x1,y:y0,z:0},{x:x1,y:y1,z:0},{x:x0,y:y1,z:0}], 'rgba(241,245,249,0.92)', '#CBD5E1', 1.3);
   quad([{x:x0,y:y0,z:0},{x:x1,y:y0,z:0},{x:x1,y:y0,z:Hc},{x:x0,y:y0,z:Hc}], 'rgba(226,232,240,0.50)', '#94A3B8', 1.6);
-  quad([{x:x0,y:y0,z:0},{x:x0,y:y1,z:0},{x:x0,y:y1,z:Hc},{x:x0,y:y0,z:Hc}], 'rgba(241,245,249,0.50)', '#94A3B8', 1.4);
-  quad([{x:x1,y:y0,z:0},{x:x1,y:y1,z:0},{x:x1,y:y1,z:Hc},{x:x1,y:y0,z:Hc}], 'rgba(241,245,249,0.50)', '#94A3B8', 1.4);
+  const sideOn = Math.abs(Math.sin(state.v3.yaw)) > 0.85;   // v2.7: [옆] 단면 보기 — 좌우 끝벽은 그리지 않는다(가려서 안 보임)
+  if (!sideOn){
+    quad([{x:x0,y:y0,z:0},{x:x0,y:y1,z:0},{x:x0,y:y1,z:Hc},{x:x0,y:y0,z:Hc}], 'rgba(241,245,249,0.50)', '#94A3B8', 1.4);
+    quad([{x:x1,y:y0,z:0},{x:x1,y:y1,z:0},{x:x1,y:y1,z:Hc},{x:x1,y:y0,z:Hc}], 'rgba(241,245,249,0.50)', '#94A3B8', 1.4);
+  }
   quad([{x:x0,y:y0,z:Hc},{x:x1,y:y0,z:Hc},{x:x1,y:y1,z:Hc},{x:x0,y:y1,z:Hc}], V3C.slab, '#2563EB', 2, [8, 5]);
   // 바닥 격자
   const gstep = Math.max(200, Math.round((x1 - x0) / 8 / 100) * 100);
@@ -2892,7 +2951,7 @@ function draw3D(chain){
     const a = P({x:gx, y:y0, z:2}), b2 = P({x:gx, y:y1, z:2});
     faces.push({depth: 1e9, draw(){ g.strokeStyle = 'rgba(148,163,184,0.35)'; g.lineWidth = 1; g.beginPath(); g.moveTo(a.x, a.y); g.lineTo(b2.x, b2.y); g.stroke(); }});
   }
-  // v2.6: 천장 보 = 갈색(천장판 윗면에 붙어 건물 앞~뒤 전체를 가로질러 내려옴) · 기둥 = 회색(벽에서 튀어나와 바닥~천장까지 선 기둥)
+  // v2.7: 천장 보 = 갈색(천장에 붙어 벽(뒤)에서 파이프 평면까지 내려옴) · 기둥 = 회색(벽(뒤)에서 튀어나와 바닥~천장까지 선 기둥)
   chain.obstacles.filter(o => o.kind === 'beam').forEach(o => {
     const bw = Math.max(70, Number(o.span) || Number(o.beamWidth) || 100);
     const bh = Math.max(20, Number(o.beamHeight) || 0);
@@ -2900,9 +2959,7 @@ function draw3D(chain){
     if (o.col){
       const C = V3C.col;
       const dep = Math.max(70, Number(o.beamHeight) || 200);
-      const yc = (o.baseY != null) ? Number(o.baseY) : (y0 + y1) / 2;
-      const hx = bw / 2, hy = dep / 2;
-      const bx0 = bcx - hx, bx1 = bcx + hx, by0 = yc - hy, by1 = yc + hy, zB = 0, zT = Hc;
+      const bx0 = bcx - bw / 2, bx1 = bcx + bw / 2, by0 = y0, by1 = Math.min(y1, y0 + dep), zB = 0, zT = Hc;
       quad([{x:bx0,y:by0,z:zB},{x:bx1,y:by0,z:zB},{x:bx1,y:by0,z:zT},{x:bx0,y:by0,z:zT}], C.end, C.stroke, 1.4);
       quad([{x:bx0,y:by1,z:zB},{x:bx1,y:by1,z:zB},{x:bx1,y:by1,z:zT},{x:bx0,y:by1,z:zT}], C.side, C.stroke, 1.4);
       quad([{x:bx0,y:by0,z:zB},{x:bx0,y:by1,z:zB},{x:bx0,y:by1,z:zT},{x:bx0,y:by0,z:zT}], C.side, C.stroke, 1.4);
@@ -2911,20 +2968,74 @@ function draw3D(chain){
     } else {
       const C = V3C.beam;
       const bx0 = bcx - bw / 2, bx1 = bcx + bw / 2, zT = Hc, zB = Math.max(0, Hc - bh);
-      const by0 = y0, by1 = y1;
+      const by0 = y0, by1 = Math.max(yP, y0 + 1);   // 보는 벽(뒤)에서 파이프 평면까지 — 파이프가 보 앞을 지나 보 밑이 그대로 보인다
       quad([{x:bx0,y:by0,z:zB},{x:bx1,y:by0,z:zB},{x:bx1,y:by0,z:zT},{x:bx0,y:by0,z:zT}], C.end, C.stroke, 1.4);
       quad([{x:bx0,y:by1,z:zB},{x:bx1,y:by1,z:zB},{x:bx1,y:by1,z:zT},{x:bx0,y:by1,z:zT}], C.end, C.stroke, 1.4);
       quad([{x:bx0,y:by0,z:zB},{x:bx0,y:by1,z:zB},{x:bx0,y:by1,z:zT},{x:bx0,y:by0,z:zT}], C.side, C.stroke, 1.4);
       quad([{x:bx1,y:by0,z:zB},{x:bx1,y:by1,z:zB},{x:bx1,y:by1,z:zT},{x:bx1,y:by0,z:zT}], C.side, C.stroke, 1.4);
       quad([{x:bx0,y:by0,z:zB},{x:bx1,y:by0,z:zB},{x:bx1,y:by1,z:zB},{x:bx0,y:by1,z:zB}], C.bottom, C.stroke, 1.5);
       quad([{x:bx0,y:by0,z:zT},{x:bx1,y:by0,z:zT},{x:bx1,y:by1,z:zT},{x:bx0,y:by1,z:zT}], C.top, C.stroke, 1.2);
+      // v2.7: 파이프 평면보다 방 앞쪽으로 더 이어지는 보 부분은 옅게(가려진 부분) — [위]에서 보가 방 끝까지 가로지른다
+      //      단 [앞] 보기(정면)에서는 옅은 부분이 보 아래로 내려온 것처럼 보이므로 그리지 않는다
+      const frontOn = Math.abs(state.v3.yaw) < 0.2 && state.v3.elev < 0.5;
+      if (!frontOn && y1 - by1 > 1){
+        const G1 = 'rgba(139,94,60,0.12)', G2 = 'rgba(91,58,32,0.42)';
+        quad([{x:bx0,y:by1,z:zB},{x:bx1,y:by1,z:zB},{x:bx1,y:by1,z:zT},{x:bx0,y:by1,z:zT}], G1, G2, 1.1, [4,3]);
+        quad([{x:bx0,y:by1,z:zB},{x:bx1,y:by1,z:zB},{x:bx1,y:y1,z:zB},{x:bx0,y:y1,z:zB}], G1, G2, 1.1, [4,3]);
+        quad([{x:bx0,y:by1,z:zT},{x:bx1,y:by1,z:zT},{x:bx1,y:y1,z:zT},{x:bx0,y:y1,z:zT}], G1, G2, 1.1, [4,3]);
+        quad([{x:bx0,y:y1,z:zB},{x:bx1,y:y1,z:zB},{x:bx1,y:y1,z:zT},{x:bx0,y:y1,z:zT}], G1, G2, 1.2, [4,3]);
+        quad([{x:bx0,y:by1,z:zB},{x:bx0,y:y1,z:zB},{x:bx0,y:y1,z:zT},{x:bx0,y:by1,z:zT}], G1, G2, 1.0, [4,3]);
+        quad([{x:bx1,y:by1,z:zB},{x:bx1,y:y1,z:zB},{x:bx1,y:y1,z:zT},{x:bx1,y:by1,z:zT}], G1, G2, 1.0, [4,3]);
+      }
     }
   });
 
   faces.sort((a, b) => a.depth - b.depth);
   faces.forEach(f => f.draw());
 
-  // 입체 파이프 경로 — 관 = 주황색 계열 (A끝 빨강 · B끝 파랑 점)
+  // v2.7: 2D 모눈에 그린 건물 윤곽(파란 점선)도 같은 높이 평면에 그대로 세운다
+  const ol = state.outline || [];
+  if (ol.length){
+    const o2 = ol.map(p => P(v3Map(p.x, p.y)));
+    g.save();
+    g.strokeStyle = '#2563EB'; g.lineWidth = 1.6; g.setLineDash([6, 4]); g.lineJoin = 'round'; g.lineCap = 'round';
+    if (o2.length > 1){ g.beginPath(); o2.forEach((q, i) => i ? g.lineTo(q.x, q.y) : g.moveTo(q.x, q.y)); g.stroke(); }
+    g.restore();
+  }
+
+  /* ── 라벨: 겹침 0px — 자리를 못 찾으면 위/아래/옆으로 밀고, 그래도 없으면 그리지 않는다 ── */
+  const placedBoxes = [];
+  state._v3Boxes = placedBoxes;
+  const putLabel = (txt, x, y, opt) => {
+    opt = opt || {};
+    const fs = opt.size || 14;
+    const wt = opt.weight || 800;
+    const align = opt.align || 'left';
+    g.font = `${wt} ${fs}px Pretendard, -apple-system, "Noto Sans KR", sans-serif`;
+    const w = Math.max(fs * 0.6, g.measureText(txt).width);
+    const cands = opt.cands || [
+      [0, 0], [0, -fs - 3], [0, fs + 3],
+      [-(w / 2 + 5), -fs * 0.8], [w / 2 + 5, -fs * 0.8], [-(w / 2 + 5), fs * 0.9], [w / 2 + 5, fs * 0.9],
+      [0, -(fs * 2 + 7)], [0, fs * 2 + 7], [0, -(fs * 3 + 10)], [0, fs * 3 + 10],
+      [-(w / 2 + 5), -(fs * 1.9 + 6)], [w / 2 + 5, -(fs * 1.9 + 6)], [-(w / 2 + 5), fs * 2 + 6], [w / 2 + 5, fs * 2 + 6]
+    ];
+    for (let k = 0; k < cands.length; k++){
+      const cx = x + cands[k][0], cy = y + cands[k][1];
+      const bx0 = (align === 'right') ? cx - w : (align === 'center') ? cx - w / 2 : cx;
+      const box = {x0: bx0 - 2, y0: cy - fs * 0.88, x1: bx0 + w + 2, y1: cy + fs * 0.30};
+      if (box.x0 < 3 || box.x1 > cw - 3 || box.y0 < 2 || box.y1 > ch - 2) continue;
+      if (placedBoxes.some(b => box.x0 < b.x1 && box.x1 > b.x0 && box.y0 < b.y1 && box.y1 > b.y0)) continue;
+      placedBoxes.push(box);
+      g.textAlign = align; g.textBaseline = 'alphabetic';
+      g.lineJoin = 'round'; g.lineWidth = Math.max(3.5, fs * 0.30); g.strokeStyle = '#FBFCFD';
+      g.strokeText(txt, cx, cy); g.fillStyle = opt.color || '#111214'; g.fillText(txt, cx, cy);
+      labels.push(txt);
+      return true;
+    }
+    return false;
+  };
+
+  // v2.7: 입체 파이프 경로 — 관 = 주황색 계열 (A끝 빨강 · B끝 파랑 점)
   const path = v3BuildPipe(chain);
   if (path.length >= 2){
     let total = 0; const cum = [0];
@@ -2941,65 +3052,55 @@ function draw3D(chain){
     const pa = sp[0], pb = sp[sp.length - 1];
     g.beginPath(); g.arc(pa.x, pa.y, 6.5, 0, Math.PI*2); g.fillStyle = '#C9281C'; g.fill(); g.strokeStyle = '#fff'; g.lineWidth = 2; g.stroke();
     g.beginPath(); g.arc(pb.x, pb.y, 6.5, 0, Math.PI*2); g.fillStyle = '#1D4ED8'; g.fill(); g.stroke();
-    g.textBaseline = 'middle';
-    const lab = (txt, x, y, color) => {
-      g.font = '800 14px Pretendard, -apple-system, "Noto Sans KR", sans-serif';
-      g.textAlign = 'left'; g.lineWidth = 4; g.strokeStyle = '#FBFCFD'; g.lineJoin = 'round';
-      g.strokeText(txt, x, y); g.fillStyle = color; g.fillText(txt, x, y); labels.push(txt);
-    };
-    lab('A끝', pa.x + (pa.x > cw - 56 ? -44 : 11), pa.y - 12, '#C9281C');
-    lab('B끝', pb.x + (pb.x > cw - 56 ? -44 : 11), pb.y - 12, '#1D4ED8');
-    // 굽힘 면(천장/벽/바닥) 글자 — 같은 면이 이어지는 구간은 한 번만, 그 묶음의 가운데에 작게
+    const aRight = pa.x > cw * 0.68, bRight = pb.x > cw * 0.68;
+    putLabel('A끝', pa.x + (aRight ? -12 : 12), pa.y - 10, {align: aRight ? 'right' : 'left', color: '#C9281C'});
+    putLabel('B끝', pb.x + (bRight ? -12 : 12), pb.y - 10, {align: bRight ? 'right' : 'left', color: '#1D4ED8'});
+    // 벽·바닥 평면 구간 글자 (천장 구간은 천장판 라벨 1개로 통일 — 중복 '천장' 없음)
     const runs = [];
     chain.spans.forEach(spn => {
       if (spn.type === 'stub' || !spn.nodes || !spn.nodes.length) return;
       const pl = blockPlane(spn.block);
+      if (pl === 'ceiling') return;
       const last = runs[runs.length - 1];
       if (last && last.pl === pl){ last.nodes = last.nodes.concat(spn.nodes); return; }
       runs.push({pl, nodes: spn.nodes.slice()});
     });
     runs.forEach(rn => {
       const mid = rn.nodes[Math.floor(rn.nodes.length / 2)];
-      const q = P({x: chain.pts[mid].x, y: chain.pts[mid].y, z: v3PlaneZ(rn.pl)});
-      g.font = '800 12px Pretendard, -apple-system, "Noto Sans KR", sans-serif';
-      g.textAlign = 'center'; g.textBaseline = 'alphabetic';
-      const col = rn.pl === 'wall' ? '#177A3E' : rn.pl === 'floor' ? '#9A5B06' : '#2563EB';
-      const t = PLANES[rn.pl];
-      g.lineWidth = 4; g.strokeStyle = '#FBFCFD'; g.lineJoin = 'round';
-      g.strokeText(t, q.x, q.y - 9); g.fillStyle = col; g.fillText(t, q.x, q.y - 9);
-      labels.push(t);
+      const q = P(v3Map(chain.pts[mid].x, chain.pts[mid].y));
+      const col = rn.pl === 'wall' ? '#177A3E' : '#9A5B06';
+      putLabel(PLANES[rn.pl], q.x, q.y - 8, {align: 'center', color: col, size: 13, cands: [[0,0],[0,-16],[0,16],[-28,-6],[28,-6],[-28,14],[28,14],[0,-32],[0,32]]});
     });
   }
-  // 안내 라벨 — 천장(오른쪽 위) · 뒤 벽
-  g.font = '700 12px Pretendard, -apple-system, "Noto Sans KR", sans-serif';
-  g.textAlign = 'right'; g.textBaseline = 'alphabetic';
+
+  // 안내 라벨 — 천장(오른쪽 위) · 뒤 벽 (각 1개)
   const slabLbl = P({x:x1, y:y0, z:Hc});
-  g.lineWidth = 4; g.strokeStyle = '#FBFCFD'; g.lineJoin = 'round';
-  g.strokeText('천장', slabLbl.x - 4, slabLbl.y - 8); g.fillStyle = '#2563EB'; g.fillText('천장', slabLbl.x - 4, slabLbl.y - 8);
-  labels.push('천장');
+  g.font = '800 12px Pretendard, -apple-system, "Noto Sans KR", sans-serif';
+  const wSl = Math.max(12, g.measureText('천장').width);
+  putLabel('천장', slabLbl.x - 4, slabLbl.y - 8, {align: 'right', color: '#2563EB', size: 12,
+    cands: [[0,0],[0,-14],[-10,-12],[0,-28],[-wSl-14,-8],[-wSl/2,-14],[-wSl/2,-28],[-wSl-14,-24],[-wSl-14,-40],[-wSl/2,-42],[-wSl*1.5-20,-14],[-wSl*1.5-20,-30],[-wSl*2-24,-14],[-wSl*2-24,-30],[-wSl/2,14],[-wSl-14,10],[0,14],[-wSl/2,28],[-wSl-14,26],[-wSl*2-24,10],[-wSl*2-24,26],[0,-56],[-wSl/2,-56],[-wSl-14,-56]]});
   if (state.v3.elev < 1.2){
-    g.textAlign = 'left';
     const wallLbl = P({x:x0, y:y0, z:Hc * 0.42});
-    g.strokeText('뒤 벽', wallLbl.x + 6, wallLbl.y); g.fillStyle = '#64748B'; g.fillText('뒤 벽', wallLbl.x + 6, wallLbl.y);
-    labels.push('뒤 벽');
+    putLabel('뒤 벽', wallLbl.x + 6, wallLbl.y, {align: 'left', color: '#64748B', size: 12, weight: 700, cands: [[0,0],[0,-14],[0,14],[8,-14],[8,14],[0,-28],[0,28]]});
   }
   // 선택한 보 1개의 치수 라벨만 (라벨 겹침 0)
   const selB = state.selBeam ? beamById(state.selBeam) : null;
   if (selB){
     const ob = chain.obstacles.find(o => o.beamRef === selB.id);
     if (ob){
-      const cx2 = (ob.x0 + ob.x1) / 2, cy2 = Number(ob.baseY) || ((y0 + y1) / 2);
-      const q = P({x:cx2, y:cy2, z: Hc - Math.min(Hc, (Number(ob.beamHeight) || 0) + 30)});
+      const cx2 = (ob.x0 + ob.x1) / 2;
+      const q = P({x:cx2, y:yP, z: Hc - Math.min(Hc, (Number(ob.beamHeight) || 0) + 30)});
       const t = selB.kind === 'column'
         ? `기둥 폭 ${fmt0(selB.width)} × 튀어나옴 ${fmt0(selB.depth)}`
         : `천장 보 폭 ${fmt0(selB.width)} × 깊이(춤) ${fmt0(selB.depth)}`;
-      g.font = '800 13px Pretendard, -apple-system, "Noto Sans KR", sans-serif';
-      g.textBaseline = 'middle';
-      g.textAlign = cx2 > (bounds.x0 + bounds.x1) / 2 ? 'right' : 'left';
-      const tx = q.x + (g.textAlign === 'right' ? -8 : 8);
-      g.lineWidth = 5; g.strokeStyle = '#FBFCFD'; g.lineJoin = 'round';
-      g.strokeText(t, tx, q.y); g.fillStyle = selB.kind === 'column' ? '#374151' : '#5B3A20'; g.fillText(t, tx, q.y);
-      labels.push(t);
+      const right = cx2 > (bounds.x0 + bounds.x1) / 2;
+      const fsB = 13;
+      g.font = `800 ${fsB}px Pretendard, -apple-system, "Noto Sans KR", sans-serif`;
+      const wB = Math.max(fsB, g.measureText(t).width);
+      const candsB = [[0,0],[0,-15],[0,15],[-wB-16,0],[wB+16,0],[-wB/2,0],[-wB/2,-15],[-wB/2,15],[0,-30],[0,30],[-wB-16,-15],[wB+16,-15],[-wB-16,15],[wB+16,15],
+        [-wB/2,-30],[-wB/2,30],[0,-45],[0,45],[-wB-16,-30],[wB+16,-30],[-wB-16,30],[wB+16,30],[-wB/2,-45],[-wB/2,45],[0,-60],[0,60],[-wB/2,-60],[-wB/2,60],
+        [-wB-16,-45],[wB+16,-45],[-wB-16,45],[wB+16,45],[-wB/2,-75],[-wB/2,75]];
+      putLabel(t, q.x + (right ? -8 : 8), q.y, {align: right ? 'right' : 'left', color: selB.kind === 'column' ? '#374151' : '#5B3A20', size: fsB, cands: candsB});
     }
   }
 
@@ -3934,8 +4035,12 @@ function renderDiagram(chain, an, ctx){
   const sel = selectedBlock();
   const selBeamObj = state.selBeam ? beamById(state.selBeam) : null;
   const dFull = $('#diagFull'), dSel = $('#diagSel');
-  if (dFull){ dFull.classList.toggle('on', !state.diagZoom); dFull.setAttribute('aria-selected', !state.diagZoom ? 'true' : 'false'); }
-  if (dSel){ dSel.classList.toggle('on', !!state.diagZoom); dSel.setAttribute('aria-selected', state.diagZoom ? 'true' : 'false'); }
+  // v2.7: 토글 표시는 실제 보기 기준 — 고른 구간이 없으면 선택 확대가 켜져 있어도 [전체 보기]로 보인다
+  if (dFull){ dFull.classList.toggle('on', !zoom); dFull.setAttribute('aria-selected', !zoom ? 'true' : 'false'); }
+  if (dSel){
+    dSel.classList.toggle('on', zoom); dSel.setAttribute('aria-selected', zoom ? 'true' : 'false');
+    dSel.classList.toggle('dim', !zoom && state.diagZoom && state.route.length > 0);   // 아직 고른 구간 없음 — 흐리게
+  }
   const ttl = $('#diagramTitle'), lg = $('#diagramLegendTxt'), box = $('#routeDiagram');
   if (!box) return;
   if (zoom){
@@ -3946,7 +4051,7 @@ function renderDiagram(chain, an, ctx){
   } else {
     box.innerHTML = shapeSVG(chain, an, ctx);
     if (ttl) ttl.textContent = '배관 모양 · A끝 → B끝';
-    if (lg) lg.textContent = '● 굽힘 시작 마크 ① ② ③ (A끝 기준 누적 mm)' + (state.diagZoom && !sel && !state.selBeam && state.route.length ? ' · 모눈에서 구간을 탭하면 그 구간만 확대' : '') + ' · [크게 보기] 전체 화면';
+    if (lg) lg.textContent = '● 굽힘 시작 마크 ① ② ③ (A끝 기준 누적 mm)' + (state.diagZoom && !sel && !state.selBeam && state.route.length ? ' · 배관을 탭하면 해당 구간만 크게 확대됩니다' : '') + ' · [크게 보기] 전체 화면';
   }
 }
 
