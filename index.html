@@ -1514,7 +1514,7 @@ function jobLoadAction(id){
   syncBeamBlocks(); if (routeUses3D()) syncRoutePlanes(); saveBeams(); saveRoute(); renderRoute();
   toast('작업 "' + rec.name + '" 불러왔어요');
 }
-/* v3.3: 삭제 확인 — 브라우저 confirm() 은 Pickle 미니앱에서 항상 '아니요'라서 두 번 누르기 확인으로 (장갑 오터치 방지) */
+/* v3.3: 삭제 확인 — 브라우저 확인창은 Pickle 미니앱에서 항상 '아니요'라서 두 번 누르기 확인으로 (장갑 오터치 방지) */
 function jobDeleteAction(id){
   const list = jobsLoad();
   const rec = list.find(j => j.id === id);
