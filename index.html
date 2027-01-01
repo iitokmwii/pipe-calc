@@ -2848,15 +2848,29 @@ function roundRectPath(g, x, y, w, h, r){
   g.closePath();
 }
 function wrapCanvasText(g, text, x, y, maxW, lineH){
-  const chars = Array.from(String(text || ''));
+  /* v2.4: 숫자·단위가 '20 / 0mm'처럼 끊기지 않게 띄어쓰기 단위로 접고, 한 낱말이 너무 길 때만 글자 단위로 나눈다 */
+  const tokens = String(text || '').split(/(\s+)/).filter(t => t !== '');
   let line = '', cur = y;
-  for (const ch of chars){
-    if (ch === '\n'){ g.fillText(line, x, cur); cur += lineH; line = ''; continue; }
-    const test = line + ch;
-    if (line.length && g.measureText(test).width > maxW){ g.fillText(line, x, cur); cur += lineH; line = ch; }
-    else line = test;
-  }
-  if (line.length){ g.fillText(line, x, cur); cur += lineH; }
+  const flush = () => { if (line.replace(/\s+$/, '').length) { g.fillText(line, x, cur); cur += lineH; } line = ''; };
+  tokens.forEach(tok => {
+    if (tok === '\n'){ flush(); return; }
+    const test = line + tok;
+    if (line && g.measureText(test).width > maxW){
+      flush();
+      if (/^\s+$/.test(tok)){ return; }
+      if (g.measureText(tok).width > maxW){
+        Array.from(tok).forEach(ch => {
+          if (line.length && g.measureText(line + ch).width > maxW){ flush(); }
+          line += ch;
+        });
+        return;
+      }
+      line = tok;
+    } else {
+      line = test;
+    }
+  });
+  flush();
   return cur;
 }
 function stamp(){
