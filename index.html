@@ -728,6 +728,8 @@ svg .zlbl.hot{animation:dimflash .5s ease-in-out 4}
 .joblist .jobchip.on{background:#E7EEFC;box-shadow:inset 0 0 0 1.5px #2563EB;color:#123A8C}
 .joblist .jobchip em{font-style:normal;font-weight:700;color:var(--quiet);font-size:calc(13px*var(--fz))}
 .joblist .jobchip .jx{width:30px;height:30px;border-radius:999px;background:var(--fill);color:var(--red-t);font-size:calc(13px*var(--fz));font-weight:800;display:inline-flex;align-items:center;justify-content:center}
+.joblist .jobchip.armed{background:#FDE8E6;box-shadow:inset 0 0 0 1.5px #E08C86;color:#9B1C1C}
+.joblist .jobchip .jx.armed{width:auto;padding:0 8px;background:#C9281C;color:#fff}
 /* 내 벤더 90° 실측 도우미 */
 .bhelp .bh-row{display:flex;gap:8px;align-items:flex-start;margin-top:8px}
 .bhelp .bh-n{width:26px;height:26px;border-radius:999px;background:var(--key);color:#fff;font-size:calc(14px*var(--fz));font-weight:800;display:inline-flex;align-items:center;justify-content:center;flex:none;margin-top:1px}
@@ -1512,13 +1514,23 @@ function jobLoadAction(id){
   syncBeamBlocks(); if (routeUses3D()) syncRoutePlanes(); saveBeams(); saveRoute(); renderRoute();
   toast('작업 "' + rec.name + '" 불러왔어요');
 }
+/* v3.3: 삭제 확인 — 브라우저 confirm() 은 Pickle 미니앱에서 항상 '아니요'라서 두 번 누르기 확인으로 (장갑 오터치 방지) */
 function jobDeleteAction(id){
   const list = jobsLoad();
   const rec = list.find(j => j.id === id);
   if (!rec) return;
-  let ok = true;
-  try { if (typeof window !== 'undefined' && typeof window.confirm === 'function') ok = window.confirm('"' + rec.name + '" 작업을 삭제할까요? (지금 화면의 배관은 그대로 남아요)'); } catch(e){}
-  if (!ok) return;
+  const now = Date.now();
+  const armed = state.jobDelArm && state.jobDelArm.id === id && (now - state.jobDelArm.t) < 4000;
+  if (!armed){
+    state.jobDelArm = {id: id, t: now};
+    renderJobBar();
+    toast('"' + rec.name + '" 삭제 — 한 번 더 누르면 목록에서 지워져요');
+    setTimeout(function(){
+      if (state.jobDelArm && state.jobDelArm.id === id && Date.now() - state.jobDelArm.t >= 3900){ state.jobDelArm = null; renderJobBar(); }
+    }, 4000);
+    return;
+  }
+  state.jobDelArm = null;
   jobsPersist(list.filter(j => j.id !== id));
   if (state.jobId === id){ state.jobId = null; store.set(K.jobCur, JSON.stringify({id: null, name: state.jobName})); }
   renderJobBar();
@@ -1541,9 +1553,10 @@ function renderJobBar(){
   const list = jobsRecent(JOB_SHOW);
   box.innerHTML = list.map(function(j){
     const on = j.id === state.jobId;
-    return '<span class="jobchip' + (on ? ' on' : '') + '" data-act="jobLoad" data-id="' + esc(j.id) + '" role="button" tabindex="0" aria-label="' + esc(j.name) + ' 불러오기">' +
-      '<span>' + esc(j.name) + '</span><em>' + esc(jobSummaryText(j.snap)) + '</em>' +
-      '<button type="button" class="jx" data-act="jobDelete" data-id="' + esc(j.id) + '" aria-label="' + esc(j.name) + ' 삭제">✕</button></span>';
+    const armed = !!(state.jobDelArm && state.jobDelArm.id === j.id);
+    return '<span class="jobchip' + (on ? ' on' : '') + (armed ? ' armed' : '') + '" data-act="jobLoad" data-id="' + esc(j.id) + '" role="button" tabindex="0" aria-label="' + esc(j.name) + ' 불러오기">' +
+      '<span>' + esc(j.name) + '</span><em>' + esc(armed ? '정말 삭제할까요?' : jobSummaryText(j.snap)) + '</em>' +
+      '<button type="button" class="jx' + (armed ? ' armed' : '') + '" data-act="jobDelete" data-id="' + esc(j.id) + '" aria-label="' + esc(j.name) + (armed ? ' 삭제 확인 — 한 번 더 누르면 삭제' : ' 삭제') + '">' + (armed ? '삭제' : '✕') + '</button></span>';
   }).join('');
 }
 const savedSpec = store.get(K.spec);
@@ -1583,6 +1596,7 @@ const state = {
   guide: null,                                        // 🪜 따라 꺾기 상태 {steps, idx, ...}
   /* v3.3 */
   jobId: null,                                        // 지금 작업 id (pbc:jobs)
+  jobDelArm: null,                                    // 삭제 두 번 누르기 확인 대기 {id, t}
   jobName: '',                                        // 지금 작업 이름 (빈 값 → '작업 N')
   tuRemind: false,                                    // 내 벤더 실측값 저장 직후 '홈 화면에 추가' 안내 표시
   bhBase: 300, bhHeight: ''                           // 90° 실측 도우미 입력값 (기준 길이 · 높이)
